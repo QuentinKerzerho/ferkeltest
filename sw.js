@@ -1,6 +1,6 @@
 // Farkle — mode hors ligne.
-// Après une mise à jour de l'appli, change VERSION (ex. 'farkle-v7') pour forcer le rafraîchissement.
-const VERSION = 'farkle-v7';
+// Après une mise à jour de l'appli, change VERSION (ex. 'farkle-v8') pour forcer le rafraîchissement.
+const VERSION = 'farkle-v8';
 const SHELL = [
   './',
   './index.html',
@@ -29,6 +29,8 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
+  // Profils et classements en ligne (Supabase) : jamais interceptés ni mis en cache.
+  if (url.hostname.endsWith('.supabase.co') || url.pathname.startsWith('/rest/v1/')) return;
 
   // Page : réseau d'abord (pour recevoir les mises à jour), sinon la copie gardée.
   if (req.mode === 'navigate') {

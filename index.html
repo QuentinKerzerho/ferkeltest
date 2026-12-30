@@ -567,7 +567,7 @@ main:has(.game.tight) { padding-block: 4px 0; }
 
 /* ---------- Écrans papier ---------- */
 .screen-title { font-size: var(--fs-l); font-weight: 800; line-height: var(--lh-tight); margin: 16px 0 6px; }
-.back { margin: 8px 0 0 -12px; color: var(--ink-dim); }
+.back { margin: 8px 0 0 -12px; color: var(--ink-dim); align-self: flex-start; }
 .sub { font-size: var(--fs-s); color: var(--ink-dim); margin-bottom: 12px; }
 .card { padding: 4px 16px; }
 .sec-title { font-size: var(--fs-m); font-weight: 800; margin: 20px 0 8px; }
@@ -848,6 +848,131 @@ dialog.help-dlg[open] { display: flex; }
 .nitem:last-child { border-bottom: 0; }
 .ndate { font-size: var(--fs-s); color: var(--ink-dim); }
 .ntitle { font-size: var(--fs-m); font-weight: 800; margin: 2px 0 4px; }
+
+/* ======================= V6 : profils, classements, admin ======================= */
+.h-me { order: 2; } .h-resume { order: 2; }
+@media (min-width: 900px) { .h-me { order: 0; } }
+.mecard { padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+.me-top { display: flex; align-items: center; justify-content: space-between; }
+.me-top .icon-btn { color: var(--ink-dim); margin: -8px -8px 0 0; }
+.mecard .btn svg, .addbot svg { inline-size: 22px; block-size: 22px; }
+.me-acts { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 4px; }
+.me-acts .btn { min-block-size: 44px; padding-inline: 8px; margin-inline-start: -8px; }
+.rank-note { display: flex; gap: 8px; align-items: flex-start; margin-top: 10px; font-size: var(--fs-s); }
+.rank-note > svg { inline-size: 16px; block-size: 16px; flex: none; margin-top: 2px; color: var(--ink-dim); }
+.rank-note.ok > svg { color: var(--accent-press); }
+.rank-note .rn1 { font-weight: 600; color: var(--ink); }
+.rank-note .rn2 { color: var(--ink-dim); }
+.rank-note .rn-btn { min-block-size: 44px; padding: 0; font-size: var(--fs-s); text-decoration: underline; color: var(--ink); }
+.undo-line.notes { flex-direction: column; align-items: flex-start; gap: 2px; color: var(--ink); font-weight: 600; }
+/* code à 4 chiffres */
+.codewrap { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.codeboxes { display: flex; gap: 12px; justify-content: center; }
+.codebox { inline-size: 56px; block-size: 64px; border-radius: var(--r-m); background: var(--paper); border: 2px solid var(--paper-rule); display: grid; place-items: center; }
+.codebox.cur { border-color: var(--accent); }
+.codeboxes.bad .codebox { border-color: var(--danger); }
+.codeboxes.locked .codebox { opacity: .45; }
+.cdot { inline-size: 16px; block-size: 16px; border-radius: 50%; background: var(--ink); }
+.codeerr { min-block-size: 20px; margin: 0; text-align: center; }
+.codepad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; inline-size: 100%; max-inline-size: 420px; }
+.codepad .kpk { block-size: 64px; min-block-size: 52px; font-size: var(--fs-l); font-weight: 600; box-shadow: none; padding: 0; }
+.codepad .kpk svg { inline-size: 28px; block-size: 28px; }
+@media (max-height: 700px) { .codepad .kpk { block-size: 56px; } .codebox { block-size: 56px; } }
+.dlg-ap .codepad .kpk { block-size: 52px; }
+.authscr { display: flex; flex-direction: column; gap: 12px; }
+.authscr .screen-title { margin-bottom: 0; }
+.authscr .sub { margin-bottom: 0; }
+.authscr.code { gap: 8px; }
+@media (max-height: 700px) { .authscr.code .back { margin-top: 0; } .authscr.code .screen-title { font-size: var(--fs-l); } }
+.authcard { padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+.aurow { display: flex; gap: 8px; align-items: center; }
+.aurow .field { flex: 1; min-inline-size: 0; }
+.aurow .tokbtn { inline-size: 48px; block-size: 48px; display: grid; place-items: center; border: 0; background: none; padding: 0; flex: none; }
+.banner.b-danger { background: var(--danger-tint); color: var(--danger); }
+.dellist { margin: 0; padding-inline-start: 22px; display: flex; flex-direction: column; gap: 4px; }
+/* dialogue Ajouter un profil */
+.aphead { font-size: var(--fs-s); font-weight: 600; color: var(--ink-dim); margin-top: 6px; }
+.aprow { display: flex; align-items: center; gap: 10px; inline-size: 100%; min-block-size: 56px; padding: 0 4px; border: 0; border-bottom: 1px solid var(--paper-grid); background: none; color: var(--ink); font-size: var(--fs-m); font-weight: 600; text-align: start; }
+.aprow .ell { flex: 1; }
+.aprow > svg:last-child { inline-size: 24px; block-size: 24px; color: var(--ink-dim); }
+.aprow[aria-disabled="true"] { opacity: .6; }
+.apsearch { position: relative; display: flex; align-items: center; }
+.apsearch > svg { position: absolute; left: 14px; inline-size: 20px; block-size: 20px; color: var(--ink-dim); pointer-events: none; }
+.apsearch .field { inline-size: 100%; padding-inline-start: 44px; }
+dialog.dlg-ap { position: relative; }
+dialog.dlg-ap:has(.apback) h2 { padding-inline-start: 40px; }
+.apback { position: absolute; left: 10px; top: 18px; }
+@media (max-height: 700px) { .apback { top: 8px; } .dlg-ap .codewrap { gap: 4px; } }
+.apkeep { min-block-size: 56px; }
+dialog.dlg-ap { max-block-size: 88dvh; overflow-y: auto; }
+.outbox { min-block-size: 44px; font-size: var(--fs-s); font-weight: 600; color: var(--ink-dim); gap: 6px; padding-inline: 8px; }
+.outbox svg { inline-size: 16px; block-size: 16px; }
+.oblist, .rdiff { margin: 0; padding-inline-start: 20px; display: flex; flex-direction: column; gap: 4px; }
+/* hub Stats */
+.hub { display: flex; flex-direction: column; gap: 10px; }
+.hub .screen-title { margin-bottom: 0; }
+.seg.hubseg, .seg.pseg { inline-size: 100%; }
+@media (max-width: 419px) { .seg.s13 button { font-size: var(--fs-s); font-weight: 600; padding-inline: 4px; } }
+.tabs { display: flex; gap: 0; border-bottom: 1px solid var(--paper-rule); overflow-x: auto; scrollbar-width: none; }
+.tab { position: relative; flex: none; min-block-size: 48px; padding: 0 8px; border: 0; background: none; font-size: var(--fs-s); font-weight: 600; color: var(--ink-dim); white-space: nowrap; }
+.tab[aria-selected="true"] { color: var(--ink); }
+.tab[aria-selected="true"]::after { content: ""; position: absolute; inset-inline: 8px; bottom: 0; block-size: 3px; border-radius: 2px; background: var(--accent); }
+.lbgrid { display: flex; flex-direction: column; gap: 12px; }
+@media (min-width: 900px) { .lbgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.lbcard { padding: 12px 12px 8px; }
+.lbhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.lbmore { min-block-size: 44px; font-size: var(--fs-s); padding: 0 4px; gap: 2px; color: var(--ink); }
+.lbmore svg { inline-size: 18px; block-size: 18px; }
+.lbrow { inline-size: 100%; min-block-size: 52px; gap: 8px; padding: 4px 8px; border: 0; border-bottom: 1px solid var(--paper-grid); background: none; color: var(--ink); text-align: start; }
+.lbrow .tok { inline-size: 28px; block-size: 28px; }
+.lbrow .nm { min-inline-size: 0; }
+.lbrow .sc { font-size: var(--fs-m); }
+.lbrow .unit { font-size: var(--fs-s); font-weight: 400; color: var(--ink-dim); }
+.rk.p1, .rk.p2, .rk.p3 { inline-size: 28px; block-size: 28px; border-radius: var(--r-pill); display: inline-grid; place-items: center; font-size: var(--fs-s); font-weight: 800; flex: none; }
+.rk.p1 { background: var(--accent); color: var(--on-accent); }
+.rk.p2 { background: var(--accent-tint); border: 2px solid var(--accent); color: var(--ink); }
+.rk.p3 { background: var(--paper); border: 2px solid var(--paper-rule); color: var(--ink); }
+.lbrow .rk:not(.p1):not(.p2):not(.p3) { font-size: var(--fs-m); color: var(--ink-dim); }
+.lbdots { text-align: center; color: var(--ink-dim); font-size: var(--fs-s); }
+.lbempty, .lbload { text-align: center; padding: 16px 0; }
+.lbload { min-block-size: 120px; display: grid; place-items: center; }
+.pllist { padding: 0 12px; }
+.plrow { inline-size: 100%; border: 0; border-bottom: 1px solid var(--paper-grid); background: none; color: var(--ink); text-align: start; padding: 0; }
+.plrow:last-child { border-bottom: 0; }
+.plrow .nm { flex: 1; min-inline-size: 0; display: flex; flex-direction: column; }
+.plrow > svg:last-child { inline-size: 24px; block-size: 24px; color: var(--ink-dim); }
+.plhead { display: flex; align-items: center; gap: 12px; }
+.plhead .tok { inline-size: 64px; block-size: 64px; }
+.plhead .screen-title { margin: 0; overflow-wrap: anywhere; }
+.playerscr, .boardscr, .adminscr { display: flex; flex-direction: column; gap: 10px; }
+.vscard { padding: 16px; }
+.places { padding: 4px 12px; }
+.plrow2 { display: flex; align-items: center; gap: 8px; inline-size: 100%; min-block-size: 56px; border: 0; border-bottom: 1px solid var(--paper-grid); background: none; color: var(--ink); text-align: start; padding: 0; }
+.plrow2 .nm { flex: 1; display: flex; flex-direction: column; }
+.plc { font-size: var(--fs-m); font-weight: 800; color: var(--ink-dim); }
+.recentl { padding: 4px 12px; }
+.rgame { min-block-size: 56px; padding: 6px 0; border-bottom: 1px solid var(--paper-grid); }
+.rgame:last-child { border-bottom: 0; }
+.rres { display: flex; align-items: center; gap: 6px; }
+.rres svg { inline-size: 16px; block-size: 16px; color: var(--accent-press); }
+.rres .sc { margin-inline-start: auto; font-weight: 600; }
+.admlogs { padding: 4px 12px; }
+.admlog { min-block-size: 56px; padding: 6px 0; border-bottom: 1px solid var(--paper-grid); }
+.admlog:last-child { border-bottom: 0; }
+.admact { inline-size: 100%; border: 0; border-bottom: 1px solid var(--paper-rule); background: none; color: var(--ink); text-align: start; font-size: var(--fs-m); font-weight: 600; }
+.admact .t { flex: 1; }
+.admact svg { inline-size: 24px; block-size: 24px; flex: none; }
+.admact.danger { color: var(--danger); }
+.admgame { display: flex; inline-size: 100%; min-block-size: 56px; border: 0; border-bottom: 1px solid var(--paper-grid); background: none; color: var(--ink); text-align: start; padding: 6px 0; }
+.admgame .nm { display: flex; flex-direction: column; }
+.tmppin { font-size: var(--fs-xl); font-weight: 800; text-align: center; letter-spacing: .5em; margin: 8px 0; }
+.guestoffer { padding: 16px; display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.guestoffer .btn { justify-content: flex-start; gap: 10px; }
+.guestoffer .btn .ell { flex: 1; text-align: start; }
+.endnote { justify-content: center; text-align: start; max-inline-size: 320px; }
+.endnote.bad svg { color: var(--danger-on-felt); }
+.phbtn { border: 0; background: none; color: inherit; padding: 0; inline-size: 100%; min-block-size: 44px; }
+.rrbtn { inline-size: 100%; border: 0; border-bottom: 1px solid var(--paper-rule); background: none; color: var(--ink); text-align: start; font: inherit; }
 </style>
 </head>
 <body>
@@ -868,6 +993,7 @@ dialog.help-dlg[open] { display: flex; }
    N'oublie pas la virgule en fin de ligne. Le point rouge apparaîtra tout seul.
    ===================================================================== */
 const NEWS = [
+  { id: "2026-12-31-classements", date: "2026-12-31", titre: "Profils et classements", texte: "Crée ton profil avec un pseudo et un code, joue au Gobelet et grimpe dans les classements du mois. Les nouvelles règles classiques : 5 000 points, sans seuil d'entrée." },
   { id: "2026-12-29-aide",     date: "2026-12-29", titre: "Aide et règles", texte: "Touche « ? » pour voir ce qui marque, sans quitter la partie. Tu peux aussi abandonner une partie, et l'appli va à l'essentiel." },
   { id: "2026-12-27-lent",     date: "2026-12-27", titre: "Vitesse Lent", texte: "Les bots prennent leur temps : idéal pour suivre chaque lancer." },
   { id: "2026-12-27-bots",     date: "2026-12-27", titre: "Joue contre des bots", texte: "6 personnalités et 3 niveaux, à ajouter depuis l'accueil." },
@@ -875,6 +1001,15 @@ const NEWS = [
   { id: "2026-12-07-appli",    date: "2026-12-07", titre: "Appli installable", texte: "Ajoute Farkle à ton écran d'accueil : une icône, et ça marche même hors ligne." },
   { id: "2026-12-01-v1",       date: "2026-12-01", titre: "Première version", texte: "Le compteur de scores est né : tu lances, l'appli compte." },
 ];
+/* =====================================================================
+   EN LIGNE (Supabase) — base TEST si l'adresse est dans TEST_HOSTS, sinon base PROD.
+   Clé publishable uniquement (jamais de clé service_role ici).
+   ===================================================================== */
+const SUPA = {
+  prod: { url: 'https://nvjndyxywplsqllcqnjs.supabase.co', key: 'sb_publishable_AVq3LwS3NGgTPqOF350WkQ_N72JoznA' },
+  test: { url: 'https://nvjndyxywplsqllcqnjs.supabase.co', key: 'sb_publishable_AVq3LwS3NGgTPqOF350WkQ_N72JoznA' } // = prod pour l'instant
+};
+const TEST_HOSTS = ['ferkeltest.vercel.app', 'localhost', '127.0.0.1'];
 /* CORE:START */
 /* ============================================================
    FarkleCore — logique pure (aucun accès DOM / stockage).
@@ -884,8 +1019,8 @@ const FarkleCore = (() => {
   'use strict';
 
   const DEFAULT_RULES = Object.freeze({
-    target: 10000,        // score à atteindre
-    entry: 500,           // seuil d'entrée (0 = désactivé)
+    target: 5000,         // score à atteindre (règles classées V6 : 5 000)
+    entry: 0,             // seuil d'entrée (0 = désactivé ; règles classées : aucun)
     single1: 100,         // 1 seul
     single5: 50,          // 5 seul
     triple1: 1000,        // brelan de 1 (autres : face × 100)
@@ -1640,6 +1775,11 @@ const ICONS = {
   gear: '<path d="M10.4 5.2L10.7 2.6L13.3 2.6L13.6 5.2A7 7 0 0 1 15.7 6L17.7 4.4L19.6 6.3L18 8.3A7 7 0 0 1 18.8 10.4L21.4 10.7L21.4 13.3L18.8 13.6A7 7 0 0 1 18 15.7L19.6 17.7L17.7 19.6L15.7 18A7 7 0 0 1 13.6 18.8L13.3 21.4L10.7 21.4L10.4 18.8A7 7 0 0 1 8.3 18L6.3 19.6L4.4 17.7L6 15.7A7 7 0 0 1 5.2 13.6L2.6 13.3L2.6 10.7L5.2 10.4A7 7 0 0 1 6 8.3L4.4 6.3L6.3 4.4L8.3 6A7 7 0 0 1 10.4 5.2Z"/><circle cx="12" cy="12" r="3"/>',
   help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.4"/><path d="M12 17h.01"/>',
   next: '<path d="m9 6 6 6-6 6"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  key: '<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M15 8l2 2"/>',
+  erase: '<path d="M21 5H9l-6 7 6 7h12z"/><path d="m12 9 6 6M18 9l-6 6"/>',
   undo: '<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
   close: '<path d="M6 6l12 12M18 6 6 18"/>',
@@ -1758,6 +1898,7 @@ function cleanPlayers(list) {
     used.add(color); names.add(nameKey(name));
     const q = { id: typeof p.id === 'string' && p.id ? p.id : uid(), name, color };
     if (bot) q.bot = bot;
+    else if (p.profile === true) q.profile = true; // profil en ligne (pseudo) — sinon invité
     out.push(q);
   }
   return out;
@@ -1805,7 +1946,8 @@ function loadGame() {
     const ids = new Set(players.map(p => p.id));
     const turns = (Array.isArray(g.turns) ? g.turns : []).filter(t => t && ids.has(t.playerId)).map(t => ({
       playerId: t.playerId, points: Math.max(0, Math.round(Number(t.points) || 0)), farkle: !!t.farkle,
-      detail: t.detail && typeof t.detail === 'object' ? t.detail : null, ...(t.bot === true ? { bot: true } : {})
+      detail: t.detail && typeof t.detail === 'object' ? t.detail : null, ...(t.bot === true ? { bot: true } : {}),
+      ...(Number(t.at) > 0 ? { at: Number(t.at) } : {})
     }));
     const c = g.cur && typeof g.cur === 'object' ? g.cur : {};
     // mode absent dans une sauvegarde = ancienne version → « Dés »
@@ -1826,6 +1968,9 @@ function loadGame() {
     const rev = Math.max(0, Math.floor(Number(g.rev) || 0));
     const out = { id: typeof g.id === 'string' ? g.id : uid(), players, turns, cur, rules, cupBarrier, rev, startedAt: Number(g.startedAt) || Date.now() };
     if (lostTotal) out.lostTotal = lostTotal;
+    // classement (V6) : partie d'avant la mise à jour = non classée
+    out.rank = g.rank && typeof g.rank === 'object' ? { ok: !!g.rank.ok, reason: String(g.rank.reason || ''), name: typeof g.rank.name === 'string' ? g.rank.name : '' } : { ok: false, reason: 'legacy' };
+    if (g.submit && typeof g.submit === 'object') out.submit = g.submit;
     return out;
   } catch (e) { return null; }
 }
@@ -1842,7 +1987,6 @@ const state = {
   setup: cleanPlayers(store.get('setup', [])),
   recent: (Array.isArray(store.get('recent', [])) ? store.get('recent', []) : [])
     .filter(r => r && typeof r.name === 'string' && r.name.trim()).map(r => ({ name: r.name.trim().slice(0, MAX_NAME), color: Number(r.color) || 1 })),
-  archive: (Array.isArray(store.get('archive', [])) ? store.get('archive', []) : []).filter(a => a && Array.isArray(a.players)),
   carnetOpen: false,
   game: loadGame(),
   draftName: '',
@@ -1853,7 +1997,13 @@ const state = {
   // « instant » (ancienne vitesse) → « fast » (migration, réécrite au démarrage)
   botSpeed: store.get('botSpeed', 'normal') === 'instant' ? 'fast' : ['slow', 'normal', 'fast'].includes(store.get('botSpeed', 'normal')) ? store.get('botSpeed', 'normal') : 'normal',
   endBubble: null,
-  backOf: {}
+  backOf: {},
+  // V6 : en ligne
+  notes: [], setupRanked: false, auth: null,
+  statsTab: store.get('statsTab', 'boards') === 'players' ? 'players' : 'boards',
+  boardCat: ['records', 'regular', 'challenges', 'fun'].includes(store.get('boardCat', '')) ? store.get('boardCat', '') : 'records',
+  period: store.get('period', 'month') === 'all' ? 'all' : 'month',
+  boardKey: 'wins', playerPseudo: '', playersQ: '', playersN: 30
 };
 
 /* ---------- Sauvegarde versionnée (plusieurs onglets) ----------
@@ -1888,8 +2038,6 @@ function resyncFromStorage() {
   if (state.cupAnim) cupAbort();
   if (dlg.open) closeDialog(true);
   state.game = loadGame();
-  const arch = store.get('archive', []);
-  state.archive = (Array.isArray(arch) ? arch : []).filter(a => a && Array.isArray(a.players));
   state.cupLive = '';
   state.carnetOpen = false;
   setFlash({ kind: 'undo', text: 'La partie a changé dans un autre onglet.' }, 3000);
@@ -1900,7 +2048,9 @@ function resyncFromStorage() {
 // pour ne jamais appliquer un geste prévu sur l'ancien état) ou dès que l'onglet redevient visible.
 let swallowClickUntil = 0;
 window.addEventListener('storage', ev => {
-  if (ev.key !== null && ev.key !== PREFIX + 'game' && ev.key !== PREFIX + 'archive') return;
+  if (ev.key === PREFIX + 'sessions') { sess.list = cleanSessions(store.get('sessions', [])); return; }
+  if (ev.key === PREFIX + 'outbox') { outbox.list = (Array.isArray(store.get('outbox', [])) ? store.get('outbox', []) : []).filter(e => e && e.id && e.journal); return; }
+  if (ev.key !== null && ev.key !== PREFIX + 'game') return;
   if (ev.key === PREFIX + 'game' && state.game) {
     try { const g = JSON.parse(ev.newValue || 'null'); if (g && g.id === state.game.id && (Number(g.rev) || 0) === (state.game.rev || 0)) return; } catch (e) { /* ignoré */ }
   }
@@ -1918,8 +2068,8 @@ document.addEventListener('pointerdown', staleGate, true);
 document.addEventListener('keydown', staleGate, true);
 document.addEventListener('click', ev => { if (performance.now() < swallowClickUntil) { ev.preventDefault(); ev.stopPropagation(); swallowClickUntil = 0; } }, true);
 document.addEventListener('visibilitychange', () => { if (!document.hidden && state.stale) resyncFromStorage(); });
-const saveSetup = () => { clearAbandonUndo(); return store.set('setup', state.setup); }; // la liste change : plus de « Rétablir »
-const saveRules = () => store.set('rules', state.rules);
+const saveSetup = () => { clearAbandonUndo(); const r = store.set('setup', state.setup); try { purgeTempSessions(); } catch (e) { /* démarrage */ } return r; }; // la liste change : plus de « Rétablir »
+const saveRules = () => { state.setupRanked = false; return store.set('rules', state.rules); }; // toucher aux Réglages retire « règles classées pour cette partie »
 /** Règles de la partie en cours (figées au démarrage). Les réglages ne valent que pour les prochaines parties. */
 const gameRules = () => (state.game && state.game.rules) || state.rules;
 const comp = () => state.game ? Core.computeGame(state.game.players, state.game.turns, gameRules()) : null;
@@ -1937,31 +2087,17 @@ function applyTheme() {
 }
 
 /* ---------- Archive / statistiques ---------- */
-function syncArchive() {
-  const g = state.game;
-  if (!g) return;
-  const c = comp();
-  const before = state.archive.length;
-  state.archive = state.archive.filter(a => a.id !== g.id);
-  // une partie avec au moins un bot ne compte pour personne
-  if (c.finished && !hasBots(g.players)) {
-    state.archive.push({
-      id: g.id, endedAt: Date.now(),
-      players: g.players.map(p => {
-        const cp = c.byId[p.id];
-        return { name: p.name, color: p.color, final: cp.score, won: c.winners.includes(p.id),
-          turns: cp.turns, totalPoints: cp.totalPoints, bestTurn: cp.bestTurn, farkles: cp.farkles };
-      })
-    });
-  }
-  if (c.finished || before !== state.archive.length) store.set('archive', state.archive);
-}
+/** (V6) Les stats locales n'existent plus : une partie terminée et classée part au classement en ligne. */
+function syncArchive() { onGameState(); }
 
 /* ---------- Navigation ---------- */
 function go(screen) {
   if (screen !== state.screen && state.cupAnim) cupAbort();
   if (screen !== state.screen && state.screen === 'home') clearAbandonUndo(); // on quitte l'accueil : plus de « Rétablir »
-  if ((screen === 'help' || screen === 'news') && screen !== state.screen) state.backOf[screen] = state.screen;
+  if (['help', 'news', 'auth', 'player', 'board', 'admin'].includes(screen) && screen !== state.screen && !(screen === 'player' && state.screen === 'auth')) state.backOf[screen] = state.screen;
+  if (screen !== state.screen && state.screen === 'end' && !(screen === 'auth' && state.auth && state.auth.done && state.auth.done.guestId)) flushHeldSubmit(); // la partie retenue pour les invités part maintenant
+  if (screen !== state.screen && state.screen === 'admin' && adm.token) { rpc('logout', { p_token: adm.token }); adm.token = null; } // session admin fermée en quittant l'écran
+  if (screen !== state.screen && state.notesShown) { state.notes = []; state.notesShown = false; }
   if (screen !== state.screen) {
     if (['home', 'game', 'sheet', 'stats', 'end'].includes(state.screen)) state.prev = state.screen;
     state.screen = screen;
@@ -2020,18 +2156,26 @@ function cycleColor(id) {
   render();
 }
 function rememberRecent(players) {
-  const list = players.filter(p => !p.bot).map(p => ({ name: p.name, color: p.color }));
+  const list = players.filter(p => !p.bot && !p.profile).map(p => ({ name: p.name, color: p.color }));
   for (const r of state.recent) if (!list.some(x => nameKey(x.name) === nameKey(r.name))) list.push(r);
   state.recent = list.slice(0, 20);
   store.set('recent', state.recent);
 }
-function startGame(players) {
+function startGame(players, opts) {
   if (players.length < 2 || !players.some(p => !p.bot)) return;
+  opts = opts || {};
+  // règles : celles des Réglages, ou les règles classées pour cette partie seulement
+  const rules = Core.normalizeRules(opts.ranked || state.setupRanked ? RANKED_RULES : (opts.rules || state.rules));
+  // au moins un profil et des règles non classées : avertir avant de commencer
+  if (!opts.confirmed && players.some(p => p.profile && sessionOf(p.name)) && !Core.sameRules(rules, RANKED_RULES)) { askRankedRules(players, rules); return; }
   clearAbandonUndo();
+  flushHeldSubmit();
   state.game = {
-    id: uid(), players: players.map(p => Object.assign({ id: p.id, name: p.name, color: p.color }, p.bot ? { bot: p.bot } : {})),
-    turns: [], cur: freshCur(state.modePref), rules: Core.normalizeRules(state.rules), cupBarrier: 0, startedAt: Date.now()
+    id: gameUid(), players: players.map(p => Object.assign({ id: p.id, name: p.name, color: p.color }, p.bot ? { bot: p.bot } : {}, p.profile ? { profile: true } : {})),
+    turns: [], cur: freshCur(state.modePref), rules, cupBarrier: 0, startedAt: Date.now()
   };
+  state.game.rank = rankStatus(state.game.players, rules);
+  state.setupRanked = false;
   state.flash = null;
   rememberRecent(players);
   saveGame(true);
@@ -2040,7 +2184,6 @@ function startGame(players) {
 function abandonGame() {
   clearTimeout(botRt.timer); botRt.timer = 0;
   if (state.cupAnim) cupAbort();
-  if (state.game) { const id = state.game.id; const n = state.archive.length; state.archive = state.archive.filter(a => a.id !== id); if (n !== state.archive.length) store.set('archive', state.archive); }
   state.game = null;
   state.flash = null;
   saveGame(true);
@@ -2096,7 +2239,7 @@ function cash() {
   if (g.cur.mode === 'cup' && cupInfo().farkle) return;
   const cc = currentCash(c);
   if (!cc.ok) return;
-  g.turns.push({ playerId: c.currentPlayerId, points: cc.total, farkle: false, detail: captureDetail() });
+  g.turns.push({ playerId: c.currentPlayerId, points: cc.total, farkle: false, detail: captureDetail(), at: Date.now() });
   g.cur = freshCur(g.cur.mode);
   setFlash(null);
   afterTurn();
@@ -2117,7 +2260,7 @@ function doFarkle() {
   const g = state.game, c = comp();
   if (!c || !c.currentPlayerId) return;
   const pid = c.currentPlayerId;
-  g.turns.push({ playerId: pid, points: 0, farkle: true, detail: captureDetail() });
+  g.turns.push({ playerId: pid, points: 0, farkle: true, detail: captureDetail(), at: Date.now() });
   g.cur = freshCur(g.cur.mode);
   state.carnetOpen = false;
   saveGame(); syncArchive();
@@ -2212,6 +2355,12 @@ function setMode(mode) {
   if (!g || g.cur.mode === mode || state.cupAnim) return;
   const lock = modeLock(mode);
   if (lock) { setFlash({ kind: 'undo', text: lock }, 3000); render(); return; }
+  const cp = pById(comp().currentPlayerId);
+  if (mode === 'dice' && g.rank && g.rank.ok && cp && cp.profile && !g._diceOk) {
+    openDialog({ title: 'Passer en mode Dés\u00A0?', text: 'Avec tes vrais dés, la partie ne sera plus classée, pour personne.',
+      buttons: [{ label: 'Annuler' }, { label: 'Passer en mode Dés', kind: 'primary', action: () => { g.rank = { ok: false, reason: 'dice', name: cp.name }; setMode(mode); } }] });
+    return;
+  }
   g.cur = freshCur(mode);
   state.modePref = mode;
   store.set('mode', mode);
@@ -2225,7 +2374,7 @@ function openDialog(opts) {
   if (helpOpen()) closeHelpBubble(); // jamais deux dialogues : la bulle d'aide se ferme d'abord
   if (dlg.open) closeDialog(true);
   const a = document.activeElement;
-  dlgCtx = { returnK: a && a.dataset ? a.dataset.k : null, destructive: !!opts.destructive, onCancel: opts.onCancel || null };
+  dlgCtx = { returnK: a && a.dataset ? a.dataset.k : null, destructive: !!opts.destructive, onCancel: opts.onCancel || null, noEscape: !!opts.noEscape };
   fillDialog(opts);
   try { dlg.showModal(); } catch (e) { dlg.setAttribute('open', ''); }
   const first = dlg.querySelector('[data-autofocus]') || dlg.querySelector('.dlg-actions button');
@@ -2258,7 +2407,7 @@ function closeDialog(cancelled) {
   }
   if (state.game) botSchedule(); // reprise du tour d'un bot (pause pendant le dialogue)
 }
-dlg.addEventListener('cancel', ev => { ev.preventDefault(); closeDialog(true); });
+dlg.addEventListener('cancel', ev => { ev.preventDefault(); if (dlgCtx && dlgCtx.noEscape) return; closeDialog(true); });
 dlg.addEventListener('click', ev => {
   if (ev.target !== dlg || !dlgCtx || dlgCtx.destructive) return;
   const r = dlg.getBoundingClientRect();
@@ -2305,7 +2454,7 @@ function renderHome(c) {
   const title = h('div', { class: 'h-title' },
     h('h1', { class: 't-xl', tabindex: '-1', text: 'Farkle' }),
     h('p', { class: 'dim', text: "On lance, l'appli compte." }),
-    btn({ class: 'btn btn-quiet learn', 'data-k': 'learn', onclick: () => go('help') }, icon('help'), 'Apprends à jouer'));
+    btn({ class: 'btn btn-quiet learn', 'data-k': 'learn', onclick: () => go('help') }, icon('help'), 'Apprends à jouer'), notesLine());
 
   let resume = null;
   if (running) {
@@ -2316,7 +2465,7 @@ function renderHome(c) {
       h('div', { class: 'who' },
         h('div', { class: 'tok-stack' }, g.players.map(p => ptoken(p, gi, 40))),
         leaders.length ? h('span', { class: 'w6', text: pById(leaders[0].id).name + ' mène : ' + fmt(c.maxScore) }) : null),
-      hasBots(g.players) ? h('p', { class: 'meta', text: 'Avec bots · hors statistiques' }) : null,
+      h('p', { class: 'meta', text: g.rank && g.rank.ok ? 'Partie classée' : 'Non classée : ' + rankReasonText(g.rank || { reason: 'legacy' }) }),
       h('div', { class: 'resume-acts' },
         btn({ class: 'btn btn-farkle', 'data-k': 'abandon-home', onclick: askAbandon }, 'Abandonner'),
         btn({ class: 'btn btn-primary', 'data-k': 'resume', onclick: () => go('game') }, 'Reprendre')));
@@ -2331,7 +2480,12 @@ function renderHome(c) {
     const nameBtn = isBot(p)
       ? h('span', { class: 'pname bname', 'data-k': 'pn-' + p.id }, h('span', { class: 'ell', text: p.name }), h('span', { class: 'sr-only', text: ', bot ' + botLevelWord(p).toLowerCase() }),
         h('span', { 'aria-hidden': 'true' }, botLevelTag(p)))
-      : btn({ class: 'pname ell', 'data-k': 'pn-' + p.id, 'aria-label': p.name + ' (modifier le nom)', onclick: ev => editName(ev.currentTarget, p) }, p.name);
+      : p.profile
+        // profil : pseudo non modifiable, tap → sa page
+        ? btn({ class: 'pname bname', 'data-k': 'pn-' + p.id, 'aria-label': p.name + ', profil. Voir son profil', onclick: () => openPlayer(p.name) },
+          h('span', { class: 'ell', text: p.name }), h('span', { class: 'bot-lvl', text: sessionOf(p.name) && sessionOf(p.name).temp ? 'Profil · pour cette partie' : sessionOf(p.name) ? 'Profil' : 'Profil · non connecté' }))
+        : btn({ class: 'pname bname', 'data-k': 'pn-' + p.id, 'aria-label': p.name + ', invité (modifier le nom)', onclick: ev => editName(ev.currentTarget, p) },
+          h('span', { class: 'ell', text: p.name }), h('span', { class: 'bot-lvl', text: 'Invité' }));
     return h('div', { class: 'prow' + (isBot(p) ? ' botrow' : '') },
       btn({ class: 'tokbtn', 'data-k': 'pc-' + p.id, 'aria-label': 'Changer la couleur ' + deNom(p.name), onclick: () => cycleColor(p.id) }, ptoken(p, ini, 40)),
       nameBtn,
@@ -2345,11 +2499,11 @@ function renderHome(c) {
   let addZone;
   if (n >= MAX_PLAYERS) addZone = h('p', { class: 't-s dim', style: 'margin-top:12px', text: '8 joueurs maximum.' });
   else {
-    const input = h('input', { class: 'field', type: 'text', id: 'newname', 'data-k': 'newname', placeholder: 'Nom du joueur',
-      maxlength: MAX_NAME, autocomplete: 'off', enterkeyhint: 'done', 'aria-label': 'Nom du joueur', 'aria-describedby': 'newname-err' });
+    const input = h('input', { class: 'field', type: 'text', id: 'newname', 'data-k': 'newname', placeholder: 'Prénom d\u2019un invité',
+      maxlength: MAX_NAME, autocomplete: 'off', enterkeyhint: 'done', 'aria-label': 'Prénom d\u2019un invité', 'aria-describedby': 'newname-err' });
     input.value = state.draftName;
     const err = h('p', { class: 'err', id: 'newname-err', 'aria-live': 'polite' });
-    const addBtn = btn({ class: 'btn btn-primary add', 'data-k': 'addbtn', 'aria-label': 'Ajouter le joueur', onclick: submit }, icon('plus'));
+    const addBtn = btn({ class: 'btn btn-primary add', 'data-k': 'addbtn', 'aria-label': 'Ajouter l\u2019invité', onclick: submit }, icon('plus'));
     function check() {
       const v = input.value.trim();
       const dup = v && setup.some(p => nameKey(p.name) === nameKey(v));
@@ -2367,7 +2521,8 @@ function renderHome(c) {
     const allBots = Core.BOT_ORDER.every(id => setup.some(p => p.bot === id));
     const botBtn = btn({ class: 'btn btn-paper block addbot', 'data-k': 'addbot', disabled: allBots, onclick: openBotDialog },
       icon('bot'), allBots ? 'Tous les bots sont là' : 'Ajouter un bot');
-    addZone = h('div', null, h('div', { class: 'addrow' }, input, addBtn), err, botBtn);
+    const profBtn = btn({ class: 'btn btn-paper block addbot', 'data-k': 'addprofile', onclick: openAddProfile }, icon('user'), 'Ajouter un profil');
+    addZone = h('div', null, h('div', { class: 'addrow' }, input, addBtn), err, profBtn, botBtn);
   }
   const undoLine = state.removed ? h('div', { class: 'undo-line', role: 'status' },
     h('span', { text: state.removed.player.name + ' retiré.' }),
@@ -2378,7 +2533,7 @@ function renderHome(c) {
     h('p', { class: 'sec-help', text: 'Le premier de la liste commence.' }),
     h('div', { class: 'paper plist' }, rows, addZone),
     undoLine,
-    hasBots(setup) ? noStatsNote('Partie avec bots : pas de statistiques.', 'h-nostats') : null);
+    rankNote());
 
   const chips = state.recent.filter(r => !setup.some(p => nameKey(p.name) === nameKey(r.name))).slice(0, 8);
   const recent = chips.length && n < MAX_PLAYERS ? h('section', { class: 'h-recent', 'aria-labelledby': 'recent-h' },
@@ -2408,10 +2563,10 @@ function renderHome(c) {
   const start = h('div', { class: 'h-start' }, startBtn);
 
   const unread = newsUnread();
-  const foot = h('div', { class: 'h-foot' }, btn({ class: 'btn btn-quiet newslink', 'data-k': 'news', 'aria-label': unread ? 'Nouveautés, nouveau' : 'Nouveautés',
+  const foot = h('div', { class: 'h-foot' }, outboxBtn(), btn({ class: 'btn btn-quiet newslink', 'data-k': 'news', 'aria-label': unread ? 'Nouveautés, nouveau' : 'Nouveautés',
     onclick: () => go('news') }, h('span', { text: 'Nouveautés' }), unread ? h('span', { class: 'ndot', 'aria-hidden': 'true' }) : null));
   return h('div', { class: 'home' },
-    h('div', { class: 'col' }, title, resume, rulesSec),
+    h('div', { class: 'col' }, title, resume, homeMe(), rulesSec),
     h('div', { class: 'col' }, players, recent, start), foot);
 }
 function editName(button, p) {
@@ -3103,7 +3258,7 @@ function farkleOutcome(c, p) {
 function cupFarkleNext() {
   const g = state.game, c = comp();
   if (!c || !c.currentPlayerId || state.cupAnim || !cupInfo().farkle) return;
-  g.turns.push({ playerId: c.currentPlayerId, points: 0, farkle: true, detail: captureDetail() });
+  g.turns.push({ playerId: c.currentPlayerId, points: 0, farkle: true, detail: captureDetail(), at: Date.now() });
   g.cur = freshCur('cup');
   state.cupLive = '';
   setFlash(null);
@@ -4057,7 +4212,7 @@ function botFinishTurn() {
   if (!isBot(p) || !botIsDone()) return false;
   const t = botPendingTurn();
   const detail = { mode: 'cup', cur: { mode: 'cup', throws: clone(g.cur.throws), selection: g.cur.selection.slice() } };
-  g.turns.push({ playerId: p.id, points: t.points, farkle: t.farkle, bot: true, detail });
+  g.turns.push({ playerId: p.id, points: t.points, farkle: t.farkle, bot: true, detail, at: Date.now() });
   g.cupBarrier = g.turns.length; // le tour d'un bot ne s'annule pas
   void B;
   g.cur = freshCur(state.modePref);
@@ -4344,7 +4499,7 @@ function openBotDialog() {
       stateTxt ? h('span', { class: 'bp-st t', text: stateTxt }) : h('span', { class: 'bp-st', 'aria-hidden': 'true' }, icon(inGame ? 'check' : 'plus')));
     });
     fillDialog({
-      title: 'Ajouter un bot', text: 'Les parties avec bots ne comptent pas dans les statistiques.',
+      title: 'Ajouter un bot', text: 'Les bots peuvent jouer les parties classées, ils ne sont jamais classés.',
       content: [h('div', { class: 'botlist' }, rows), h('p', { class: 'helpline bot-count', text: n + '/8 dans la partie' })],
       buttons: [{ label: 'Terminé', kind: 'primary' }]
     });
@@ -4496,7 +4651,8 @@ function renderHelp() {
       li('On choisit en haut de la piste, en début de tour.'),
       li(b('Annuler'), ' défait ta dernière action. Un lancer du gobelet, lui, ne se rejoue pas.'),
       li(b('Feuille'), ' : tous les tours de la partie, comme un carnet. Elle se lit seulement ; pour corriger, utilise Annuler.'),
-      li(b('Bots'), ' : ajoute-les depuis l\u2019accueil avec « Ajouter un bot ». Pendant leur tour, choisis la vitesse : Lent, Normal ou Rapide. « Passer ce tour » saute l\u2019animation, « Tout passer » enchaîne jusqu\u2019au prochain humain. Les parties avec bots ne comptent pas dans les stats.'),
+      li(b('Bots'), ' : ajoute-les depuis l\u2019accueil avec « Ajouter un bot ». Pendant leur tour, choisis la vitesse : Lent, Normal ou Rapide. « Passer ce tour » saute l\u2019animation, « Tout passer » enchaîne jusqu\u2019au prochain humain. Les bots ne sont jamais classés.'),
+      li(b('Classements'), ' : avec un profil, tes parties au Gobelet en règles classiques comptent. Les bots peuvent jouer, ils ne sont jamais classés.'),
       li('Le ', b('?'), ' en haut de l\u2019écran montre ce qui marque, à tout moment.'))),
     sec('Conseils de débutant', false, h('ul', null,
       li('Avec 1-5-5, garde seulement le 1 : tu relances 5 dés au lieu de 3, et tu as plus de chances de marquer gros.'),
@@ -4539,7 +4695,7 @@ function askLostTotal() {
   const buttons = [{ label: 'Rejouer ce tour', action: forget }];
   if (ok) buttons.push({ label: 'Encaisser ' + fmt(v), kind: 'primary', action: () => {
     delete g.lostTotal;
-    g.turns.push({ playerId: p.id, points: v, farkle: false, detail: null });
+    g.turns.push({ playerId: p.id, points: v, farkle: false, detail: null, at: Date.now() });
     g.cur = freshCur(state.modePref);
     afterTurn();
   } });
@@ -4576,9 +4732,7 @@ function doAbandon() {
   undoAbandon = { game: clone(state.game), setup: clone(state.setup) };
   const id = state.game.id;
   abandonGame();
-  const before = state.archive.length;
-  state.archive = state.archive.filter(a => a.id !== id);
-  if (before !== state.archive.length) store.set('archive', state.archive);
+  void id;
   state.setup = [];
   store.set('setup', []);
   state.draftName = '';
@@ -4597,6 +4751,1120 @@ function restoreAbandon() {
   saveGame(true);
   if (botTurnActive()) botRt.paused = true;
   render();
+}
+
+/* ======================================================================
+   V6 — En ligne (Supabase, appels REST « rpc ») : profils, file d'attente, classements.
+   Aucune bibliothèque. Sans réseau (artefact, hors ligne) : tout reste jouable, rien d'agressif.
+   ====================================================================== */
+const RANKED_RULES = Core.normalizeRules(Core.DEFAULT_RULES); // règles classées = nouvelles règles par défaut (5 000, sans seuil)
+/** Base à utiliser : test si l'adresse est dans TEST_HOSTS, sinon prod. Réglage de test (passerelle locale)
+    lu UNIQUEMENT sous automatisation (navigator.webdriver) ou en localhost. */
+function supaConf() {
+  let host = '';
+  try { host = location.hostname || ''; } catch (e) { /* ignoré */ }
+  const base = TEST_HOSTS.includes(host) ? SUPA.test : SUPA.prod;
+  const testable = navigator.webdriver === true || host === 'localhost' || host === '127.0.0.1';
+  const o = testable ? store.get('supaTest', null) : null;
+  if (o && typeof o.url === 'string' && /^https?:\/\//.test(o.url)) return { url: o.url.replace(/\/+$/, ''), key: o.key || base.key };
+  // sous automatisation sans passerelle de test : jamais d'appel à une vraie base
+  if (navigator.webdriver === true) return null;
+  return base;
+}
+const net = { seen: store.get('netSeen', false) === true, last: null, inflight: 0 };
+const OFFLINE = { ok: false, error: 'offline', message: 'Pas de connexion. Réessaie quand tu es en ligne.' };
+/** Appel RPC : toujours un objet { ok, … } (erreurs réseau → { ok:false, error:'offline' | 'server' }). */
+/** Aperçu « artefact » (iframe isolée, origine opaque) : jamais d'appel réseau. */
+const ARTIFACT = (() => { try { return window.self !== window.top && (location.origin === 'null' || /claude/i.test(location.hostname)); } catch (e) { return true; } })();
+async function rpc(fn, args) {
+  const conf = ARTIFACT ? null : supaConf();
+  // hors ligne (le navigateur le sait) : pas d'appel inutile, état « sans connexion » tout de suite
+  if (!conf || navigator.onLine === false) { net.last = 'offline'; return OFFLINE; }
+  let ctl = null, timer = 0;
+  try {
+    ctl = typeof AbortController === 'function' ? new AbortController() : null;
+    if (ctl) timer = setTimeout(() => ctl.abort(), 15000);
+    net.inflight++;
+    const res = await fetch(conf.url + '/rest/v1/rpc/' + fn, {
+      method: 'POST', cache: 'no-store', signal: ctl ? ctl.signal : undefined,
+      headers: { 'Content-Type': 'application/json', apikey: conf.key, Authorization: 'Bearer ' + conf.key },
+      body: JSON.stringify(args || {})
+    });
+    if (!res.ok) { net.last = 'server'; return { ok: false, error: 'server', http: res.status, message: 'Le serveur ne répond pas. Réessaie dans un moment.' }; }
+    const j = await res.json();
+    net.last = 'ok';
+    if (!net.seen) { net.seen = true; store.set('netSeen', true); }
+    return j && typeof j === 'object' ? j : { ok: false, error: 'server', message: 'Le serveur ne répond pas. Réessaie dans un moment.' };
+  } catch (e) {
+    net.last = 'offline';
+    return OFFLINE;
+  } finally { clearTimeout(timer); net.inflight = Math.max(0, net.inflight - 1); }
+}
+const isNetErr = r => !r || r.error === 'offline' || r.error === 'server';
+const netMsg = r => (r && r.error === 'server' ? 'Le serveur ne répond pas. Réessaie dans un moment.' : 'Pas de connexion. Réessaie quand tu es en ligne.');
+/** Identifiant de partie (uuid v4 si possible). */
+function gameUid() {
+  try { if (crypto && typeof crypto.randomUUID === 'function') return crypto.randomUUID(); } catch (e) { /* ignoré */ }
+  return 'g' + uid() + uid();
+}
+
+/* ---------- Sessions (plusieurs profils par téléphone) ----------
+   store 'sessions' : [{ pseudo, token, color, created, admin, mustChange, temp, until }]
+   temp : session « pour cette partie » (ami qui a tapé son code) — gardée jusqu'à l'envoi de ses parties, 12 h max. */
+const TEMP_MS = 12 * 3600 * 1000;
+const sess = { list: [] };
+function cleanSessions(v) {
+  return (Array.isArray(v) ? v : []).filter(x => x && typeof x.pseudo === 'string' && typeof x.token === 'string' && x.token)
+    .map(x => ({ pseudo: x.pseudo, token: x.token, color: Number(x.color) >= 1 && Number(x.color) <= 8 ? Number(x.color) : 1, created: x.created || null,
+      admin: !!x.admin, mustChange: !!x.mustChange, temp: !!x.temp, until: Number(x.until) || 0 }));
+}
+sess.list = cleanSessions(store.get('sessions', []));
+const saveSessions = () => store.set('sessions', sess.list);
+const sessionOf = pseudo => sess.list.find(x => nameKey(x.pseudo) === nameKey(pseudo)) || null;
+const keptSessions = () => sess.list.filter(x => !x.temp);
+function putSession(r, temp) {
+  const p = r.profile || {};
+  const old = sessionOf(p.pseudo);
+  const s = { pseudo: p.pseudo, token: r.token, color: Number(p.color) || 1, created: p.created_at || null, admin: !!p.is_admin,
+    mustChange: !!p.must_change_pin, temp: !!temp && !(old && !old.temp), until: temp ? Date.now() + TEMP_MS : 0 };
+  sess.list = sess.list.filter(x => nameKey(x.pseudo) !== nameKey(p.pseudo)).concat([s]);
+  saveSessions();
+  if (!s.temp) { store.del('meHidden'); }
+  return s;
+}
+function dropSession(pseudo) {
+  const n = sess.list.length;
+  sess.list = sess.list.filter(x => nameKey(x.pseudo) !== nameKey(pseudo));
+  if (n !== sess.list.length) saveSessions();
+}
+/** Sessions temporaires : effacées quand plus rien ne les utilise (partie en préparation, en cours, en file), ou après 12 h. */
+function purgeTempSessions() {
+  const used = new Set();
+  const add = n => used.add(nameKey(n));
+  state.setup.filter(p => p.profile).forEach(p => add(p.name));
+  if (state.game && !(comp() || {}).finished) state.game.players.filter(p => p.profile).forEach(p => add(p.name));
+  if (state.game && state.game.submit && ['hold', 'queued', 'sending'].includes(state.game.submit.state)) state.game.players.filter(p => p.profile).forEach(p => add(p.name));
+  outbox.list.forEach(e => (e.pseudos || []).forEach(add));
+  const now = Date.now();
+  const n = sess.list.length;
+  sess.list = sess.list.filter(x => !x.temp || (used.has(nameKey(x.pseudo)) && x.until > now));
+  if (n !== sess.list.length) saveSessions();
+}
+/** Au démarrage : vérifie chaque jeton (session expirée, code réinitialisé, profil supprimé…). */
+async function checkSessions() {
+  for (const s of sess.list.slice()) {
+    const r = await rpc('session_check', { p_token: s.token });
+    if (r.ok && r.profile) {
+      Object.assign(s, { pseudo: r.profile.pseudo, color: Number(r.profile.color) || s.color, created: r.profile.created_at || s.created,
+        admin: !!r.profile.is_admin, mustChange: !!r.profile.must_change_pin });
+    } else if (r.error === 'invalid_session') {
+      dropSession(s.pseudo);
+      state.notes.push('La session de ' + s.pseudo + ' est terminée : reconnecte-toi.');
+      // le profil disparaît de la partie en préparation (il redevient invité)
+      state.setup.forEach(p => { if (p.profile && nameKey(p.name) === nameKey(s.pseudo)) delete p.profile; });
+      saveSetup();
+    } else if (isNetErr(r)) break;
+  }
+  saveSessions();
+  if (['home', 'stats', 'player', 'board'].includes(state.screen)) render();
+}
+/** « Toi » s'il n'y a qu'un profil connecté (gardé) sur ce téléphone, sinon le pseudo. */
+const youName = pseudo => (keptSessions().length === 1 && nameKey(keptSessions()[0].pseudo) === nameKey(pseudo) ? 'Toi' : pseudo);
+
+/* ---------- Partie classée ? ---------- */
+const RANK_REASON = { noprofile: 'aucun profil', rules: 'règles modifiées', rules_changed: 'règles changées en cours de partie', legacy: 'commencée avant la mise à jour' };
+function rankStatus(players, rules) {
+  const profiles = players.filter(p => p.profile && sessionOf(p.name));
+  if (!profiles.length) return { ok: false, reason: 'noprofile' };
+  if (!Core.sameRules(Core.normalizeRules(rules), RANKED_RULES)) return { ok: false, reason: 'rules' };
+  return { ok: true, reason: '' };
+}
+const rankReasonText = r => (r.reason === 'dice' ? r.name + ' a joué en mode Dés' : RANK_REASON[r.reason] || 'non classée');
+/** Écarts entre des règles et les règles classées (lignes affichables). */
+function rulesDiff(R) {
+  const K = RANKED_RULES, out = [];
+  if (R.target !== K.target) out.push('Objectif : ' + fmt(R.target) + ' au lieu de ' + fmt(K.target));
+  if (R.entry !== K.entry) out.push('Seuil d\u2019entrée : ' + fmt(R.entry) + ' au lieu de aucun');
+  if (R.penaltyOn !== K.penaltyOn) out.push('Pénalité 3 Farkles : ' + (R.penaltyOn ? 'activée' : 'désactivée'));
+  if (R.lastRound !== K.lastRound) out.push('Dernier tour : ' + (R.lastRound ? 'activé' : 'désactivé'));
+  if (R.nKindMode !== K.nKindMode) out.push('4, 5 ou 6 identiques : ' + (R.nKindMode === 'fixed' ? 'fixe' : 'doublement'));
+  if (R.threePairsOn !== K.threePairsOn) out.push('Trois paires : ' + (R.threePairsOn ? 'activées' : 'désactivées'));
+  if (R.twoTriplesOn !== K.twoTriplesOn) out.push('Deux brelans : ' + (R.twoTriplesOn ? 'activés' : 'désactivés'));
+  for (const [k, lab] of [['single1', 'Un 1'], ['single5', 'Un 5'], ['triple1', 'Brelan de 1'], ['straight', 'Suite'], ['threePairs', 'Trois paires'], ['twoTriples', 'Deux brelans'], ['penalty', 'Pénalité'], ['fixed4', '4 identiques'], ['fixed5', '5 identiques'], ['fixed6', '6 identiques']]) {
+    if (R[k] !== K[k] && !(k === 'penalty' && !R.penaltyOn) && !(k.startsWith('fixed') && R.nKindMode !== 'fixed') && !(k === 'twoTriples' && !R.twoTriplesOn) && !(k === 'threePairs' && !R.threePairsOn)) out.push(lab + ' : ' + fmt(R[k]) + ' au lieu de ' + fmt(K[k]));
+  }
+  return out;
+}
+function askRankedRules(players, rules) {
+  openDialog({
+    title: 'Règles modifiées', text: 'Avec tes règles, cette partie ne comptera pas au classement.',
+    content: h('ul', { class: 'snote rdiff' }, rulesDiff(rules).map(t => h('li', { text: t }))),
+    buttons: [{ label: 'Annuler' }, { label: 'Jouer quand même', action: () => startGame(players, { rules, confirmed: true }) },
+      { label: 'Jouer en règles classées', kind: 'primary', action: () => startGame(players, { ranked: true, confirmed: true }) }]
+  });
+}
+
+/* ---------- Journal de partie (format game_submit) ---------- */
+function buildJournal(g) {
+  const seat = {};
+  g.players.forEach((p, i) => { seat[p.id] = i; });
+  const players = g.players.map(p => p.bot ? { kind: 'bot', bot: p.bot } : p.profile ? { kind: 'profile', pseudo: p.name } : { kind: 'guest', name: p.name });
+  let last = g.startedAt || Date.now();
+  const turns = g.turns.map(t => {
+    const d = t.detail;
+    const out = { seat: seat[t.playerId], end: t.farkle ? 'farkle' : 'bank', points: t.farkle ? 0 : t.points };
+    if (d && d.mode === 'cup' && d.cur && Array.isArray(d.cur.throws) && d.cur.throws.length) {
+      const th = d.cur.throws;
+      out.mode = 'cup';
+      out.throws = th.map((x, j) => ({ dice: x.dice.map(v => v.v),
+        keep: j < th.length - 1 ? x.dice.map((v, i) => (v.kept ? i : -1)).filter(i => i >= 0) : (t.farkle ? [] : (d.cur.selection || []).slice()) }));
+    } else if (d && d.mode === 'dice') {
+      out.mode = 'dice';
+      out.rolls = (d.rolls || []).concat(d.selection && d.selection.length ? [d.selection] : []);
+    } else out.mode = 'manual';
+    last = Math.max(last, Number(t.at) || last);
+    out.at = last;
+    return out;
+  });
+  const c = Core.computeGame(g.players, g.turns, g.rules);
+  return { id: g.id, rules: Core.normalizeRules(g.rules), startedAt: g.startedAt || Date.now(), endedAt: Math.max(last, Date.now() - 0),
+    players, turns, winners: c.winners.map(id => seat[id]), scores: g.players.map(p => c.byId[p.id].score) };
+}
+/** Un invité peut-il prendre la partie à son nom ? (tous ses tours au Gobelet) */
+const guestAllCup = (g, p) => g.turns.filter(t => t.playerId === p.id).every(t => t.detail && t.detail.mode === 'cup');
+
+/* ---------- File d'attente (envoi idempotent) ----------
+   store 'outbox' : [{ id, journal (sans jetons), pseudos, tokens: {pseudoKey: token}, names, at, needSession? }] */
+const outbox = { list: [], busy: false, timer: 0 };
+outbox.list = (Array.isArray(store.get('outbox', [])) ? store.get('outbox', []) : []).filter(e => e && e.id && e.journal);
+const saveOutbox = () => store.set('outbox', outbox.list);
+function enqueueGame(g) {
+  const journal = buildJournal(g);
+  const pseudos = g.players.filter(p => p.profile).map(p => p.name);
+  const tokens = {};
+  pseudos.forEach(ps => { const s = sessionOf(ps); if (s) tokens[nameKey(ps)] = s.token; });
+  outbox.list = outbox.list.filter(e => e.id !== g.id).concat([{ id: g.id, journal, pseudos, tokens,
+    names: g.players.map(p => p.name + (p.bot ? ' (bot)' : '')), at: Date.now() }]);
+  saveOutbox();
+}
+const REFUSE_TEXT = {
+  points: 'les scores ne collent pas aux lancers', selection: 'les scores ne collent pas aux lancers', fake_farkle: 'les scores ne collent pas aux lancers',
+  dice_count: 'les scores ne collent pas aux lancers', bad_dice: 'les scores ne collent pas aux lancers', entry: 'les scores ne collent pas aux lancers',
+  winner: 'les scores ne collent pas aux lancers', scores: 'les scores ne collent pas aux lancers', turn_order: 'les scores ne collent pas aux lancers',
+  after_end: 'les scores ne collent pas aux lancers', not_finished: 'les scores ne collent pas aux lancers',
+  timing: 'partie jouée trop vite', too_long: 'partie jouée trop vite', dates: 'partie jouée trop vite',
+  rules: 'règles non classées', not_found: 'un profil n\u2019existe plus', players: 'un profil n\u2019existe plus',
+  mode: 'un profil n\u2019a pas joué tous ses tours au Gobelet', bad_format: 'le journal de la partie est illisible',
+  duplicate_player: 'le même profil apparaît deux fois', duplicate_id: 'cette partie a déjà été envoyée avec un autre contenu'
+};
+function refuseText(r, e) {
+  if (r.error === 'session') {
+    const ps = e && typeof r.seat === 'number' && e.journal.players[r.seat] ? e.journal.players[r.seat].pseudo : '';
+    return 'la session de ' + (ps || 'un joueur') + ' n\u2019est plus valide';
+  }
+  return REFUSE_TEXT[r.error] || 'erreur du serveur';
+}
+function setSubmit(id, st) {
+  const g = state.game;
+  if (g && g.id === id) { g.submit = st; saveGame(true); }
+}
+/** Envoie toute la file (au lancement, au retour du réseau, au retour d'onglet, toutes les 60 s). */
+async function flushOutbox(force) {
+  if (outbox.busy || !outbox.list.length) return;
+  outbox.busy = true;
+  refreshOutboxUi();
+  try {
+    for (const e of outbox.list.slice()) {
+      if (e.needSession && !force) continue;
+      const players = e.journal.players.map(p => {
+        if (p.kind !== 'profile') return p;
+        const s = sessionOf(p.pseudo);
+        return { kind: 'profile', pseudo: p.pseudo, token: (s && s.token) || e.tokens[nameKey(p.pseudo)] || '' };
+      });
+      setSubmit(e.id, { state: 'sending' });
+      if (state.screen === 'end') render();
+      const r = await rpc('game_submit', { p_game: Object.assign({}, e.journal, { players }) });
+      if (r.ok) {
+        outbox.list = outbox.list.filter(x => x.id !== e.id);
+        saveOutbox();
+        setSubmit(e.id, { state: 'sent', seats: r.seats || null });
+      } else if (isNetErr(r) || r.error === 'rate_limited') {
+        setSubmit(e.id, { state: 'queued', why: r.error });
+        break;
+      } else if (r.error === 'session') {
+        e.needSession = true; e.seat = r.seat;
+        saveOutbox();
+        const ps = e.journal.players[r.seat] ? e.journal.players[r.seat].pseudo : '';
+        setSubmit(e.id, { state: 'refused', code: 'session', pseudo: ps, text: refuseText(r, e) });
+        if (!(state.game && state.game.id === e.id)) state.notes.push('Une partie a été refusée : ' + refuseText(r, e) + '.');
+      } else {
+        outbox.list = outbox.list.filter(x => x.id !== e.id);
+        saveOutbox();
+        setSubmit(e.id, { state: 'refused', code: r.error, text: refuseText(r, e) });
+        if (!(state.game && state.game.id === e.id)) state.notes.push('Une partie a été refusée : ' + refuseText(r, e) + '.');
+      }
+    }
+  } finally {
+    outbox.busy = false;
+    purgeTempSessions();
+    refreshOutboxUi();
+  }
+}
+const pendingCount = () => outbox.list.filter(e => !e.needSession).length;
+function refreshOutboxUi() {
+  if (['home', 'stats', 'end'].includes(state.screen) && !dlg.open) render();
+}
+setInterval(() => { if (pendingCount() && !document.hidden) flushOutbox(); }, 60000);
+window.addEventListener('online', () => flushOutbox());
+document.addEventListener('visibilitychange', () => { if (!document.hidden && pendingCount()) flushOutbox(); });
+
+/** Fin de partie : partie classée → file d'attente puis envoi ; « Annuler » avant l'envoi la retire de la file. */
+function onGameState() {
+  const g = state.game;
+  if (!g) return;
+  const c = comp();
+  if (c.finished) {
+    if (!g.rank || !g.rank.ok || g.submit) return;
+    // invités qui pourraient prendre la partie à leur nom : on attend la sortie de l'écran de fin
+    const guests = g.players.filter(p => !p.bot && !p.profile && guestAllCup(g, p));
+    if (guests.length) { g.submit = { state: 'hold' }; saveGame(true); return; }
+    g.submit = { state: 'queued' };
+    enqueueGame(g);
+    saveGame(true);
+    flushOutbox();
+  } else if (g.submit && ['hold', 'queued'].includes(g.submit.state)) {
+    outbox.list = outbox.list.filter(e => e.id !== g.id);
+    saveOutbox();
+    delete g.submit;
+    saveGame(true);
+  }
+}
+/** La partie retenue pour les invités part dès qu'on quitte l'écran de fin. */
+function flushHeldSubmit() {
+  const g = state.game;
+  if (!g || !g.submit || g.submit.state !== 'hold') return;
+  g.submit = { state: 'queued' };
+  enqueueGame(g);
+  saveGame(true);
+  flushOutbox();
+}
+
+/* ---------- Pavé du code (sans clavier système) ---------- */
+/** o : { code, err, busy, locked, onKey(k), prefix } → cases + message + pavé */
+function codePad(o) {
+  const n = o.code.length;
+  const boxes = h('div', { class: 'codeboxes' + (o.err ? ' bad' : '') + (o.locked ? ' locked' : ''), role: 'group', 'aria-label': 'Code à 4 chiffres, ' + n + ' sur 4 saisis' },
+    [0, 1, 2, 3].map(i => h('span', { class: 'codebox' + (i < n ? ' full' : '') + (i === n && !o.locked ? ' cur' : '') }, i < n ? h('span', { class: 'cdot' }) : null)));
+  const msg = o.err ? h('p', { class: 'err codeerr', role: 'alert', text: o.err }) : h('p', { class: 'codeerr snote', 'aria-live': 'polite', text: o.busy ? 'Vérification\u2026' : '' });
+  const off = o.busy || o.locked;
+  const pfx = o.prefix || 'kp';
+  const key = d => btn({ class: 'btn btn-paper kpk', 'data-k': pfx + '-' + d, disabled: off, onclick: () => o.onKey(d) }, d);
+  const erase = btn({ class: 'btn btn-paper kpk', 'data-k': pfx + '-erase', 'aria-label': 'Effacer', disabled: off, onclick: () => { if (erase._long) { erase._long = false; return; } o.onKey('del'); } }, icon('erase'));
+  let lt = 0;
+  erase.addEventListener('pointerdown', () => { clearTimeout(lt); lt = setTimeout(() => { erase._long = true; o.onKey('clear'); }, 600); });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(t => erase.addEventListener(t, () => clearTimeout(lt)));
+  const pad = h('div', { class: 'codepad' }, ['1', '2', '3', '4', '5', '6', '7', '8', '9'].map(key), h('span', { 'aria-hidden': 'true' }), key('0'), erase);
+  return h('div', { class: 'codewrap' }, boxes, msg, pad);
+}
+const padNext = (code, k) => (k === 'del' ? code.slice(0, -1) : k === 'clear' ? '' : code.length < 4 && /^\d$/.test(k) ? code + k : code);
+const PSEUDO_RE = /^[\p{L}\p{N}][\p{L}\p{N} '\-’]{0,14}[\p{L}\p{N}'’]?$/u;
+const pseudoOk = v => { const t = String(v || '').trim(); return t.length >= 2 && t.length <= 16 && /^[\p{L}\p{N} '\-’]+$/u.test(t); };
+const PSEUDO_HELP = '2 à 16 caractères : lettres, chiffres, espace, - ou \u2019.';
+function authErr(r, pseudo, fails) {
+  if (!r) return '';
+  if (isNetErr(r)) return netMsg(r);
+  if (r.error === 'pseudo_taken') return '« ' + pseudo + ' » est déjà pris. Essaie une variante.';
+  if (r.error === 'invalid_pseudo') return PSEUDO_HELP;
+  if (r.error === 'rate_limited') return r.message || 'Beaucoup de nouveaux profils en ce moment. Réessaie un peu plus tard.';
+  if (r.error === 'locked') return 'Trop d\u2019essais. Réessaie dans ' + Math.max(1, Math.ceil(Number(r.retry_in_min) || 1)) + ' min.';
+  if (r.error === 'bad_credentials') {
+    const left = 5 - (fails || 0);
+    return fails >= 3 && left > 0 ? 'Code incorrect. Encore ' + left + ' essai' + (left > 1 ? 's' : '') + ' avant une pause de 15 min.' : (r.message && !/Pseudo/.test(r.message) ? r.message : 'Code incorrect.');
+  }
+  return r.message || 'Le serveur ne répond pas. Réessaie dans un moment.';
+}
+
+/* ---------- Écran « auth » : créer · se connecter · nouveau code · changer de code · supprimer ---------- */
+function openAuth(mode, opts) {
+  opts = opts || {};
+  state.auth = { mode, step: 1, pseudo: opts.pseudo || '', color: opts.color || 1, pin1: '', code: '', err: '', busy: false, oldPin: '',
+    session: opts.session || null, done: opts.done || null, guestId: opts.guestId || null, tempPin: '' };
+  go('auth');
+}
+const authTitles = {
+  create: ['Crée ton profil', 'Étape 1 sur 3 · ton pseudo', 'Choisis ton code', 'Étape 2 sur 3 · 4 chiffres', 'Retape ton code', 'Étape 3 sur 3 · pour être sûr'],
+  login: ['Connecte-toi', 'Étape 1 sur 2 · ton pseudo', 'Ton code', 'Étape 2 sur 2 · {p}'],
+  newcode: ['Choisis un nouveau code', '', 'Retape ton nouveau code', ''],
+  change: ['Ton code actuel', 'Étape 1 sur 3', 'Ton nouveau code', 'Étape 2 sur 3', 'Retape ton nouveau code', 'Étape 3 sur 3'],
+  delete: ['Supprimer ton profil ?', '', 'Tape ton code pour confirmer', '']
+};
+const CODE_TIP = 'Choisis un code juste pour ce jeu, pas celui de ta carte ou de ton tél.';
+function renderAuth() {
+  const a = state.auth;
+  if (!a) return h('div', null, backBtn('auth'));
+  const T = authTitles[a.mode];
+  const ti = (a.step - 1) * 2;
+  const title = T[ti] || '', sub = (T[ti + 1] || '').replace('{p}', a.pseudo);
+  const head = [a.mode === 'newcode' ? null : btn({ class: 'btn btn-quiet back', 'data-k': 'back', onclick: authBack }, icon('back'), 'Retour'),
+    h('h1', { class: 'screen-title', tabindex: '-1', text: title }), sub ? h('p', { class: 'sub', text: sub }) : null];
+  // étape « pseudo »
+  if ((a.mode === 'create' || a.mode === 'login') && a.step === 1) {
+    const input = h('input', { class: 'field', type: 'text', id: 'au-pseudo', 'data-k': 'au-pseudo', maxlength: 16, autocomplete: 'off', autocapitalize: 'words',
+      enterkeyhint: 'next', placeholder: a.mode === 'create' ? 'Pseudo' : 'Ton pseudo', 'aria-label': a.mode === 'create' ? 'Pseudo' : 'Ton pseudo', 'aria-describedby': 'au-help' });
+    input.value = a.pseudo;
+    const fmtOk = () => pseudoOk(input.value);
+    const cont = btn({ class: 'btn btn-primary block', 'data-k': 'au-next', disabled: !fmtOk() || a.busy, onclick: authPseudoNext }, a.busy ? 'Vérification\u2026' : 'Continuer');
+    input.addEventListener('input', () => {
+      a.pseudo = input.value; a.err = '';
+      if (fmtOk() && !a.busy) cont.removeAttribute('aria-disabled'); else cont.setAttribute('aria-disabled', 'true');
+      const e = document.getElementById('au-help'); if (e) { e.className = 'snote'; e.textContent = a.mode === 'create' ? PSEUDO_HELP : ''; }
+    });
+    input.addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.preventDefault(); if (fmtOk()) authPseudoNext(); } });
+    const tok = a.mode === 'create' ? btn({ class: 'tokbtn', 'data-k': 'au-color', 'aria-label': 'Changer de jeton', onclick: () => { a.color = a.color % 8 + 1; render(); } },
+      token(a.color, firstLetter(a.pseudo || '?'), 40)) : null;
+    const help = h('p', { id: 'au-help', class: a.err ? 'err' : 'snote', role: a.err ? 'alert' : null, text: a.err || (a.mode === 'create' ? PSEUDO_HELP : '') });
+    const extra = a.mode === 'create' ? h('p', { class: 'snote', text: 'Ton pseudo est public : tout le monde le voit dans les classements.' })
+      : a.unknown ? btn({ class: 'btn btn-quiet', 'data-k': 'au-createthis', onclick: () => openAuth('create', { pseudo: a.pseudo, done: a.done }) }, 'Créer ce profil') : null;
+    afterRender.push(() => { const el = document.getElementById('au-pseudo'); if (el && !dlg.open) el.focus({ preventScroll: true }); });
+    return h('div', { class: 'authscr' }, head, h('div', { class: 'paper plain authcard' }, h('div', { class: 'aurow' }, tok, input), help, extra), cont);
+  }
+  // suppression : étape 1 = avertissement
+  if (a.mode === 'delete' && a.step === 1) {
+    return h('div', { class: 'authscr' }, head,
+      h('p', { class: 'banner b-danger' }, icon('alert'), h('span', { text: 'C\u2019est définitif.' })),
+      h('ul', { class: 'dellist' }, h('li', { text: 'Ton profil ' + a.pseudo }), h('li', { text: 'Tes stats et tes records' }), h('li', { text: 'Tes places dans tous les classements' })),
+      h('p', { class: 'snote', text: 'Ton pseudo redeviendra libre.' }),
+      h('div', { class: 'stack' }, btn({ class: 'btn btn-danger block', 'data-k': 'au-delete-go', onclick: () => { a.step = 2; a.code = ''; a.err = ''; render(); } }, 'Continuer'),
+        btn({ class: 'btn btn-quiet block', 'data-k': 'au-cancel', onclick: authBack }, 'Annuler')));
+  }
+  // étapes « code »
+  const tip = (a.mode === 'create' && a.step === 2) || (a.mode === 'change' && a.step === 2) || (a.mode === 'newcode' && a.step === 1);
+  const intro = a.mode === 'newcode' && a.step === 1 ? h('p', { text: 'L\u2019admin a réinitialisé ton code. Choisis-en un nouveau, rien qu\u2019à toi.' }) : null;
+  const below = a.mode === 'login' ? btn({ class: 'btn btn-quiet', 'data-k': 'code-forgot', onclick: () => openDialog({ title: 'Code oublié\u00A0?',
+    text: 'Demande à l\u2019admin de l\u2019appli : tu recevras un code temporaire, puis tu en choisiras un nouveau.', buttons: [{ label: 'Compris', kind: 'primary' }] }) }, 'Code oublié\u00A0?') : null;
+  return h('div', { class: 'authscr code' }, head, intro, tip ? h('p', { class: 'snote', text: CODE_TIP }) : null,
+    codePad({ code: a.code, err: a.err, busy: a.busy, locked: !!a.lockedUntil && a.lockedUntil > Date.now(), onKey: authKey }), below);
+}
+function authBack() {
+  const a = state.auth;
+  if (a && a.step > 1 && a.mode !== 'delete') { a.step--; a.code = ''; a.err = ''; render(); return; }
+  if (a && a.mode === 'delete' && a.step === 2) { a.step = 1; render(); return; }
+  const t = state.backOf.auth;
+  go(t && t !== 'auth' ? t : 'home');
+}
+async function authPseudoNext() {
+  const a = state.auth;
+  if (a.busy || !pseudoOk(a.pseudo)) return;
+  a.pseudo = a.pseudo.trim();
+  a.unknown = false;
+  if (a.mode === 'create') {
+    // pseudo libre ? (liste publique, insensible casse/accents)
+    a.busy = true; render();
+    const r = await rpc('players_list', { p_search: a.pseudo, p_limit: 100 });
+    a.busy = false;
+    if (isNetErr(r)) { a.err = netMsg(r); render(); return; }
+    const key = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+    if (r.ok && (r.players || []).some(p => key(p.pseudo) === key(a.pseudo))) { a.err = '« ' + a.pseudo + ' » est déjà pris. Essaie une variante.'; render(); return; }
+  } else {
+    a.busy = true; render();
+    const r = await rpc('profile_view', { p_pseudo: a.pseudo });
+    a.busy = false;
+    if (isNetErr(r)) { a.err = netMsg(r); render(); return; }
+    if (!r.ok) { a.err = 'Aucun profil ne s\u2019appelle « ' + a.pseudo + ' ».'; a.unknown = true; render(); return; }
+    a.pseudo = r.profile.pseudo;
+  }
+  a.step = 2; a.code = ''; a.err = ''; render();
+}
+function authKey(k) {
+  const a = state.auth;
+  if (!a || a.busy) return;
+  a.code = padNext(a.code, k);
+  if (a.code.length) a.err = '';
+  if (a.code.length < 4) { render(); return; }
+  const code = a.code;
+  // étapes de saisie sans appel serveur
+  if (a.mode === 'create' && a.step === 2) { a.pin1 = code; a.step = 3; a.code = ''; render(); return; }
+  if (a.mode === 'change' && a.step === 1) { a.oldPin = code; a.step = 2; a.code = ''; render(); return; }
+  if ((a.mode === 'change' && a.step === 2) || (a.mode === 'newcode' && a.step === 1)) {
+    if (a.mode === 'newcode' && code === a.tempPin) { a.code = ''; a.err = 'Prends un code différent du code temporaire.'; render(); return; }
+    a.pin1 = code; a.step++; a.code = ''; render(); return;
+  }
+  if ((a.mode === 'create' && a.step === 3) || (a.mode === 'change' && a.step === 3) || (a.mode === 'newcode' && a.step === 2)) {
+    if (code !== a.pin1) { a.code = ''; a.err = 'Ce n\u2019est pas le même code. Recommence.'; a.step = a.mode === 'newcode' ? 1 : 2; a.pin1 = ''; render(); return; }
+  }
+  authSubmit(code);
+}
+async function authSubmit(code) {
+  const a = state.auth;
+  a.busy = true; render();
+  let r;
+  if (a.mode === 'create') r = await rpc('profile_create', { p_pseudo: a.pseudo, p_pin: code, p_color: a.color });
+  else if (a.mode === 'login') r = await rpc('login', { p_pseudo: a.pseudo, p_pin: code });
+  else if (a.mode === 'change') r = await rpc('pin_change', { p_token: a.session.token, p_old_pin: a.oldPin, p_new_pin: code });
+  else if (a.mode === 'newcode') r = await rpc('pin_change', { p_token: a.session.token, p_old_pin: a.tempPin, p_new_pin: code });
+  else if (a.mode === 'delete') r = await rpc('profile_delete', { p_token: a.session.token, p_pin: code });
+  a.busy = false;
+  if (!r.ok) {
+    a.code = '';
+    if (r.error === 'invalid_session' && a.session) { dropSession(a.session.pseudo); }
+    if (r.error === 'locked') a.lockedUntil = Date.now() + Math.max(1, Number(r.retry_in_min) || 1) * 60000;
+    if (a.mode === 'create' && (r.error === 'pseudo_taken' || r.error === 'invalid_pseudo')) { a.step = 1; a.err = authErr(r, a.pseudo); render(); return; }
+    if (a.mode === 'change' && r.error === 'bad_credentials') { a.step = 1; a.err = r.message || 'Ancien code incorrect.'; render(); return; }
+    if (a.mode === 'create' && a.step === 3) { a.step = 2; a.pin1 = ''; }
+    if (r.error === 'bad_credentials') a.fails = (a.fails || 0) + 1;
+    if (r.error === 'locked') a.fails = 0;
+    a.err = authErr(r, a.pseudo, a.fails);
+    render();
+    return;
+  }
+  const done = a.done;
+  if (a.mode === 'create' || a.mode === 'login') {
+    const s = putSession(r, !!(done && done.temp));
+    if (r.profile && r.profile.must_change_pin) {
+      state.auth = { mode: 'newcode', step: 1, pseudo: s.pseudo, color: s.color, pin1: '', code: '', err: '', busy: false, session: s, tempPin: code, done };
+      render(); return;
+    }
+    authFinish(s, a.mode === 'create' ? 'Bienvenue, ' + s.pseudo + ' ! Ton profil est prêt.' : 'Te voilà, ' + s.pseudo + ' !');
+  } else if (a.mode === 'newcode') {
+    a.session.mustChange = false; saveSessions();
+    authFinish(a.session, 'Code changé. Te voilà, ' + a.session.pseudo + ' !');
+  } else if (a.mode === 'change') {
+    state.notes.push('Code changé.');
+    state.auth = null;
+    go('player');
+  } else if (a.mode === 'delete') {
+    const ps = a.session.pseudo;
+    dropSession(ps);
+    state.setup = state.setup.filter(p => !(p.profile && nameKey(p.name) === nameKey(ps)));
+    saveSetup();
+    state.auth = null;
+    state.notes.push('Profil supprimé. À bientôt peut-être !');
+    go('home');
+  }
+}
+/** Après connexion / création : le profil rejoint la partie en préparation (s'il reste de la place). */
+function authFinish(s, note) {
+  const a = state.auth || {};
+  const done = a.done || {};
+  state.auth = null;
+  if (done.guestId && state.game) {
+    // invité de la fin de partie → la partie est prise au nom du nouveau profil
+    const p = state.game.players.find(x => x.id === done.guestId);
+    if (p) { p.name = s.pseudo; p.profile = true; p.converted = true; saveGame(true); }
+    state.notes.push('Partie ajoutée au profil de ' + s.pseudo + '.');
+    go('end');
+    return;
+  }
+  if (!done.noAdd) addProfileToSetup(s);
+  state.notes.push(note);
+  const back = done.back || 'home';
+  go(back);
+}
+function addProfileToSetup(s) {
+  if (state.setup.length >= MAX_PLAYERS || state.setup.some(p => p.profile && nameKey(p.name) === nameKey(s.pseudo))) return false;
+  // un invité du même nom devient ce profil
+  const g = state.setup.find(p => !p.bot && !p.profile && nameKey(p.name) === nameKey(s.pseudo));
+  if (g) { g.profile = true; g.name = s.pseudo; saveSetup(); return true; }
+  const used = new Set(state.setup.map(p => p.color));
+  state.setup.push({ id: uid(), name: s.pseudo, color: firstFreeColor(used, s.color), profile: true });
+  saveSetup();
+  return true;
+}
+document.addEventListener('keydown', ev => {
+  if (state.screen !== 'auth' || dlg.open || !state.auth) return;
+  const a = state.auth;
+  const codeStep = !((a.mode === 'create' || a.mode === 'login') && a.step === 1) && !(a.mode === 'delete' && a.step === 1);
+  if (ev.key === 'Escape') { ev.preventDefault(); authBack(); return; }
+  if (!codeStep || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+  if (/^[0-9]$/.test(ev.key)) { ev.preventDefault(); authKey(ev.key); }
+  else if (ev.key === 'Backspace') { ev.preventDefault(); authKey('del'); }
+});
+
+/* ---------- Accueil : carte « Joue classé », profils du téléphone, badge classée ---------- */
+function meCard(withHide) {
+  return h('section', { class: 'paper plain h-me mecard', 'aria-labelledby': 'me-h' },
+    h('div', { class: 'me-top' }, h('h2', { class: 't-m w8', id: 'me-h', text: 'Joue classé' }),
+      withHide ? btn({ class: 'icon-btn', 'data-k': 'me-hide', 'aria-label': 'Masquer', onclick: () => { store.set('meHidden', true); render(); } }, icon('close')) : null),
+    h('p', { class: 'snote', text: 'Crée ton profil et grimpe dans les classements du mois.' }),
+    btn({ class: 'btn btn-paper block', 'data-k': 'me-create', onclick: () => openAuth('create') }, icon('user'), 'Créer mon profil'),
+    btn({ class: 'btn btn-quiet block', 'data-k': 'me-login', onclick: () => openAuth('login') }, 'J\u2019ai déjà un profil'));
+}
+function homeMe() {
+  const kept = keptSessions();
+  if (!kept.length) {
+    if (!net.seen || store.get('meHidden', false) === true) return null; // jamais en ligne (artefact, hors ligne) : rien
+    return meCard(true);
+  }
+  const out = kept.filter(s => !state.setup.some(p => p.profile && nameKey(p.name) === nameKey(s.pseudo)));
+  const full = state.setup.length >= MAX_PLAYERS;
+  return h('section', { class: 'h-me', 'aria-labelledby': 'me-h' },
+    h('h2', { class: 't-m w8', id: 'me-h', text: 'Profils sur ce téléphone' }),
+    out.length ? h('div', { class: 'chips' }, out.map(s => btn({ class: 'chip', 'data-k': 'chip-me-' + nameKey(s.pseudo), 'aria-label': 'Ajouter ' + s.pseudo + ' (profil)', disabled: full,
+      onclick: () => { addProfileToSetup(s); render(); } }, token(s.color, firstLetter(s.pseudo), 28), h('span', { class: 'ell', text: s.pseudo }), icon('plus'))))
+      : h('p', { class: 'snote', text: 'Tous tes profils sont dans la partie.' }),
+    h('div', { class: 'me-acts' }, btn({ class: 'btn btn-quiet', 'data-k': 'me-login', onclick: () => openAuth('login') }, 'Se connecter'),
+      btn({ class: 'btn btn-quiet', 'data-k': 'me-create', onclick: () => openAuth('create') }, 'Créer un profil')));
+}
+/** Badge sous la carte Joueurs : partie classée / non classée (une seule raison). */
+function rankNote() {
+  const setup = state.setup;
+  if (!setup.length) return null;
+  const rules = state.setupRanked ? RANKED_RULES : state.rules;
+  const st = rankStatus(setup, rules);
+  const pseudos = setup.filter(p => p.profile && sessionOf(p.name)).map(p => p.name);
+  if (st.ok) {
+    return h('div', { class: 'rank-note ok' }, icon('crown'), h('div', null, h('p', { class: 'rn1', text: 'Partie classée · ' + joinNames(pseudos) }),
+      h('p', { class: 'rn2', text: net.last === 'offline' ? 'Pas de réseau : elle sera envoyée plus tard.' : 'Joue tes tours au Gobelet pour qu\u2019ils comptent.' })));
+  }
+  if (st.reason === 'noprofile') {
+    if (!sess.list.length && !net.seen) return null;
+    return h('div', { class: 'rank-note' }, icon('statsOff'), h('div', null, h('p', { class: 'rn1', text: 'Non classée : aucun profil dans la partie.' }),
+      h('p', { class: 'rn2', text: 'Ajoute un profil pour jouer classé.' })));
+  }
+  return h('div', { class: 'rank-note' }, icon('statsOff'), h('div', null, h('p', { class: 'rn1', text: 'Non classée : règles modifiées.' }),
+    btn({ class: 'btn btn-quiet rn-btn', 'data-k': 'ranked-rules', onclick: () => { state.setupRanked = true; render(); } }, 'Jouer en règles classées')));
+}
+
+/* ---------- Dialogue « Ajouter un profil » (A : choisir ; B : code) ---------- */
+function openAddProfile() {
+  const ap = { view: 'A', q: '', results: null, searching: false, target: null, code: '', err: '', busy: false, keep: false, timer: 0, offline: false };
+  const draw = focusK => {
+    if (!dlg.open) return;
+    const full = state.setup.length >= MAX_PLAYERS;
+    const inGame = ps => state.setup.some(p => p.profile && nameKey(p.name) === nameKey(ps));
+    if (ap.view === 'A') {
+      const mine = keptSessions();
+      const row = (ps, color, k, onclick, right) => {
+        const off = inGame(ps) || full;
+        return btn({ class: 'aprow', 'data-k': k, disabled: off, onclick }, token(color, firstLetter(ps), 28), h('span', { class: 'ell', text: ps }),
+          off ? h('span', { class: 'snote', text: inGame(ps) ? 'Déjà là' : 'Partie complète' }) : icon(right));
+      };
+      const search = h('div', { class: 'apsearch' }, icon('search'), h('input', { class: 'field', type: 'search', 'data-k': 'ap-search', placeholder: 'Cherche un pseudo', 'aria-label': 'Cherche un pseudo', autocomplete: 'off' }));
+      const input = search.querySelector('input');
+      input.value = ap.q;
+      input.addEventListener('input', () => {
+        ap.q = input.value; clearTimeout(ap.timer);
+        if (ap.q.trim().length < 2) { ap.results = null; draw('ap-search'); return; }
+        ap.timer = setTimeout(async () => {
+          const r = await rpc('players_list', { p_search: ap.q.trim(), p_limit: 5 });
+          ap.offline = isNetErr(r);
+          ap.results = r.ok ? r.players.slice(0, 5) : [];
+          draw('ap-search');
+        }, 300);
+      });
+      const others = ap.offline && !ap.results ? null : ap.results;
+      fillDialog({
+        title: 'Ajouter un profil',
+        content: [mine.length ? h('p', { class: 'aphead', text: 'Sur ce téléphone' }) : null,
+          mine.map(s => row(s.pseudo, s.color, 'ap-row-' + nameKey(s.pseudo), () => { addProfileToSetup(s); closeDialog(); announce(s.pseudo + ' est dans la partie.'); render(); }, 'plus')),
+          h('p', { class: 'aphead', text: 'Autre profil' }),
+          ap.offline ? h('p', { class: 'snote', text: 'Sans connexion, seuls les profils déjà connectés sur ce téléphone peuvent jouer classé.' }) : search,
+          others ? (others.length ? others.filter(p => !mine.some(s => nameKey(s.pseudo) === nameKey(p.pseudo))).map(p => row(p.pseudo, p.color, 'ap-row-' + nameKey(p.pseudo),
+            () => { ap.view = 'B'; ap.target = p; ap.code = ''; ap.err = ''; draw(); }, 'next'))
+            : h('p', { class: 'snote', text: 'Aucun profil ne s\u2019appelle « ' + ap.q.trim() + ' ».' })) : null],
+        buttons: [{ label: 'Annuler' }]
+      });
+    } else {
+      const t = ap.target;
+      if (ap.must) {
+        fillDialog({ title: 'Code de ' + t.pseudo, text: t.pseudo + ' doit d\u2019abord choisir un nouveau code.',
+          buttons: [{ label: 'Annuler' }, { label: 'Choisir mon code', kind: 'primary', action: () => {
+            state.auth = { mode: 'newcode', step: 1, pseudo: ap.must.pseudo, color: ap.must.color, pin1: '', code: '', err: '', busy: false, session: ap.must, tempPin: ap.mustPin, done: { back: 'home' } };
+            go('auth');
+          } }] });
+      } else {
+        const keepBtn = h('button', { type: 'button', class: 'switch-row apkeep', role: 'switch', 'aria-checked': ap.keep ? 'true' : 'false', 'data-k': 'ap-keep',
+          onclick: () => { ap.keep = !ap.keep; draw('ap-keep'); } }, h('span', { class: 'lab' }, h('span', { class: 't', text: 'Rester connecté sur ce téléphone' })), h('span', { class: 'track', 'aria-hidden': 'true' }));
+        fillDialog({
+          title: 'Code de ' + t.pseudo,
+          content: [btn({ class: 'icon-btn apback', 'data-k': 'ap-back', 'aria-label': 'Retour', onclick: () => { ap.view = 'A'; draw(); } }, icon('back')),
+            codePad({ code: ap.code, err: ap.err, busy: ap.busy, locked: false, prefix: 'apk', onKey: async k => {
+              if (ap.busy) return;
+              ap.code = padNext(ap.code, k); if (ap.code) ap.err = '';
+              if (ap.code.length < 4) { draw('apk-' + k); return; }
+              ap.busy = true; draw();
+              const r = await rpc('login', { p_pseudo: t.pseudo, p_pin: ap.code });
+              ap.busy = false;
+              if (!r.ok) { ap.code = ''; if (r.error === 'bad_credentials') ap.fails = (ap.fails || 0) + 1; ap.err = authErr(r, t.pseudo, ap.fails); draw(); return; }
+              const s = putSession(r, !ap.keep);
+              if (r.profile.must_change_pin) { ap.must = s; ap.mustPin = ap.code; draw(); return; }
+              addProfileToSetup(s);
+              closeDialog();
+              announce(s.pseudo + ' est dans la partie.');
+              render();
+            } }), keepBtn],
+          buttons: [{ label: 'Annuler' }]
+        });
+      }
+    }
+    dlg.classList.add('dlg-ap');
+    const el = focusK ? dlg.querySelector('[data-k="' + focusK + '"]') : null;
+    if (el) { el.focus(); if (el.tagName === 'INPUT') { const v = el.value; el.setSelectionRange(v.length, v.length); } }
+  };
+  openDialog({ title: 'Ajouter un profil', buttons: [] });
+  draw(keptSessions().length ? null : 'ap-search');
+}
+function announce(t) { state.notes.push(t); }
+/** Messages d'une ligne (succès, session terminée, refus différé) : affichés au prochain écran, puis oubliés. */
+function notesLine() {
+  if (!state.notes.length) return null;
+  const t = state.notes.slice(-2);
+  state.notesShown = true;
+  return h('div', { class: 'undo-line notes', role: 'status' }, t.map(x => h('span', { text: x })));
+}
+
+/* ---------- Indicateur « {n} parties à envoyer » ---------- */
+function outboxBtn() {
+  const n = pendingCount();
+  if (!n) return null;
+  return btn({ class: 'btn btn-quiet outbox', 'data-k': 'outbox', onclick: openOutbox }, icon('clock'),
+    outbox.busy ? 'Envoi en cours\u2026' : n + (n > 1 ? ' parties à envoyer' : ' partie à envoyer'));
+}
+function openOutbox() {
+  const off = navigator.onLine === false; // le navigateur sait qu'il n'y a pas de réseau
+  const dt = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short' });
+  openDialog({
+    title: 'Parties à envoyer', text: 'Elles partiront toutes seules dès que le réseau revient.',
+    content: h('ul', { class: 'snote oblist' }, outbox.list.filter(e => !e.needSession).map(e => h('li', { text: dt.format(new Date(e.at)) + ' · ' + joinNames(e.names || []) }))),
+    buttons: [{ label: 'Fermer' }, { label: off ? 'Pas de réseau' : 'Réessayer maintenant', kind: 'primary', disabled: off, action: () => flushOutbox() }]
+  });
+}
+
+/* ---------- Classements, Joueurs, Profil, Admin ---------- */
+const BOARD_TABS = [
+  ['records', 'Records', ['biggest_turn', 'best_score', 'fastest_win', 'most_hot', 'best_comeback']],
+  ['regular', 'Régularité', ['wins', 'win_rate', 'games', 'avg_turn', 'least_farkles']],
+  ['challenges', 'Défis', ['win_streak', 'risk_king']],
+  ['fun', 'Pour rire', ['farkle_streak']]
+];
+const BOARDS = {
+  biggest_turn: ['Plus gros tour', 'Le plus de points en un tour.', v => fmt(v)],
+  best_score: ['Meilleur score final', 'Le plus haut score en fin de partie.', v => fmt(v)],
+  fastest_win: ['Victoire la plus rapide', 'Gagner en le moins de manches.', v => fmt(v), v => (Number(v) > 1 ? ' manches' : ' manche')],
+  most_hot: ['Plus de dés chauds', 'Le plus de dés chauds dans un même tour.', v => fmt(v), () => ' fois'],
+  best_comeback: ['Plus belle remontée', 'Gagner après avoir été le plus loin derrière.', v => MINUS + fmt(v)],
+  wins: ['Victoires', 'Le plus de parties gagnées.', v => fmt(v)],
+  win_rate: ['Taux de victoire', 'Au moins 10 parties jouées.', v => fmt(Math.round(Number(v))) + ' %', null, 10],
+  games: ['Parties jouées', 'Le plus de parties terminées.', v => fmt(v)],
+  avg_turn: ['Moyenne par tour', 'Points par tour, Farkles compris.', v => fmt(v)],
+  least_farkles: ['Le moins de Farkles', 'Part de tours en Farkle. Au moins 10 parties.', v => fmt(Math.round(Number(v))) + ' %', null, 10],
+  win_streak: ['Plus longue série', 'Victoires d\u2019affilée.', v => fmt(v), () => ' d\u2019affilée'],
+  risk_king: ['Roi du risque', 'Plus gros tour encaissé avec un dernier lancer à 1 dé.', v => fmt(v)],
+  farkle_streak: ['La Lose', 'Le plus de Farkles d\u2019affilée. Courage !', v => fmt(v), () => ' d\u2019affilée']
+};
+const DATE_KEYS = ['biggest_turn', 'best_score', 'fastest_win', 'most_hot', 'best_comeback', 'win_streak', 'risk_king', 'farkle_streak'];
+function lbDate(iso, period) {
+  if (!iso) return '';
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return '';
+  const o = { day: 'numeric', month: 'short' };
+  if (period === 'all' && d.getFullYear() !== new Date().getFullYear()) o.year = 'numeric';
+  try { return 'le ' + new Intl.DateTimeFormat('fr-FR', Object.assign({ timeZone: 'Europe/Paris' }, o)).format(d); } catch (e) { return ''; }
+}
+const rankWord = n => (n === 1 ? '1er' : n + 'e');
+/** Cache des appels (clé → { st: 'loading' | 'ok' | 'off' | 'err', data }) ; un rendu à l'arrivée. */
+const cache = new Map();
+function fetchCached(key, fn, args, screen) {
+  const c = cache.get(key);
+  if (c && (c.st !== 'off' || Date.now() - c.t < 4000)) return c;
+  const e = { st: 'loading', t: Date.now() };
+  cache.set(key, e);
+  rpc(fn, args).then(r => {
+    e.t = Date.now();
+    if (r.ok) { e.st = 'ok'; e.data = r; }
+    else if (isNetErr(r)) e.st = r.error === 'server' ? 'err' : 'off';
+    else { e.st = 'bad'; e.data = r; }
+    if (r.error === 'invalid_session') { /* jeton oublié au prochain contrôle */ }
+    if (!screen || screen.includes(state.screen)) render();
+  });
+  return e;
+}
+const clearCache = () => cache.clear();
+const firstTok = () => (keptSessions()[0] || sess.list[0] || {}).token;
+function periodSeg() {
+  const p = state.period;
+  return h('div', { class: 'seg s13 pseg', role: 'radiogroup', 'aria-label': 'Période', onkeydown: segKeys },
+    [['month', 'Ce mois-ci'], ['all', 'Depuis toujours']].map(([v, l]) => btn({ role: 'radio', 'aria-checked': p === v ? 'true' : 'false', tabindex: p === v ? '0' : '-1', 'data-k': 'period-' + v,
+      onclick: () => { state.period = v; store.set('period', v); render(); } }, l)));
+}
+function lbRow(r, key, period, opts) {
+  const B = BOARDS[key];
+  const mine = !!sessionOf(r.pseudo) && !sessionOf(r.pseudo).temp;
+  const nm = mine ? youName(r.pseudo) : r.pseudo;
+  const unit = B[3] ? B[3](r.value) : '';
+  const nP = n => fmt(n) + (Number(n) > 1 ? ' parties' : ' partie');
+  let sub = DATE_KEYS.includes(key) ? lbDate(r.at, period) : key === 'win_rate' ? fmt(Math.round(Number(r.value) * Number(r.games) / 100)) + ' sur ' + nP(r.games)
+    : (key === 'wins' || key === 'avg_turn' || key === 'least_farkles') ? 'sur ' + nP(r.games) : '';
+  if (mine && nm === 'Toi' && opts && opts.inTop) sub = 'Toi' + (sub ? ' · ' + sub : '');
+  const rk = r.rank;
+  return btn({ class: 'rrow lbrow' + (mine ? ' win' : ''), 'data-k': 'row-' + nameKey(r.pseudo), 'aria-label': rankWord(rk) + ', ' + r.pseudo + ', ' + B[2](r.value) + unit + (mine ? ', toi' : ''),
+    onclick: () => openPlayer(r.pseudo) },
+  h('span', { class: 'rk' + (rk <= 3 ? ' p' + rk : ''), text: String(rk) }), token(r.color || 1, firstLetter(r.pseudo), 28),
+  h('span', { class: 'nm' }, h('span', { class: 'w6 ell', text: nm }), sub ? h('span', { class: 't-s dim', text: sub }) : null),
+  h('span', { class: 'sc' }, B[2](r.value), unit ? h('span', { class: 'unit', text: unit }) : null));
+}
+function meRow(me, key, period) {
+  const s = keptSessions()[0];
+  if (!s) return null;
+  if (!me) {
+    const B = BOARDS[key];
+    return h('div', { class: 'rrow lbrow win' }, h('span', { class: 'rk', text: '–' }), token(s.color, firstLetter(s.pseudo), 28),
+      h('span', { class: 'nm' }, h('span', { class: 'w6 ell', text: youName(s.pseudo) })), h('span', { class: 't-s dim', text: B[4] ? 'moins de ' + B[4] + ' parties' : 'pas encore classé' }));
+  }
+  return lbRow({ rank: me.rank, pseudo: s.pseudo, color: s.color, value: me.value, at: me.at, games: me.games }, key, period);
+}
+function boardBody(key, period, n) {
+  const e = fetchCached('lb:' + key + ':' + period + ':' + (firstTok() || ''), 'leaderboard', Object.assign({ p_category: key, p_period: period }, firstTok() ? { p_token: firstTok() } : {}), ['stats', 'board']);
+  if (e.st === 'loading') return h('div', { class: 'lbload', 'aria-busy': 'true' }, h('p', { class: 'snote', text: 'Chargement\u2026' }));
+  if (e.st !== 'ok') return h('p', { class: 'snote lbempty', text: 'Les classements ne répondent pas. Réessaie dans un moment.' });
+  const d = e.data;
+  const top = (d.top || []).slice(0, n);
+  if (!top.length) return h('p', { class: 'snote lbempty', text: BOARDS[key][4] ? 'Il faut au moins 10 parties pour entrer ici.' : period === 'month' ? 'Personne encore ce mois-ci, à toi de jouer !' : 'Personne encore ici, à toi de jouer !' });
+  const rows = top.map(r => lbRow(r, key, period, { inTop: true }));
+  const me = d.me;
+  const s = keptSessions()[0];
+  if (s && !top.some(r => nameKey(r.pseudo) === nameKey(s.pseudo))) {
+    rows.push(h('p', { class: 'lbdots', 'aria-hidden': 'true', text: '·  ·  ·' }));
+    rows.push(meRow(me, key, period));
+  }
+  return rows;
+}
+function offlineEmpty(text) {
+  return h('div', { class: 'empty' }, dieSvg(5), h('p', { text }), h('p', { class: 'snote', text: 'Ils reviennent dès que le réseau est là.' }),
+    btn({ class: 'btn btn-paper', 'data-k': 'retry', onclick: () => { clearCache(); render(); } }, 'Réessayer'));
+}
+function renderStatsHub() {
+  const tab = state.statsTab;
+  const seg = h('div', { class: 'seg s13 hubseg', role: 'radiogroup', 'aria-label': 'Statistiques', onkeydown: segKeys },
+    [['boards', 'Classements'], ['players', 'Joueurs']].map(([v, l]) => btn({ role: 'radio', 'aria-checked': tab === v ? 'true' : 'false', tabindex: tab === v ? '0' : '-1', 'data-k': 'stats-tab-' + v,
+      onclick: () => { state.statsTab = v; store.set('statsTab', v); render(); } }, l)));
+  const head = [h('h1', { class: 'screen-title', tabindex: '-1', text: 'Statistiques' }), seg, notesLine(), outboxBtn()];
+  const noProfile = !keptSessions().length ? meCard(false) : null;
+  if (tab === 'players') return h('div', { class: 'hub' }, head, noProfile, renderPlayersTab());
+  // Classements
+  const probe = fetchCached('lb:wins:' + state.period + ':' + (firstTok() || ''), 'leaderboard', Object.assign({ p_category: 'wins', p_period: state.period }, firstTok() ? { p_token: firstTok() } : {}), ['stats']);
+  if (probe.st === 'off') return h('div', { class: 'hub' }, head, offlineEmpty('Classements indisponibles sans connexion.'));
+  if (probe.st === 'err') return h('div', { class: 'hub' }, head, offlineEmpty('Les classements ne répondent pas. Réessaie dans un moment.'));
+  const cat = BOARD_TABS.find(t => t[0] === state.boardCat) || BOARD_TABS[0];
+  const tabs = h('div', { class: 'tabs', role: 'tablist', 'aria-label': 'Catégories', onkeydown: ev => {
+    if (!['ArrowLeft', 'ArrowRight'].includes(ev.key)) return;
+    const i = BOARD_TABS.findIndex(t => t[0] === cat[0]);
+    const j = (i + (ev.key === 'ArrowLeft' ? -1 : 1) + BOARD_TABS.length) % BOARD_TABS.length;
+    state.boardCat = BOARD_TABS[j][0]; store.set('boardCat', state.boardCat); render();
+    const el = document.querySelector('[data-k="cat-' + state.boardCat + '"]'); if (el) el.focus();
+  } }, BOARD_TABS.map(([k, l]) => btn({ class: 'tab', role: 'tab', 'aria-selected': k === cat[0] ? 'true' : 'false', tabindex: k === cat[0] ? '0' : '-1', 'data-k': 'cat-' + k,
+    onclick: () => { state.boardCat = k; store.set('boardCat', k); render(); } }, l)));
+  const now = new Date();
+  let month = '';
+  try { month = new Intl.DateTimeFormat('fr-FR', { month: 'long', year: 'numeric', timeZone: 'Europe/Paris' }).format(now); month = month.charAt(0).toUpperCase() + month.slice(1); } catch (e) { /* ignoré */ }
+  const cards = cat[2].map(key => h('article', { class: 'paper plain lbcard' },
+    h('div', { class: 'lbhead' }, h('h2', { class: 't-m w8', text: BOARDS[key][0] }),
+      btn({ class: 'btn btn-quiet lbmore', 'data-k': 'board-' + key, onclick: () => { state.boardKey = key; go('board'); } }, 'Top 10', icon('next'))),
+    h('p', { class: 'snote', text: BOARDS[key][1] }),
+    // tant que le 1er appel n'a pas répondu : pas d'autres appels (hors ligne, rien ne part pour rien)
+    probe.st === 'ok' ? boardBody(key, state.period, 3) : h('div', { class: 'lbload', 'aria-busy': 'true' }, h('p', { class: 'snote', text: 'Chargement\u2026' }))));
+  return h('div', { class: 'hub' }, head, noProfile, tabs, periodSeg(),
+    h('p', { class: 'snote', text: state.period === 'month' ? month : 'Depuis l\u2019ouverture des classements.' }), h('div', { class: 'lbgrid' }, cards));
+}
+function renderBoard() {
+  const key = state.boardKey in BOARDS ? state.boardKey : 'wins';
+  return h('div', { class: 'boardscr' }, backBtn('board'), h('h1', { class: 'screen-title', tabindex: '-1', text: BOARDS[key][0] }),
+    h('p', { class: 'sub', text: BOARDS[key][1] }), periodSeg(), h('div', { class: 'paper plain lbcard' }, boardBody(key, state.period, 10)));
+}
+function renderPlayersTab() {
+  const q = state.playersQ || '';
+  const input = h('input', { class: 'field', type: 'search', 'data-k': 'pl-search', placeholder: 'Cherche un pseudo', 'aria-label': 'Cherche un pseudo', autocomplete: 'off' });
+  input.value = q;
+  let t = 0;
+  input.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => { state.playersQ = input.value; state.playersN = 30; render(); }, 300); });
+  const e = fetchCached('pl:' + q.trim() + ':' + state.playersN, 'players_list', Object.assign({ p_limit: state.playersN }, q.trim() ? { p_search: q.trim() } : {}), ['stats']);
+  const mine = keptSessions();
+  const prow = (pseudo, color, sub) => btn({ class: 'prow plrow', 'data-k': 'row-' + nameKey(pseudo), onclick: () => openPlayer(pseudo) },
+    token(color || 1, firstLetter(pseudo), 40), h('span', { class: 'nm' }, h('span', { class: 'w6 ell', text: pseudo }), sub ? h('span', { class: 't-s dim', text: sub }) : null), icon('next'));
+  const since = iso => { try { return 'Depuis ' + new Intl.DateTimeFormat('fr-FR', { month: 'short', year: 'numeric' }).format(new Date(iso)); } catch (er) { return ''; } };
+  let list;
+  if (e.st === 'off' || e.st === 'err') list = offlineEmpty(e.st === 'off' ? 'Liste des joueurs indisponible sans connexion.' : 'Les classements ne répondent pas. Réessaie dans un moment.');
+  else if (e.st === 'loading') list = h('p', { class: 'snote', 'aria-busy': 'true', text: 'Chargement\u2026' });
+  else {
+    const ps = e.data.players || [];
+    list = ps.length ? [h('h2', { class: 'sec-title', text: 'Tous les joueurs · ' + ps.length }), h('div', { class: 'paper plain pllist' }, ps.map(p => prow(p.pseudo, p.color, (p.created_at ? since(p.created_at) + ' · ' : '') + fmt(p.games || 0) + ' partie' + ((p.games || 0) > 1 ? 's' : '')))),
+      ps.length >= state.playersN && state.playersN < 100 ? btn({ class: 'btn btn-paper block', 'data-k': 'pl-more', onclick: () => { state.playersN = Math.min(100, state.playersN + 30); render(); } }, 'Voir plus') : null]
+      : h('p', { class: 'snote', text: 'Aucun joueur ne s\u2019appelle « ' + q.trim() + ' ».' });
+  }
+  afterRender.push(() => { if (state.playersQ && !dlg.open) { const el = document.querySelector('[data-k="pl-search"]'); if (el && document.activeElement === document.body) { el.focus({ preventScroll: true }); el.setSelectionRange(el.value.length, el.value.length); } } });
+  return [h('div', { class: 'apsearch' }, icon('search'), input),
+    mine.length ? [h('h2', { class: 'sec-title', text: 'Sur ce téléphone' }), h('div', { class: 'paper plain pllist' }, mine.map(s => prow(s.pseudo, s.color, 'Connecté sur ce téléphone')))] : null,
+    list];
+}
+function openPlayer(pseudo) { state.playerPseudo = pseudo; go('player'); }
+function renderPlayer() {
+  const ps = state.playerPseudo || '';
+  const me = sessionOf(ps);
+  const mineKept = me && !me.temp;
+  const tok = me ? me.token : firstTok();
+  const e = fetchCached('pv:' + nameKey(ps) + ':' + (tok || ''), 'profile_view', Object.assign({ p_pseudo: ps }, tok ? { p_token: tok } : {}), ['player']);
+  const back = backBtn('player');
+  if (e.st === 'loading') return h('div', null, back, h('h1', { class: 'screen-title', tabindex: '-1', text: ps }), h('p', { class: 'snote', 'aria-busy': 'true', text: 'Chargement\u2026' }));
+  if (e.st === 'off' || e.st === 'err') return h('div', null, back, h('h1', { class: 'screen-title', tabindex: '-1', text: ps }), offlineEmpty(e.st === 'off' ? 'Profil indisponible sans connexion.' : 'Les classements ne répondent pas. Réessaie dans un moment.'));
+  if (e.st === 'bad') return h('div', null, back, h('div', { class: 'empty' }, h('p', { text: 'Ce profil n\u2019existe plus.' })), mineKept ? myProfileActions(me) : null);
+  const d = e.data, P = d.profile, per = state.period;
+  const st = (d.stats && d.stats[per]) || {};
+  let since = '';
+  try { since = 'Depuis le ' + new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(P.created_at)); } catch (er) { /* ignoré */ }
+  const head = h('div', { class: 'plhead' }, token(P.color, firstLetter(P.pseudo), 64),
+    h('div', null, h('h1', { class: 'screen-title', tabindex: '-1', text: P.pseudo }), h('p', { class: 'snote', text: mineKept ? 'Connecté sur ce téléphone' : since })));
+  // face-à-face (une carte par profil connecté, période « depuis toujours » côté serveur)
+  const vsCards = [];
+  if (!mineKept) {
+    keptSessions().slice(0, 4).forEach((s, i) => {
+      const ev = i === 0 ? e : fetchCached('pv:' + nameKey(ps) + ':' + s.token, 'profile_view', { p_pseudo: ps, p_token: s.token }, ['player']);
+      const vs = ev.st === 'ok' ? ev.data.vs : null;
+      if (ev.st !== 'ok') return;
+      vsCards.push(h('div', { class: 'paper plain vscard' }, h('p', { class: 'w6', text: (keptSessions().length === 1 ? 'Toi' : s.pseudo) + ' contre ' + P.pseudo }),
+        vs && vs.games ? [h('p', { class: 't-xl', text: vs.my_wins + ' \u2013 ' + vs.their_wins }), h('p', { class: 'snote', text: vs.games + ' partie' + (vs.games > 1 ? 's' : '') + ' ensemble' })]
+          : h('p', { class: 'snote', text: 'Vous n\u2019avez pas encore joué ensemble.' })));
+    });
+  }
+  const cell = (v, k) => h('div', null, h('span', { class: 'v', text: v }), h('span', { class: 'k', text: k }));
+  const statsCard = st.games ? h('article', { class: 'paper plain scard' },
+    h('div', { class: 'pct' }, h('span', { class: 't-xl', text: fmt(Math.round(Number(st.win_rate) || 0)) + ' %' }), h('span', { class: 'dim', text: 'victoires' })),
+    h('p', { class: 't-s dim', text: fmt(st.wins) + ' sur ' + fmt(st.games) + ' partie' + (st.games > 1 ? 's' : '') }),
+    h('div', { class: 'sgrid' }, cell(fmt(st.games), 'Parties'), cell(fmt(st.wins), 'Victoires'), cell(fmt(st.avg_turn || 0), 'Moyenne'),
+      cell(fmt(st.best_turn || 0), 'Meilleur tour'), cell(fmt(Math.round(Number(st.farkle_pct) || 0)) + ' %', 'Farkles'), cell(fmt(st.best_score || 0), 'Meilleur final')))
+    : h('div', { class: 'empty' }, h('p', { text: P.pseudo + (per === 'month' ? ' n\u2019a pas encore joué ce mois-ci.' : ' n\u2019a pas encore joué.') }));
+  const rk = d.rankings || {};
+  const places = h('div', { class: 'paper plain places' }, BOARD_TABS.map(([, label, keys]) => [h('p', { class: 'aphead', text: label }),
+    keys.map(k => {
+      const x = rk[k] && rk[k][per];
+      const B = BOARDS[k];
+      const place = !x ? h('span', { class: 'plc dim', text: '\u2014' }) : x.rank <= 3 ? h('span', { class: 'rk p' + x.rank, text: String(x.rank) }) : h('span', { class: 'plc', text: rankWord(x.rank) });
+      return btn({ class: 'plrow2', 'data-k': 'place-' + k, onclick: () => { state.boardKey = k; go('board'); } },
+        h('span', { class: 'nm' }, h('span', { class: 'w6', text: B[0] }), x ? h('span', { class: 't-s dim', text: B[2](x.value) + (B[3] ? B[3](x.value) : '') + (DATE_KEYS.includes(k) && x.at ? ' · ' + lbDate(x.at, per) : '') }) : null), place);
+    })]));
+  const dt = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short' });
+  const recent = (d.recent || []).length ? h('div', { class: 'paper plain recentl' }, d.recent.map(r => h('div', { class: 'rgame' },
+    h('p', { class: 't-s dim', text: dt.format(new Date(r.at)) + ' · contre ' + joinNames(r.players.filter(x => !x.is_this).map(x => x.name + (x.kind === 'bot' ? ' (bot)' : x.kind === 'guest' ? ' (invité)' : ''))) }),
+    h('p', { class: 'rres' }, r.won ? [icon('crown'), h('span', { class: 'w6', text: 'Gagnée' })] : h('span', { class: 'w6', text: rankWord(r.place) + ' sur ' + r.players.length }), h('span', { class: 'sc', text: fmt(r.score) })))))
+    : null;
+  return h('div', { class: 'playerscr' }, back, head, notesLine(), periodSeg(), vsCards, statsCard,
+    h('h2', { class: 'sec-title', text: 'Records et places' }), places,
+    recent ? [h('h2', { class: 'sec-title', text: 'Dernières parties' }), recent] : null,
+    mineKept ? myProfileActions(me) : null);
+}
+function myProfileActions(s) {
+  return [h('h2', { class: 'sec-title', text: 'Mon profil' }), h('div', { class: 'stack' },
+    btn({ class: 'btn btn-paper block', 'data-k': 'me-code', onclick: () => openAuth('change', { pseudo: s.pseudo, session: s }) }, icon('key'), 'Changer de code'),
+    btn({ class: 'btn btn-paper block', 'data-k': 'me-logout', onclick: () => askLogout(s) }, 'Me déconnecter de ce téléphone'),
+    s.admin ? btn({ class: 'btn btn-paper block', 'data-k': 'me-admin', onclick: () => openAdminLogin(s) }, icon('key'), 'Espace admin') : null,
+    btn({ class: 'btn btn-quiet btn-dtext block', 'data-k': 'me-delete', onclick: () => openAuth('delete', { pseudo: s.pseudo, session: s }) }, 'Supprimer mon profil'))];
+}
+function askLogout(s) {
+  const n = outbox.list.filter(e => (e.pseudos || []).some(p => nameKey(p) === nameKey(s.pseudo))).length;
+  openDialog({ title: 'Te déconnecter\u00A0?', text: s.pseudo + ' ne sera plus connecté sur ce téléphone. Ton profil et tes stats restent en ligne.',
+    content: n ? h('p', { class: 'err', text: (n > 1 ? n + ' parties avec toi attendent' : '1 partie avec toi attend') + ' d\u2019être envoyée' + (n > 1 ? 's' : '') + ' : elle' + (n > 1 ? 's' : '') + ' ne comptera' + (n > 1 ? 'nt' : '') + ' pas.' }) : null,
+    buttons: [{ label: 'Annuler' }, { label: 'Me déconnecter', kind: 'primary', action: () => {
+      rpc('logout', { p_token: s.token });
+      dropSession(s.pseudo);
+      state.setup.forEach(p => { if (p.profile && nameKey(p.name) === nameKey(s.pseudo)) delete p.profile; });
+      saveSetup(); clearCache();
+      go('home');
+    } }] });
+}
+
+/* ---------- Admin ---------- */
+const adm = { token: null, until: 0, me: null, q: '', log: 20 };
+function admAlive() { return adm.token && adm.until > Date.now(); }
+function openAdminLogin(s) {
+  adm.me = s;
+  let show = false, err = '', busy = false, first = false;
+  const draw = () => {
+    const pw1 = h('input', { class: 'field', type: show ? 'text' : 'password', 'data-k': 'adm-pw', 'aria-label': first ? 'Mot de passe' : 'Mot de passe admin', placeholder: first ? 'Mot de passe' : 'Mot de passe admin', autocomplete: 'off', 'data-autofocus': '' });
+    const pw2 = first ? h('input', { class: 'field', type: show ? 'text' : 'password', 'data-k': 'adm-pw2', 'aria-label': 'Confirme le mot de passe', placeholder: 'Confirme le mot de passe', autocomplete: 'off' }) : null;
+    const go1 = async () => {
+      if (busy) return;
+      const v = pw1.value;
+      if (first) { if (v.length < 8) { err = '8 caractères minimum.'; return redraw(v); } if (v !== pw2.value) { err = 'Les deux mots de passe ne sont pas pareils.'; return redraw(v); } }
+      busy = true;
+      const r = await rpc('admin_open', { p_token: s.token, p_password: v });
+      busy = false;
+      if (r.ok) { adm.token = r.admin_token; adm.until = Date.now() + 30 * 60000; closeDialog(); go('admin'); return; }
+      err = r.error === 'bad_password' ? 'Mot de passe incorrect.' : r.error === 'weak_password' ? '8 caractères minimum.' : r.error === 'locked' ? 'Trop d\u2019essais. Réessaie dans ' + Math.max(1, Number(r.retry_in_min) || 1) + ' min.' : isNetErr(r) ? netMsg(r) : (r.message || 'Erreur.');
+      redraw(v);
+    };
+    const redraw = v => { draw(); const el = dlg.querySelector('[data-k="adm-pw"]'); if (el) { el.value = v || ''; el.focus(); } };
+    [pw1, pw2].forEach(x => x && x.addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.preventDefault(); go1(); } }));
+    fillDialog({
+      title: first ? 'Ton mot de passe admin' : 'Espace admin',
+      text: first ? 'Il protège l\u2019espace admin. Choisis-le différent de ton code à 4 chiffres.' : null,
+      content: [pw1, pw2, first ? h('p', { class: 'snote', text: '8 caractères minimum.' }) : null,
+        btn({ class: 'btn btn-quiet', 'data-k': 'adm-show', onclick: () => { const v = pw1.value; show = !show; redraw(v); } }, show ? 'Masquer' : 'Afficher'),
+        err ? h('p', { class: 'err', role: 'alert', text: err }) : null,
+        first ? h('p', { class: 'snote', text: 'Si tu l\u2019oublies, il faudra le réinitialiser dans Supabase.' }) : null],
+      buttons: [{ label: 'Annuler' }, { label: first ? 'Enregistrer et entrer' : 'Entrer', kind: 'primary', keepOpen: true, action: go1 }]
+    });
+  };
+  const start = () => { openDialog({ title: 'Espace admin', buttons: [] }); draw(); const el = dlg.querySelector('[data-k="adm-pw"]'); if (el) el.focus(); };
+  // mot de passe admin à DÉFINIR (2 champs) ou à SAISIR ? — admin_status n'écrit rien et ne compte aucun essai
+  rpc('admin_status', { p_token: s.token }).then(r => {
+    if (r.ok && r.is_admin) {
+      first = !r.has_password;
+      if (r.locked_until) err = 'Trop d\u2019essais. Réessaie dans ' + Math.max(1, Math.ceil((new Date(r.locked_until).getTime() - Date.now()) / 60000)) + ' min.';
+    } else if (r.ok && !r.is_admin) { s.admin = false; saveSessions(); state.notes.push('Accès réservé à l\u2019administrateur.'); render(); return; }
+    else if (r.error === 'invalid_session') { dropSession(s.pseudo); state.notes.push('La session de ' + s.pseudo + ' est terminée : reconnecte-toi.'); go('home'); return; }
+    else err = isNetErr(r) ? netMsg(r) : (r.message || 'Erreur.');
+    start();
+  });
+}
+async function admCall(fn, args) {
+  const r = await rpc(fn, Object.assign({ p_admin_token: adm.token }, args));
+  if (r.error === 'admin_session') { adm.token = null; state.notes.push('Session admin fermée : rouvre-la avec ton mot de passe.'); go('player'); }
+  else adm.until = Date.now() + 30 * 60000;
+  return r;
+}
+const ADM_ACT = { reset_pin: 'Code réinitialisé : ', unlock: 'Profil débloqué : ', delete_profile: 'Profil supprimé : ', remove_game: 'Partie retirée : ', restore_game: 'Partie remise : ',
+  admin_open: 'Ouverture de l\u2019espace admin', admin_password_set: 'Mot de passe admin défini', admin_open_failed: 'Mot de passe admin refusé', admin_locked: 'Espace admin bloqué' };
+function renderAdmin() {
+  if (!admAlive()) { adm.token = null; return h('div', null, backBtn('admin'), h('div', { class: 'empty' }, h('p', { text: 'Session admin fermée.' }))); }
+  const input = h('input', { class: 'field', type: 'search', 'data-k': 'adm-search', placeholder: 'Cherche un joueur', 'aria-label': 'Cherche un joueur', autocomplete: 'off' });
+  input.value = adm.q;
+  let t = 0;
+  input.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => { adm.q = input.value; render(); const el = document.querySelector('[data-k="adm-search"]'); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } }, 300); });
+  const e = adm.q.trim() ? fetchCached('adm-pl:' + adm.q.trim() + ':' + adm.rev, 'players_list', { p_search: adm.q.trim(), p_limit: 20 }, ['admin']) : null;
+  const lg = fetchCached('adm-log:' + adm.log + ':' + adm.rev, 'admin_log', { p_admin_token: adm.token, p_limit: adm.log }, ['admin']);
+  const dD = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short' }), dH = new Intl.DateTimeFormat('fr-FR', { hour: '2-digit', minute: '2-digit' });
+  const logRows = lg.st === 'ok' ? ((lg.data.entries || []).length ? lg.data.entries.map(x => h('div', { class: 'admlog' },
+    h('p', { text: admLogText(x) }),
+    h('p', { class: 't-s dim', text: dD.format(new Date(x.at)) + ' · ' + dH.format(new Date(x.at)) + ' · par ' + (x.admin || '') }))) : h('p', { class: 'snote', text: 'Aucune action pour l\u2019instant.' }))
+    : h('p', { class: 'snote', text: 'Chargement\u2026' });
+  return h('div', { class: 'adminscr' }, backBtn('admin'), h('h1', { class: 'screen-title', tabindex: '-1', text: 'Admin' }), h('p', { class: 'sub', text: 'Se ferme après 30 min sans action.' }), notesLine(),
+    h('div', { class: 'apsearch' }, icon('search'), input),
+    e ? (e.st === 'ok' ? h('div', { class: 'paper plain pllist' }, (e.data.players || []).map(p => btn({ class: 'prow plrow', 'data-k': 'adm-row-' + nameKey(p.pseudo), onclick: () => openAdminPlayer(p.pseudo) },
+      token(p.color, firstLetter(p.pseudo), 40), h('span', { class: 'nm' }, h('span', { class: 'w6 ell', text: p.pseudo }), h('span', { class: 't-s dim', text: fmt(p.games || 0) + ' partie' + ((p.games || 0) > 1 ? 's' : '') })), icon('next'))))
+      : h('p', { class: 'snote', text: 'Chargement\u2026' })) : null,
+    h('h2', { class: 'sec-title', text: 'Journal' }), h('div', { class: 'paper plain admlogs' }, logRows),
+    btn({ class: 'btn btn-paper block', 'data-k': 'adm-logmore', onclick: () => { adm.log += 20; render(); } }, 'Voir plus'));
+}
+adm.rev = 0;
+/** Ligne de journal lisible : « Partie retirée : 28 déc. · Léa, Sacha et Octave (bot) » (jamais l'identifiant brut). */
+function admLogText(x) {
+  const d = x.details || {};
+  if (x.action === 'rename' && d.from) return 'Renommé : ' + d.from + ' \u2192 ' + d.to;
+  if (x.action === 'remove_game' || x.action === 'restore_game') {
+    let when = '';
+    try { if (d.game_at) when = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short' }).format(new Date(d.game_at)); } catch (e) { /* ignoré */ }
+    const who = Array.isArray(d.players) && d.players.length ? joinNames(d.players) : '';
+    return ADM_ACT[x.action] + ([when, who].filter(Boolean).join(' · ') || 'partie supprimée');
+  }
+  const base = ADM_ACT[x.action];
+  if (!base) return x.action + (x.target ? ' : ' + x.target : '');
+  return base.endsWith(': ') ? base + (x.target || '') : base;
+}
+async function openAdminPlayer(pseudo) {
+  const r = await admCall('admin_profile', { p_pseudo: pseudo });
+  if (!r.ok) { state.notes.push(r.message || 'Joueur introuvable.'); render(); return; }
+  const P = r.profile;
+  const locked = P.locked_until && new Date(P.locked_until).getTime() > Date.now();
+  const state1 = locked ? 'Bloqué · encore ' + Math.max(1, Math.ceil((new Date(P.locked_until).getTime() - Date.now()) / 60000)) + ' min' : P.must_change_pin ? 'Code temporaire en attente' : fmt(P.games || 0) + ' partie' + ((P.games || 0) > 1 ? 's' : '');
+  const row = (k, ic, text, onclick, danger) => btn({ class: 'setrow admact' + (danger ? ' danger' : ''), 'data-k': 'adm-' + k, onclick }, ic ? icon(ic) : null, h('span', { class: 't', text }), icon('next'));
+  const done = msg => { adm.rev++; clearCache(); state.notes.push(msg); render(); };
+  openDialog({ title: P.pseudo, text: state1,
+    content: [row('reset', 'key', 'Réinitialiser le code', () => openDialog({ title: 'Réinitialiser le code de ' + P.pseudo + '\u00A0?', destructive: true,
+      text: 'Son code actuel ne marchera plus. Tu recevras un code temporaire à lui transmettre.',
+      buttons: [{ label: 'Annuler' }, { label: 'Réinitialiser', kind: 'primary', action: async () => {
+        const x = await admCall('admin_reset_pin', { p_pseudo: P.pseudo });
+        if (!x.ok) { done(x.message || 'Erreur.'); return; }
+        adm.rev++;
+        openDialog({ title: 'Code temporaire de ' + P.pseudo, destructive: true, noEscape: true,
+          content: [h('p', { class: 'tmppin', 'aria-label': x.temp_pin.split('').join(', '), text: x.temp_pin.split('').join(' ') }),
+            h('p', { text: 'Donne-le à ' + P.pseudo + '. À sa prochaine connexion, il faudra choisir un nouveau code.' }), h('p', { class: 'err', text: 'Ce code ne sera plus affiché.' })],
+          buttons: [{ label: 'C\u2019est noté', kind: 'primary', action: () => render() }] });
+      } }] })),
+    locked ? row('unlock', 'clock', 'Débloquer', async () => { closeDialog(); const x = await admCall('admin_unlock', { p_pseudo: P.pseudo }); done(x.ok ? P.pseudo + ' est débloqué.' : (x.message || 'Erreur.')); }) : null,
+    row('rename', 'user', 'Renommer', () => {
+      const inp = h('input', { class: 'field', type: 'text', 'data-k': 'adm-newname', maxlength: 16, 'aria-label': 'Nouveau pseudo', 'data-autofocus': '' });
+      inp.value = P.pseudo;
+      const err = h('p', { class: 'err', role: 'alert' });
+      openDialog({ title: 'Renommer ' + P.pseudo, content: [inp, err], buttons: [{ label: 'Annuler' }, { label: 'Renommer', kind: 'primary', keepOpen: true, action: async () => {
+        if (!pseudoOk(inp.value)) { err.textContent = PSEUDO_HELP; return; }
+        const x = await admCall('admin_rename', { p_pseudo: P.pseudo, p_new_pseudo: inp.value.trim() });
+        if (!x.ok) { err.textContent = x.error === 'pseudo_taken' ? '« ' + inp.value.trim() + ' » est déjà pris. Essaie une variante.' : x.error === 'invalid_pseudo' ? PSEUDO_HELP : (x.message || 'Erreur.'); return; }
+        closeDialog(); done('Renommé en ' + x.pseudo + '.');
+      } }] });
+    }),
+    row('game', 'statsOff', 'Retirer une partie', async () => {
+      const x = await admCall('admin_games', { p_pseudo: P.pseudo, p_limit: 20 });
+      const dt = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short' });
+      openDialog({ title: 'Retirer une partie', content: (x.games || []).length ? x.games.map(gm => btn({ class: 'admgame', 'data-k': 'adm-g-' + gm.game_id, disabled: gm.removed, onclick: () => openDialog({
+        title: 'Retirer cette partie\u00A0?', text: 'Elle ne comptera plus pour aucun joueur, dans aucun classement.', destructive: true,
+        buttons: [{ label: 'Annuler' }, { label: 'Retirer', kind: 'danger', action: async () => { const y = await admCall('admin_remove_game', { p_game_id: gm.game_id }); done(y.ok ? 'Partie retirée.' : (y.message || 'Erreur.')); } }] }) },
+      h('span', { class: 'nm' }, h('span', { text: dt.format(new Date(gm.at)) + ' · ' + joinNames(gm.players.map(q => q.name + (q.kind === 'bot' ? ' (bot)' : ''))) }),
+        h('span', { class: 't-s dim', text: gm.removed ? 'Déjà retirée' : 'Gagnée par ' + joinNames(gm.players.filter(q => q.won).map(q => q.name)) + ' · ' + fmt(Math.max(...gm.players.map(q => q.score || 0))) }))))
+        : h('p', { class: 'snote', text: 'Aucune partie.' }), buttons: [{ label: 'Fermer' }] });
+    }),
+    row('delete', null, 'Supprimer le profil', () => {
+      const inp = h('input', { class: 'field', type: 'text', 'data-k': 'adm-confirm', 'aria-label': 'Tape ' + P.pseudo + ' pour confirmer', placeholder: 'Tape ' + P.pseudo + ' pour confirmer', 'data-autofocus': '' });
+      openDialog({ title: 'Supprimer ' + P.pseudo + '\u00A0?', text: 'Son profil, ses stats et ses places seront effacés. C\u2019est définitif.', destructive: true, content: inp,
+        buttons: [{ label: 'Annuler' }, { label: 'Supprimer', kind: 'danger', disabled: true, action: async () => {
+          const x = await admCall('admin_delete_profile', { p_pseudo: P.pseudo }); done(x.ok ? 'Profil supprimé.' : (x.message || 'Erreur.'));
+        } }] });
+      const b = dlg.querySelector('.btn-danger');
+      inp.addEventListener('input', () => { if (nameKey(inp.value) === nameKey(P.pseudo)) b.removeAttribute('aria-disabled'); else b.setAttribute('aria-disabled', 'true'); });
+    }, true)],
+    buttons: [{ label: 'Fermer' }] });
+}
+
+/* ---------- Fin de partie : état d'envoi, offre aux invités ---------- */
+function endSubmitNote(g) {
+  const r = g.rank || { ok: false, reason: 'legacy' };
+  const line = (ic, text, cls) => h('p', { class: 'nostats endnote' + (cls ? ' ' + cls : ''), role: 'status' }, icon(ic), h('span', { text }));
+  if (!r.ok) return line('statsOff', 'Partie non classée : ' + rankReasonText(r) + '.');
+  const st = g.submit || { state: 'queued' };
+  if (st.state === 'sent') return line('check', 'Partie envoyée au classement.');
+  if (st.state === 'refused') {
+    const kids = [line('alert', 'Refusée : ' + (st.text || 'erreur du serveur') + '. Elle reste sur ce téléphone, hors classement.', 'bad')];
+    if (st.code === 'session' && st.pseudo) kids.push(btn({ class: 'btn btn-paper', 'data-k': 'relogin', onclick: () => relogin(st.pseudo) }, 'Reconnecter ' + st.pseudo));
+    return kids;
+  }
+  if (st.state === 'hold') return line('clock', 'Sera envoyée en quittant cet écran.');
+  if (st.state === 'sending' || (st.state === 'queued' && !st.why && outbox.busy)) return line('clock', 'Envoi au classement\u2026');
+  if (st.why === 'offline' || net.last === 'offline') return line('clock', 'En attente de connexion : elle partira toute seule.');
+  return line('clock', 'En attente : nouvel essai automatique.');
+}
+/** Refus « session » : on reconnecte le joueur (code) puis on renvoie la partie. */
+function relogin(pseudo) {
+  let code = '', err = '', busy = false;
+  const draw = k => {
+    fillDialog({ title: 'Code de ' + pseudo, content: codePad({ code, err, busy, locked: false, prefix: 'rl', onKey: async key => {
+      if (busy) return;
+      code = padNext(code, key); if (code) err = '';
+      if (code.length < 4) { draw('rl-' + key); return; }
+      busy = true; draw();
+      const r = await rpc('login', { p_pseudo: pseudo, p_pin: code });
+      busy = false;
+      if (!r.ok) { code = ''; err = authErr(r, pseudo); draw(); return; }
+      putSession(r, true);
+      closeDialog();
+      const e = outbox.list.find(x => state.game && x.id === state.game.id);
+      if (e) { e.needSession = false; saveOutbox(); }
+      flushOutbox(true);
+    } }), buttons: [{ label: 'Annuler' }] });
+    const el = k ? dlg.querySelector('[data-k="' + k + '"]') : null; if (el) el.focus();
+  };
+  openDialog({ title: 'Code de ' + pseudo, buttons: [] });
+  draw();
+}
+function guestOffer(g) {
+  if (!g.rank || !g.rank.ok || !g.submit) return null;
+  const conv = g.players.filter(p => p.converted);
+  const guests = g.submit.state === 'hold' ? g.players.filter(p => !p.bot && !p.profile && guestAllCup(g, p)) : [];
+  if (!guests.length && !conv.length) return null;
+  const off = net.last === 'offline';
+  return h('section', { class: 'paper plain guestoffer' },
+    guests.length ? [h('h2', { class: 't-m w8', text: 'Crée ton profil pour garder cette partie' }), h('p', { class: 'snote', text: 'Elle comptera dans tes stats et les classements.' }),
+      guests.map(p => btn({ class: 'btn btn-paper block', 'data-k': 'guest-create-' + p.id, disabled: off, onclick: () => openAuth('create', { pseudo: p.name, color: p.color, done: { guestId: p.id } }) },
+        token(p.color, firstLetter(p.name), 28), h('span', { class: 'ell', text: p.name + ' : créer mon profil' }), icon('next'))),
+      off ? h('p', { class: 'snote', text: 'Possible dès que le réseau revient.' }) : null] : null,
+    conv.map(p => h('p', { class: 'nostats' }, icon('check'), h('span', { text: 'Partie ajoutée au profil de ' + p.name + '.' }))));
 }
 
 /* ---------- Rendu : réglages ---------- */
@@ -4815,9 +6083,10 @@ function askApplyRulesToGame() {
   openDialog({
     title: 'Appliquer à la partie en cours\u00A0?',
     text: 'Tous les scores de la partie seront recalculés avec les nouvelles règles.',
-    content: h('ul', { class: 'preview' }, lines.map(t => h('li', { text: t }))),
+    content: [h('ul', { class: 'preview' }, lines.map(t => h('li', { text: t }))), g.rank && g.rank.ok ? h('p', { class: 'err', text: 'La partie ne sera plus classée.' }) : null],
     buttons: [{ label: 'Annuler' }, { label: 'Appliquer', kind: 'primary', action: () => {
       g.rules = newR;
+      if (g.rank && g.rank.ok) g.rank = { ok: false, reason: 'rules_changed' };
       saveGame(); syncArchive();
       if (comp().finished) go('end'); else render();
     } }]
@@ -4833,6 +6102,7 @@ function renderSheet(c) {
   }
   const g = state.game, ini = initialsMap(g.players);
   // feuille en lecture seule : on corrige avec Annuler pendant la partie
+  head.push(h('p', { class: 'sub', text: (g.rank && g.rank.ok ? 'Partie classée' : 'Non classée : ' + rankReasonText(g.rank || { reason: 'legacy' })) }));
   head.push(h('p', { class: 'sub', text: 'Pour corriger, utilise Annuler pendant la partie.' }));
   const byPR = {};
   for (const r of c.rows) byPR[r.playerId + ':' + r.round] = r;
@@ -4843,7 +6113,9 @@ function renderSheet(c) {
 
   const thead = h('thead', null, h('tr', null, h('th', { class: 'rc', scope: 'col', 'aria-label': 'Manche', text: '#' }),
     g.players.map(p => {
-      const th = h('th', { class: 'ph', scope: 'col', 'data-pid': p.id }, h('div', { class: 'phin' }, ptoken(p, ini, 28), h('span', { class: 'ell', text: p.name })));
+      const inner = [ptoken(p, ini, 28), h('span', { class: 'ell', text: p.name })];
+      const th = h('th', { class: 'ph', scope: 'col', 'data-pid': p.id }, p.profile
+        ? btn({ class: 'phin phbtn', 'data-k': 'ph-' + p.id, 'aria-label': p.name + ' : voir son profil', onclick: () => openPlayer(p.name) }, inner) : h('div', { class: 'phin' }, inner));
       th.style.setProperty('--pc', 'var(--p' + p.color + ')');
       return th;
     })));
@@ -4886,31 +6158,6 @@ function renderSheet(c) {
   return h('div', null, head, card, h('div', { class: 'stack' }, back));
 }
 /* ---------- Rendu : statistiques ---------- */
-function renderStats() {
-  const list = Core.aggregateStats(state.archive);
-  const nGames = state.archive.length;
-  const head = [h('h1', { class: 'screen-title', tabindex: '-1', text: 'Statistiques' })];
-  const botNote = h('p', { class: 'sub nostats-sub', text: 'Les parties avec bots ne comptent pas.' });
-  if (!list.length) {
-    return h('div', null, head, botNote, h('div', { class: 'empty' }, dieSvg(5),
-      h('p', { text: 'Pas encore de statistiques. Termine une partie pour les voir apparaître.' }),
-      btn({ class: 'btn btn-primary', 'data-k': 'new', onclick: () => go('home') }, 'Nouvelle partie')));
-  }
-  head.push(h('p', { class: 'sub', text: 'Toutes parties terminées · ' + nGames + ' partie' + (nGames > 1 ? 's' : '') }), botNote);
-  const cell = (v, k) => { const t = fmt(v); return h('div', null, h('span', { class: 'v' + (t.length > 6 ? ' small' : ''), text: t }), h('span', { class: 'k', text: k })); };
-  const cards = list.map((sx, i) => h('article', { class: 'paper plain scard' },
-    h('div', { class: 'hd' }, token(sx.color, firstLetter(sx.name), 40), h('h2', { class: 'nm t-m ell', text: sx.name }), h('span', { class: 't-s dim', text: i === 0 ? '1er' : (i + 1) + 'e' })),
-    h('div', { class: 'pct' }, h('span', { class: 't-xl', text: sx.pct + ' %' }), h('span', { class: 'dim', text: 'victoires' })),
-    h('p', { class: 't-s dim', text: sx.wins + ' sur ' + sx.games + ' partie' + (sx.games > 1 ? 's' : '') }),
-    h('div', { class: 'sgrid' }, cell(sx.bestTurn, 'Meilleur tour'), cell(sx.avg, 'Moyenne par tour'), cell(sx.bestFinal, 'Meilleur score final'),
-      cell(sx.games, 'Parties'), cell(sx.wins, 'Victoires'), cell(sx.farkles, 'Farkles'))));
-  return h('div', null, head, h('div', { class: 'stats-grid' }, cards),
-    h('div', { class: 'stack' }, btn({ class: 'btn btn-quiet btn-dtext block', 'data-k': 'reset-stats', onclick: () => openDialog({
-      title: 'Remettre les stats à zéro\u00A0?', text: 'Toutes les statistiques de tous les joueurs seront effacées. C’est définitif.', destructive: true,
-      buttons: [{ label: 'Annuler' }, { label: 'Tout effacer', kind: 'danger', action: () => { state.archive = []; store.set('archive', []); render(); } }]
-    }) }, 'Remettre les stats à zéro')));
-}
-
 /* ---------- Rendu : fin de partie ---------- */
 function renderEnd(c) {
   const g = state.game, ini = initialsMap(g.players);
@@ -4921,8 +6168,8 @@ function renderEnd(c) {
   const eb = withBots ? endBubble(c) : null;
   const ebP = eb && eb.text ? pById(eb.pid) : null;
   const card = h('section', { class: 'felt wincard', 'aria-labelledby': 'end-h' },
-    // le dernier tour d'un bot ne s'annule pas
-    lastTurnIsBot() ? null : btn({ class: 'btn btn-quiet undo-end', 'data-k': 'undo-end', onclick: undo }, icon('undo'), 'Annuler le dernier tour'),
+    // le dernier tour d'un bot ne s'annule pas ; une partie classée déjà partie (ou en file) non plus
+    lastTurnIsBot() || (g.submit && !['hold'].includes(g.submit.state)) ? null : btn({ class: 'btn btn-quiet undo-end', 'data-k': 'undo-end', onclick: undo }, icon('undo'), 'Annuler le dernier tour'),
     h('span', { class: 'crown' }, icon('crown')),
     h('div', { class: 'wtoks' }, winners.map(p => ptoken(p, ini, tie ? 64 : 96))),
     h('h1', { class: 't-xl', id: 'end-h', tabindex: '-1', text: tie ? 'Égalité\u00A0!' : winners[0].name + ' gagne\u00A0!' }),
@@ -4930,22 +6177,23 @@ function renderEnd(c) {
       eb.withTok ? ptoken(ebP, ini, 28, true) : null, h('span', { 'aria-hidden': 'true', text: eb.text })) : null,
     h('p', { class: 't-l', text: tie ? joinNames(winners.map(p => p.name)) + ' à ' + fmt(score) + ' points' : fmt(score) + ' points' }),
     h('p', { class: 'meta', text: 'en ' + c.rounds + ' manche' + (c.rounds > 1 ? 's' : '') }),
-    withBots ? noStatsNote('Partie avec bots : elle ne compte pas dans les statistiques.', 'end-nostats') : null);
+    endSubmitNote(g));
   const ranking = h('div', { class: 'paper ranking' }, c.ranking.map(r => {
     const p = pById(r.id), cp = c.byId[r.id];
-    return h('div', { class: 'rrow' + (r.rank === 1 ? ' win' : '') },
-      h('span', { class: 'rk', text: String(r.rank) }), ptoken(p, ini, 40),
+    const kids = [h('span', { class: 'rk', text: String(r.rank) }), ptoken(p, ini, 40),
       h('span', { class: 'nm' }, h('span', { class: 'w6 ell', text: p.name }),
         isBot(p) ? h('span', { class: 't-s dim', text: 'Bot · ' + botLevelWord(p) + (cp.entered ? '' : ' · Jamais entré') })
-          : cp.entered ? null : h('span', { class: 't-s dim', text: 'Jamais entré' })),
-      h('span', { class: 'sc', text: fmt(r.score) }));
+          : h('span', { class: 't-s dim', text: (p.profile ? 'Profil' : 'Invité') + (cp.entered ? '' : ' · Jamais entré') })),
+      h('span', { class: 'sc', text: fmt(r.score) })];
+    return p.profile ? btn({ class: 'rrow rrbtn' + (r.rank === 1 ? ' win' : ''), 'data-k': 'end-' + p.id, onclick: () => openPlayer(p.name) }, kids)
+      : h('div', { class: 'rrow' + (r.rank === 1 ? ' win' : '') }, kids);
   }));
   return h('div', { class: 'end' }, card, h('div', null,
-    h('h2', { class: 't-l', style: 'margin-bottom:12px', text: 'Classement' }), ranking,
+    h('h2', { class: 't-l', style: 'margin-bottom:12px', text: 'Classement' }), ranking, notesLine(), guestOffer(g),
     h('div', { class: 'stack' },
-      btn({ class: 'btn btn-primary block', 'data-k': 'rematch', onclick: () => startGame(g.players) }, 'Revanche (mêmes joueurs)'),
+      btn({ class: 'btn btn-primary block', 'data-k': 'rematch', onclick: () => startGame(g.players.map(p => Object.assign({}, p, p.profile && !sessionOf(p.name) ? { profile: false } : {})), { rules: g.rules, confirmed: true }) }, 'Revanche (mêmes joueurs)'),
       btn({ class: 'btn btn-paper block', 'data-k': 'newgame', onclick: () => {
-        state.setup = cleanPlayers(g.players.map(p => ({ id: uid(), name: p.name, color: p.color, bot: p.bot })));
+        state.setup = cleanPlayers(g.players.map(p => ({ id: uid(), name: p.name, color: p.color, bot: p.bot, profile: !!(p.profile && sessionOf(p.name)) })));
         saveSetup(); go('home');
       } }, 'Nouvelle partie'),
       btn({ class: 'btn btn-quiet block', 'data-k': 'seesheet', onclick: () => go('sheet') }, 'Voir la feuille de score'))));
@@ -4972,7 +6220,11 @@ function render() {
     case 'game': view = renderGame(c); break;
     case 'settings': view = renderSettings(c); break;
     case 'sheet': view = renderSheet(c); break;
-    case 'stats': view = renderStats(c); break;
+    case 'stats': view = renderStatsHub(); break;
+    case 'auth': view = renderAuth(); break;
+    case 'player': view = renderPlayer(); break;
+    case 'board': view = renderBoard(); break;
+    case 'admin': view = renderAdmin(); break;
     case 'end': view = renderEnd(c); break;
     case 'help': view = renderHelp(); break;
     case 'news': view = renderNews(); break;
@@ -5066,11 +6318,26 @@ if (state.game) state.screen = comp().finished ? 'end' : 'game';
 // migrations des préférences (mode « Total » → « Dés », vitesse « Instantané » → « Rapide ») : réécrites une fois
 if (store.get('mode', null) === 'total') store.set('mode', 'dice');
 if (store.get('botSpeed', null) === 'instant') store.set('botSpeed', 'fast');
+// V6 : règles stockées égales aux ANCIENNES règles par défaut → nouvelles (5 000, sans seuil) ; stats locales supprimées
+{
+  const raw = store.get('rules', null);
+  const OLD = Core.normalizeRules(Object.assign({}, Core.DEFAULT_RULES, { target: 10000, entry: 500 }));
+  if (raw && Core.sameRules(Core.normalizeRules(raw), OLD)) { state.rules = Core.normalizeRules(Core.DEFAULT_RULES); store.set('rules', state.rules); }
+  store.del('archive');
+}
 if (state.game && /"mode"\s*:\s*"total"/.test(JSON.stringify((JSON.parse(store.raw('game') || 'null') || {}).cur || {}))) saveGame(true); // sauvegarde migrée
 // Nouveautés : pas de point rouge pour une toute première installation
-if (store.get('newsSeen', null) === null && !state.game && !state.archive.length && !state.recent.length && store.raw('setup') == null && NEWS_OK[0]) store.set('newsSeen', NEWS_OK[0].id);
+if (store.get('newsSeen', null) === null && !state.game && !state.recent.length && store.raw('setup') == null && NEWS_OK[0]) store.set('newsSeen', NEWS_OK[0].id);
 // sonde de test : UNIQUEMENT sous automatisation (navigator.webdriver), lecture seule
 if (navigator.webdriver === true) window.__farkleBotState = () => ({ anim: state.cupAnim ? state.cupAnim.phase : null, at: state.game && state.game.cur.bot ? state.game.cur.bot.at : null, timer: !!botRt.timer, paused: botRt.paused, speed: state.botSpeed });
+purgeTempSessions();
+/** En ligne ? (appel léger au démarrage et au retour du réseau : la carte « Joue classé » apparaît dès la 1re ouverture) */
+function netPing() {
+  if (sess.list.length) return checkSessions().then(() => flushOutbox());
+  return rpc('players_list', { p_limit: 1 }).then(r => { if (r.ok && state.screen === 'home' && !dlg.open) render(); if (outbox.list.length) flushOutbox(); });
+}
+netPing();
+window.addEventListener('online', () => { if (!sess.list.length) netPing(); });
 if (botTurnActive()) botRt.paused = true; // rechargement en plein tour de bot : « … reprend son tour. »
 render();
 booted = true;
