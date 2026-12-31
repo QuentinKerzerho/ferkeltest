@@ -1,6 +1,6 @@
 // Farkle — mode hors ligne.
-// Après une mise à jour de l'appli, change VERSION (ex. 'farkle-v8') pour forcer le rafraîchissement.
-const VERSION = 'farkle-v8';
+// Après une mise à jour de l'appli, change VERSION (ex. 'farkle-v9') pour forcer le rafraîchissement.
+const VERSION = 'farkle-v9';
 const SHELL = [
   './',
   './index.html',

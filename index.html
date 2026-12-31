@@ -148,6 +148,24 @@ svg { flex: none; }
 }
 @media (max-width: 419px) and (max-height: 700px) { #app:has(.game.tight) .top.five .logo .mark { display: none; } } /* seulement quand la manche (ginfo) remplace le logo */
 
+/* V6.1 : compte du téléphone dans l'en-tête */
+.brand { display: flex; align-items: center; gap: 2px; min-inline-size: 0; flex: 1 1 auto; }
+.brand .logo { flex: none; }
+.acct { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-block-size: 44px; min-inline-size: 44px; max-inline-size: 100%;
+  padding: 0 8px; border: 0; background: none; border-radius: var(--r-pill); color: var(--ink); font-size: var(--fs-s); font-weight: 600; flex: 0 1 auto; }
+.acct .tok { inline-size: 28px; block-size: 28px; flex: none; }
+.acct-n { min-inline-size: 0; }
+.acct.login { color: var(--ink-dim); }
+.acct.login svg { inline-size: 22px; block-size: 22px; }
+.top .nav { flex: none; }
+@media (max-width: 419px) {
+  .top.has-acct .logo .word { display: none; }
+  .top.has-acct .logo { padding-inline-end: 0; min-inline-size: 44px; justify-content: center; }
+  .top.has-acct.four .acct-n, .top.has-acct.five .acct-n { display: none; }
+  .top.has-acct.four .acct, .top.has-acct.five .acct { padding-inline: 8px; }
+}
+@media (max-width: 419px) and (max-height: 700px) { #app:has(.game.tight) .top.has-acct .acct { padding-inline: 4px; } }
+
 main { padding-block: 8px 24px; }
 
 /* ---------- Boutons ---------- */
@@ -908,6 +926,41 @@ dialog.dlg-ap { max-block-size: 88dvh; overflow-y: auto; }
 .outbox { min-block-size: 44px; font-size: var(--fs-s); font-weight: 600; color: var(--ink-dim); gap: 6px; padding-inline: 8px; }
 .outbox svg { inline-size: 16px; block-size: 16px; }
 .oblist, .rdiff { margin: 0; padding-inline-start: 20px; display: flex; flex-direction: column; gap: 4px; }
+/* V6.1 : présentation (4 cartes) */
+.intro { max-inline-size: 560px; margin-inline: auto; min-block-size: calc(100dvh - 32px); display: flex; flex-direction: column; gap: 12px; }
+.intro-top { display: flex; align-items: center; justify-content: space-between; min-block-size: 48px; }
+.intro-top .logo { pointer-events: none; }
+.intro-skip { min-block-size: 44px; padding-inline: 8px; margin-inline-end: -8px; font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.intro-track { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; flex: 1 1 auto; min-block-size: 0; }
+.intro-track::-webkit-scrollbar { display: none; }
+.intro-card { flex: 0 0 100%; scroll-snap-align: center; scroll-snap-stop: always; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; gap: 12px; padding: 28px 20px; min-block-size: 300px; }
+.intro-card .t-l { overflow-wrap: anywhere; }
+.intro-card .t-m { max-inline-size: 30ch; color: var(--on-felt); }
+.intro-ic { inline-size: 88px; block-size: 88px; border-radius: 24px; background: rgb(0 0 0 / .18); display: grid; place-items: center; }
+.intro-ic svg { inline-size: 56px; block-size: 56px; }
+.intro-dots { display: flex; justify-content: center; }
+.intro-dot { inline-size: 44px; block-size: 44px; border: 0; background: none; display: grid; place-items: center; padding: 0; }
+.intro-dot::before { content: ""; inline-size: 10px; block-size: 10px; border-radius: 50%; background: var(--paper-rule); }
+.intro-dot[aria-current="true"]::before { background: var(--accent); inline-size: 24px; border-radius: 5px; }
+.hintro { margin-top: 4px; }
+/* V6.1 : invités récents (Gérer), feuille Ajouter un joueur */
+.rec-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.rec-manage { min-block-size: 44px; font-size: var(--fs-s); font-weight: 600; padding-inline: 8px; margin-inline-end: -8px; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.chip-del svg:last-child { color: var(--ink); }
+.rec-clear { min-block-size: 44px; margin-top: 6px; font-size: var(--fs-s); padding-inline: 0; }
+.rec-confirm { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+.rec-acts { display: flex; gap: 8px; flex-wrap: wrap; }
+.apkind .apk-t { flex: 1; display: flex; flex-direction: column; min-inline-size: 0; }
+.apk-ic { inline-size: 28px; block-size: 28px; display: grid; place-items: center; color: var(--ink-dim); flex: none; }
+.apk-ic svg { inline-size: 22px; block-size: 22px; }
+.dlg-ap .chips { margin-top: 4px; }
+/* hub Stats : à jour + actualiser, tirer pour actualiser */
+.lbfresh { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; min-block-size: 44px; }
+.lbfresh .btn { min-block-size: 44px; font-size: var(--fs-s); font-weight: 600; padding-inline: 8px; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.ptr { position: fixed; inset-inline: 0; top: 60px; z-index: 9; display: flex; justify-content: center; pointer-events: none; opacity: 0; transition: opacity .15s; }
+.ptr.on { opacity: 1; }
+.ptr span { background: var(--paper); color: var(--ink); border-radius: var(--r-pill); padding: 6px 14px; font-size: var(--fs-s); font-weight: 600; box-shadow: 0 2px 8px rgb(0 0 0 / .15); }
 /* hub Stats */
 .hub { display: flex; flex-direction: column; gap: 10px; }
 .hub .screen-title { margin-bottom: 0; }
@@ -993,6 +1046,7 @@ dialog.dlg-ap { max-block-size: 88dvh; overflow-y: auto; }
    N'oublie pas la virgule en fin de ligne. Le point rouge apparaîtra tout seul.
    ===================================================================== */
 const NEWS = [
+  { id: "2026-12-31-comptes", date: "2026-12-31", titre: "Comptes plus clairs", texte: "Ton compte affiché en haut, un seul bouton « Ajouter un joueur », classements toujours à jour, présentation de l'appli." },
   { id: "2026-12-31-classements", date: "2026-12-31", titre: "Profils et classements", texte: "Crée ton profil avec un pseudo et un code, joue au Gobelet et grimpe dans les classements du mois. Les nouvelles règles classiques : 5 000 points, sans seuil d'entrée." },
   { id: "2026-12-29-aide",     date: "2026-12-29", titre: "Aide et règles", texte: "Touche « ? » pour voir ce qui marque, sans quitter la partie. Tu peux aussi abandonner une partie, et l'appli va à l'essentiel." },
   { id: "2026-12-27-lent",     date: "2026-12-27", titre: "Vitesse Lent", texte: "Les bots prennent leur temps : idéal pour suivre chaque lancer." },
@@ -1971,6 +2025,12 @@ function loadGame() {
     // classement (V6) : partie d'avant la mise à jour = non classée
     out.rank = g.rank && typeof g.rank === 'object' ? { ok: !!g.rank.ok, reason: String(g.rank.reason || ''), name: typeof g.rank.name === 'string' ? g.rank.name : '' } : { ok: false, reason: 'legacy' };
     if (g.submit && typeof g.submit === 'object') out.submit = g.submit;
+    // V6.1 : jetons des profils de la partie (servent UNIQUEMENT à l'envoi de cette partie, jamais à rajouter un joueur)
+    if (g.tokens && typeof g.tokens === 'object') {
+      out.tokens = {};
+      for (const [k, v] of Object.entries(g.tokens)) if (typeof v === 'string' && v) out.tokens[k] = v;
+    }
+    if (g.tempsDropped) out.tempsDropped = true;
     return out;
   } catch (e) { return null; }
 }
@@ -2096,8 +2156,15 @@ function go(screen) {
   if (screen !== state.screen && state.screen === 'home') clearAbandonUndo(); // on quitte l'accueil : plus de « Rétablir »
   if (['help', 'news', 'auth', 'player', 'board', 'admin'].includes(screen) && screen !== state.screen && !(screen === 'player' && state.screen === 'auth')) state.backOf[screen] = state.screen;
   if (screen !== state.screen && state.screen === 'end' && !(screen === 'auth' && state.auth && state.auth.done && state.auth.done.guestId)) flushHeldSubmit(); // la partie retenue pour les invités part maintenant
+  // retour à l'accueil depuis la partie / l'écran de fin : profils ajoutés pour la partie oubliés ; le compte du téléphone revient
+  if (screen === 'home' && screen !== state.screen && state.game && !state.game.tempsDropped) {
+    const fin = comp().finished;
+    leaveGameSessions();
+    if (fin) ensureAccount();
+  }
   if (screen !== state.screen && state.screen === 'admin' && adm.token) { rpc('logout', { p_token: adm.token }); adm.token = null; } // session admin fermée en quittant l'écran
   if (screen !== state.screen && state.notesShown) { state.notes = []; state.notesShown = false; }
+  if (screen !== state.screen && ['stats', 'board', 'player'].includes(screen)) refreshCache(); // classements relus à chaque ouverture
   if (screen !== state.screen) {
     if (['home', 'game', 'sheet', 'stats', 'end'].includes(state.screen)) state.prev = state.screen;
     state.screen = screen;
@@ -2122,17 +2189,20 @@ function removePlayer(id) {
   if (i < 0) return;
   const [p] = state.setup.splice(i, 1);
   saveSetup();
+  // profil ajouté pour la partie : retiré = oublié (pour le rajouter, son code)
+  if (p.profile && sessionOf(p.name) && sessionOf(p.name).temp) dropTempSessions(x => nameKey(x.pseudo) === nameKey(p.name));
   clearTimeout(removedTimer);
   state.removed = { player: p, index: i };
   removedTimer = setTimeout(() => { state.removed = null; if (state.screen === 'home') render(); }, 5000);
   render();
 }
+const canRestore = p => !p.profile || !!sessionOf(p.name);
 function restoreRemoved() {
   const r = state.removed;
   if (!r) return;
   clearTimeout(removedTimer);
   state.removed = null;
-  if (state.setup.length < MAX_PLAYERS && !state.setup.some(p => nameKey(p.name) === nameKey(r.player.name))) {
+  if (canRestore(r.player) && state.setup.length < MAX_PLAYERS && !state.setup.some(p => nameKey(p.name) === nameKey(r.player.name))) {
     const used = new Set(state.setup.map(p => p.color));
     const p = Object.assign({}, r.player, { color: firstFreeColor(used, r.player.color) });
     state.setup.splice(Math.min(r.index, state.setup.length), 0, p);
@@ -2170,10 +2240,16 @@ function startGame(players, opts) {
   if (!opts.confirmed && players.some(p => p.profile && sessionOf(p.name)) && !Core.sameRules(rules, RANKED_RULES)) { askRankedRules(players, rules); return; }
   clearAbandonUndo();
   flushHeldSubmit();
+  const old = state.game;
+  // jetons des profils de cette partie : pour son envoi seulement
+  const tokens = {};
+  players.filter(p => p.profile).forEach(p => { const s = sessionOf(p.name); if (s) { tokens[nameKey(p.name)] = s.token; s.used = Date.now(); } });
+  saveSessions();
   state.game = {
     id: gameUid(), players: players.map(p => Object.assign({ id: p.id, name: p.name, color: p.color }, p.bot ? { bot: p.bot } : {}, p.profile ? { profile: true } : {})),
-    turns: [], cur: freshCur(state.modePref), rules, cupBarrier: 0, startedAt: Date.now()
+    turns: [], cur: freshCur(state.modePref), rules, cupBarrier: 0, startedAt: Date.now(), tokens
   };
+  if (old && old.tokens) Object.values(old.tokens).forEach(releaseToken);
   state.game.rank = rankStatus(state.game.players, rules);
   state.setupRanked = false;
   state.flash = null;
@@ -2184,9 +2260,11 @@ function startGame(players, opts) {
 function abandonGame() {
   clearTimeout(botRt.timer); botRt.timer = 0;
   if (state.cupAnim) cupAbort();
+  const old = state.game;
   state.game = null;
   state.flash = null;
   saveGame(true);
+  if (old && old.tokens) Object.values(old.tokens).forEach(releaseToken);
 }
 
 /* ---------- Actions : tour ---------- */
@@ -2399,7 +2477,7 @@ function closeDialog(cancelled) {
   dlgCtx = null;
   if (dlg.open) { try { dlg.close(); } catch (e) { dlg.removeAttribute('open'); } }
   dlg.replaceChildren();
-  dlg.classList.remove('dlg-bots');
+  dlg.classList.remove('dlg-bots', 'dlg-ap');
   if (ctx && cancelled && ctx.onCancel) ctx.onCancel();
   if (ctx && ctx.returnK) {
     const el = document.querySelector('[data-k="' + CSS.escape(ctx.returnK) + '"]');
@@ -2438,9 +2516,20 @@ function renderHeader(c) {
       c.lastRound ? h('span', { class: 'gpill', text: 'Dernier tour' }) : h('span', { text: 'Manche ' + c.round }),
       h('span', { text: 'Obj. ' + fmt(gameRules().target) }));
   }
-  return h('header', { class: 'top' + (navs.length >= 5 ? ' five' : '') }, h('div', { class: 'wrap' },
-    btn({ class: 'logo', 'aria-label': 'Accueil', 'data-k': 'nav-home', onclick: () => go('home') },
-      h('span', { class: 'mark' }, logoDie), h('span', { class: 'word', 'aria-hidden': 'true', text: 'Farkle' }), ginfo),
+  // V6.1 : le compte du téléphone, toujours visible (jeton + pseudo ; jeton seul pendant une partie sur petit écran)
+  const acc = account();
+  let accBtn = null;
+  if (acc) {
+    accBtn = btn({ class: 'acct', 'data-k': 'nav-account', 'aria-label': 'Compte\u00A0: ' + acc.pseudo, 'aria-haspopup': 'dialog', title: acc.pseudo, onclick: openAccountSheet },
+      token(acc.color, firstLetter(acc.pseudo), 28), h('span', { class: 'acct-n ell', text: acc.pseudo }));
+  } else if (!ARTIFACT && (net.seen || sess.list.length)) {
+    accBtn = btn({ class: 'acct login', 'data-k': 'nav-login', 'aria-label': 'Se connecter', title: 'Se connecter', onclick: () => openAuth('login') }, icon('user'), h('span', { class: 'acct-n ell', 'aria-hidden': 'true', text: 'Se connecter' }));
+  }
+  return h('header', { class: 'top' + (navs.length >= 5 ? ' five' : '') + (navs.length >= 4 ? ' four' : '') + (accBtn ? ' has-acct' : '') }, h('div', { class: 'wrap' },
+    h('div', { class: 'brand' },
+      btn({ class: 'logo', 'aria-label': 'Accueil', 'data-k': 'nav-home', onclick: () => go('home') },
+        h('span', { class: 'mark' }, logoDie), h('span', { class: 'word', 'aria-hidden': 'true', text: 'Farkle' }), ginfo),
+      accBtn),
     h('nav', { class: 'nav', 'aria-label': 'Navigation' }, navs)));
 }
 
@@ -2518,15 +2607,13 @@ function renderHome(c) {
     input.addEventListener('input', () => { state.draftName = input.value; check(); });
     input.addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.preventDefault(); submit(); } });
     check();
-    const allBots = Core.BOT_ORDER.every(id => setup.some(p => p.bot === id));
-    const botBtn = btn({ class: 'btn btn-paper block addbot', 'data-k': 'addbot', disabled: allBots, onclick: openBotDialog },
-      icon('bot'), allBots ? 'Tous les bots sont là' : 'Ajouter un bot');
-    const profBtn = btn({ class: 'btn btn-paper block addbot', 'data-k': 'addprofile', onclick: openAddProfile }, icon('user'), 'Ajouter un profil');
-    addZone = h('div', null, h('div', { class: 'addrow' }, input, addBtn), err, profBtn, botBtn);
+    // un seul bouton : profil (avec son code), invité ou bot
+    const addPl = btn({ class: 'btn btn-paper block addbot', 'data-k': 'addplayer', 'aria-haspopup': 'dialog', onclick: openAddPlayer }, icon('plus'), 'Ajouter un joueur');
+    addZone = h('div', null, h('div', { class: 'addrow' }, input, addBtn), err, addPl);
   }
   const undoLine = state.removed ? h('div', { class: 'undo-line', role: 'status' },
-    h('span', { text: state.removed.player.name + ' retiré.' }),
-    btn({ class: 'btn btn-quiet', 'data-k': 'restore', onclick: restoreRemoved }, 'Rétablir')) : null;
+    h('span', { text: state.removed.player.name + ' retiré.' + (canRestore(state.removed.player) ? '' : ' Pour le rajouter : son code.') }),
+    canRestore(state.removed.player) ? btn({ class: 'btn btn-quiet', 'data-k': 'restore', onclick: restoreRemoved }, 'Rétablir') : null) : null;
 
   const players = h('section', { class: 'h-players', 'aria-labelledby': 'players-h' },
     h('div', { class: 'sec-head' }, h('h2', { class: 't-l', id: 'players-h', text: 'Joueurs' }), h('span', { class: 'count', text: n + '/8' })),
@@ -2535,11 +2622,7 @@ function renderHome(c) {
     undoLine,
     rankNote());
 
-  const chips = state.recent.filter(r => !setup.some(p => nameKey(p.name) === nameKey(r.name))).slice(0, 8);
-  const recent = chips.length && n < MAX_PLAYERS ? h('section', { class: 'h-recent', 'aria-labelledby': 'recent-h' },
-    h('h2', { class: 't-m w8', id: 'recent-h', text: 'Joueurs récents' }),
-    h('div', { class: 'chips' }, chips.map(r => btn({ class: 'chip', 'data-k': 'chip-' + nameKey(r.name), 'aria-label': 'Ajouter ' + r.name,
-      onclick: () => { addPlayer(r.name, r.color); render(); } }, token(r.color, firstLetter(r.name), 28), h('span', { class: 'ell', text: r.name }), icon('plus'))))) : null;
+  const recent = recentSection(setup);
 
   const R = state.rules;
   const rulesSec = h('section', { class: 'h-rules', 'aria-labelledby': 'rules-h' },
@@ -4646,14 +4729,14 @@ function renderHelp() {
       rule('3 Farkles d\u2019affilée', 'Si tu fais 3 Farkles de suite, tu perds ' + fmt(pen) + ' points. Le compteur repart à zéro dès que tu encaisses un tour, et après chaque pénalité. Ton score ne descend jamais sous 0.',
         inGame ? (R.penaltyOn ? 'Activée pour cette partie.' : 'Désactivée pour cette partie.') : (R.penaltyOn ? 'Activée dans tes réglages.' : 'Désactivée dans tes réglages.'))),
     sec('Utiliser l\u2019appli', false, h('ul', null,
-      li(b('Gobelet'), ' : l\u2019appli lance les dés pour toi. Maintiens le gobelet, relâche, puis touche les dés à garder.'),
-      li(b('Dés'), ' : tu joues avec tes vrais dés. Touche les faces que tu gardes, l\u2019appli fait le calcul.'),
-      li('On choisit en haut de la piste, en début de tour.'),
-      li(b('Annuler'), ' défait ta dernière action. Un lancer du gobelet, lui, ne se rejoue pas.'),
-      li(b('Feuille'), ' : tous les tours de la partie, comme un carnet. Elle se lit seulement ; pour corriger, utilise Annuler.'),
-      li(b('Bots'), ' : ajoute-les depuis l\u2019accueil avec « Ajouter un bot ». Pendant leur tour, choisis la vitesse : Lent, Normal ou Rapide. « Passer ce tour » saute l\u2019animation, « Tout passer » enchaîne jusqu\u2019au prochain humain. Les bots ne sont jamais classés.'),
-      li(b('Classements'), ' : avec un profil, tes parties au Gobelet en règles classiques comptent. Les bots peuvent jouer, ils ne sont jamais classés.'),
-      li('Le ', b('?'), ' en haut de l\u2019écran montre ce qui marque, à tout moment.'))),
+      li(b('Ton compte'), ' : ton profil, connecté sur ce téléphone, s\u2019affiche en haut à côté du logo. Touche-le pour voir ton profil, ', b('changer de compte'), ' ou te déconnecter. Il rejoint chaque nouvelle partie.'),
+      li(b('Ajouter un joueur'), ' : un ', b('profil'), ' (il tape son code à 4 chiffres, à chaque partie), un ', b('invité'), ' (juste un prénom) ou un ', b('bot'), '. Un profil ajouté vaut pour la partie et sa revanche.'),
+      li(b('Partie classée'), ' : au moins un profil, des règles classiques (5\u00A0000 points) et tous les tours au ', b('Gobelet'), '. Sinon la partie se joue normalement, hors classement. Les bots ne sont jamais classés.'),
+      li(b('Gobelet'), ' : l\u2019appli lance les dés pour toi. Maintiens le gobelet, relâche, puis touche les dés à garder. ', b('Dés'), ' : tu joues avec tes vrais dés et touches les faces gardées.'),
+      li(b('Annuler'), ' défait ta dernière action. La ', b('Feuille'), ' montre tous les tours. Le ', b('?'), ' en haut montre ce qui marque.'),
+      li(b('Code oublié'), ' : demande à l\u2019admin de l\u2019appli, il te donnera un code temporaire.'),
+      li(b('Supprimer ton profil'), ' : touche ton compte en haut, puis Mon profil, tout en bas.')),
+      btn({ class: 'btn btn-paper hintro', 'data-k': 'help-intro', onclick: () => openIntro('help') }, 'Revoir la présentation')),
     sec('Conseils de débutant', false, h('ul', null,
       li('Avec 1-5-5, garde seulement le 1 : tu relances 5 dés au lieu de 3, et tu as plus de chances de marquer gros.'),
       li('Il reste 1 ou 2 dés ? Le Farkle guette (2 chances sur 3 avec un seul dé). Encaisse, sauf si tu es loin derrière.'),
@@ -4663,6 +4746,54 @@ function renderHelp() {
       btn({ class: 'btn btn-quiet hlink', 'data-k': 'help-news', onclick: () => go('news') }, 'Nouveautés', icon('next')),
       h('p', { class: 'snote', text: 'Farkle · mise à jour du ' + newsDate(NEWS_OK[0] && NEWS_OK[0].date) })));
 }
+
+/* ---------- Présentation (4 cartes, à la toute première ouverture ; revoir depuis l'Aide) ---------- */
+const INTRO = [
+  ['die', 'Bienvenue\u00A0!', 'Lance les dés, l\u2019appli compte les points.'],
+  ['user', 'Ton compte', 'Crée ton profil (pseudo + code à 4 chiffres) pour entrer dans les classements, ou joue en invité.'],
+  ['plus', 'Jouer à plusieurs', 'Ajoute des joueurs. Chaque profil tape son code\u00A0; tu peux aussi ajouter un invité ou un bot.'],
+  ['crown', 'Classements', 'Seules les parties au Gobelet en règles classiques (5\u00A0000 points) comptent. Bonne chance\u00A0!']
+];
+function openIntro(from) { state.introAt = 0; state.introBack = from || 'home'; go('intro'); }
+function closeIntro() { store.set('introSeen', true); const b = state.introBack; state.introBack = null; go(b && b !== 'intro' ? b : 'home'); }
+function introGo(i, smooth) {
+  i = Math.max(0, Math.min(INTRO.length - 1, i));
+  state.introAt = i;
+  const tr = document.querySelector('.intro-track');
+  if (tr) tr.scrollTo({ left: i * (tr.clientWidth + 16), behavior: smooth && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto' });
+  paintIntro();
+}
+/** Points, bouton et cartes visibles mis à jour sans re-rendu (le défilement natif n'est pas interrompu). */
+function paintIntro() {
+  const i = state.introAt || 0, last = i === INTRO.length - 1;
+  document.querySelectorAll('.intro-dot').forEach((d, k) => d.setAttribute('aria-current', k === i ? 'true' : 'false'));
+  document.querySelectorAll('.intro-card').forEach((c, k) => { if (k === i) c.removeAttribute('aria-hidden'); else c.setAttribute('aria-hidden', 'true'); });
+  const nx = document.querySelector('[data-k="intro-next"]');
+  if (nx) { nx.textContent = last ? 'C\u2019est parti\u00A0!' : 'Suivant'; nx.dataset.last = last ? '1' : ''; }
+}
+function renderIntro() {
+  const i = state.introAt || 0;
+  const track = h('div', { class: 'intro-track', role: 'group', 'aria-roledescription': 'carrousel', 'aria-label': 'Présentation de l\u2019appli' },
+    INTRO.map(([ic, t, x], k) => h('section', { class: 'felt intro-card', 'aria-roledescription': 'carte', 'aria-label': (k + 1) + ' sur ' + INTRO.length, 'aria-hidden': k === i ? null : 'true' },
+      h('span', { class: 'intro-ic', 'aria-hidden': 'true' }, ic === 'die' ? dieSvg(5) : icon(ic)), h('h2', { class: 't-l', text: t }), h('p', { class: 't-m', text: x }))));
+  let st = 0;
+  track.addEventListener('scroll', () => { clearTimeout(st); st = setTimeout(() => { const k = Math.round(track.scrollLeft / (track.clientWidth + 16)); if (k !== state.introAt) { state.introAt = Math.max(0, Math.min(INTRO.length - 1, k)); paintIntro(); } }, 80); }, { passive: true });
+  afterRender.push(() => { track.scrollLeft = i * (track.clientWidth + 16); });
+  const dots = h('div', { class: 'intro-dots', role: 'group', 'aria-label': 'Cartes' }, INTRO.map((x, k) => btn({ class: 'intro-dot', 'data-k': 'intro-dot-' + k, 'aria-label': 'Carte ' + (k + 1) + ' : ' + x[1], 'aria-current': k === i ? 'true' : 'false', onclick: () => introGo(k, true) })));
+  const last = i === INTRO.length - 1;
+  return h('div', { class: 'intro' },
+    h('div', { class: 'intro-top' }, h('span', { class: 'logo', 'aria-hidden': 'true' }, h('span', { class: 'mark' }, dieSvg(5)), h('span', { class: 'word', text: 'Farkle' })),
+      btn({ class: 'btn btn-quiet intro-skip', 'data-k': 'intro-skip', onclick: closeIntro }, 'Passer')),
+    h('h1', { class: 'sr-only', tabindex: '-1', text: 'Présentation de l\u2019appli' }),
+    track, dots,
+    btn({ class: 'btn btn-primary block', 'data-k': 'intro-next', 'data-last': last ? '1' : '', onclick: ev => { if (ev.currentTarget.dataset.last) closeIntro(); else introGo((state.introAt || 0) + 1, true); } }, last ? 'C\u2019est parti\u00A0!' : 'Suivant'));
+}
+document.addEventListener('keydown', ev => {
+  if (state.screen !== 'intro' || dlg.open || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+  if (ev.key === 'ArrowRight') { ev.preventDefault(); introGo((state.introAt || 0) + 1, true); }
+  else if (ev.key === 'ArrowLeft') { ev.preventDefault(); introGo((state.introAt || 0) - 1, true); }
+  else if (ev.key === 'Escape') { ev.preventDefault(); closeIntro(); }
+});
 
 /* ---------- Nouveautés ---------- */
 const NEWS_OK = (Array.isArray(NEWS) ? NEWS : []).filter(n => n && typeof n.id === 'string' && n.id && typeof n.titre === 'string' && n.titre);
@@ -4707,7 +4838,9 @@ function askLostTotal() {
 let undoAbandon = null, undoAbandonTimer = 0;
 function clearAbandonUndo() {
   clearTimeout(undoAbandonTimer);
+  const u = undoAbandon;
   undoAbandon = null;
+  if (u && u.game.tokens) Object.values(u.game.tokens).forEach(releaseToken); // plus de « Rétablir » : jetons libérés
 }
 function abandonPreview() {
   const g = state.game, c = comp();
@@ -4729,24 +4862,29 @@ function doAbandon() {
   clearTimeout(botRt.timer); botRt.timer = 0;
   botStopAnims();
   state.cupAnim = null;
+  clearAbandonUndo();
   undoAbandon = { game: clone(state.game), setup: clone(state.setup) };
-  const id = state.game.id;
   abandonGame();
-  void id;
-  state.setup = [];
-  store.set('setup', []);
+  // abandon : les profils ajoutés pour la partie sont oubliés (leur code pour les rajouter)
+  dropTempSessions();
+  // nouvelle liste : le compte du téléphone seulement (sans passer par saveSetup, qui effacerait « Rétablir »)
+  const acc = account();
+  state.setup = acc ? [{ id: uid(), name: acc.pseudo, color: acc.color, profile: true }] : [];
+  store.set('setup', state.setup);
   state.draftName = '';
   state.removed = null;
   clearTimeout(undoAbandonTimer);
-  undoAbandonTimer = setTimeout(() => { undoAbandon = null; if (state.screen === 'home') render(); }, 6000);
+  undoAbandonTimer = setTimeout(() => { clearAbandonUndo(); if (state.screen === 'home') render(); }, 6000);
   if (state.screen === 'home') render(); else go('home');
 }
 function restoreAbandon() {
   const u = undoAbandon;
   if (!u) return;
-  clearAbandonUndo();
+  clearTimeout(undoAbandonTimer);
+  undoAbandon = null;
   state.game = u.game;
-  state.setup = cleanPlayers(u.setup);
+  state.game.tempsDropped = true; // ses profils temporaires sont déjà oubliés ; la partie garde leurs jetons pour l'envoi
+  state.setup = cleanPlayers(u.setup).filter(p => !p.profile || sessionOf(p.name));
   store.set('setup', state.setup);
   saveGame(true);
   if (botTurnActive()) botRt.paused = true;
@@ -4808,47 +4946,120 @@ function gameUid() {
   return 'g' + uid() + uid();
 }
 
-/* ---------- Sessions (plusieurs profils par téléphone) ----------
-   store 'sessions' : [{ pseudo, token, color, created, admin, mustChange, temp, until }]
-   temp : session « pour cette partie » (ami qui a tapé son code) — gardée jusqu'à l'envoi de ses parties, 12 h max. */
+/* ---------- Sessions (V6.1) ----------
+   store 'sessions' : [{ pseudo, token, color, created, admin, mustChange, temp, until, used }]
+   - AU PLUS UNE session durable (temp = false) : « le compte du téléphone », affiché dans l'en-tête ;
+   - temp : profil ajouté pour UNE partie (son code tapé) — valable pour la partie et la revanche directe,
+     supprimé (oubli local + logout serveur) au retrait, à l'abandon, au retour à l'accueil depuis la partie
+     ou l'écran de fin, ou après 12 h. Pour le rajouter : son code, toujours.
+   Le jeton nécessaire à l'ENVOI d'une partie reste uniquement dans la partie (g.tokens) et dans la file
+   d'attente : il ne sert jamais à rajouter un joueur. */
 const TEMP_MS = 12 * 3600 * 1000;
 const sess = { list: [] };
 function cleanSessions(v) {
   return (Array.isArray(v) ? v : []).filter(x => x && typeof x.pseudo === 'string' && typeof x.token === 'string' && x.token)
     .map(x => ({ pseudo: x.pseudo, token: x.token, color: Number(x.color) >= 1 && Number(x.color) <= 8 ? Number(x.color) : 1, created: x.created || null,
-      admin: !!x.admin, mustChange: !!x.mustChange, temp: !!x.temp, until: Number(x.until) || 0 }));
+      admin: !!x.admin, mustChange: !!x.mustChange, temp: !!x.temp, until: Number(x.until) || 0, used: Number(x.used) || 0 }));
 }
 sess.list = cleanSessions(store.get('sessions', []));
 const saveSessions = () => store.set('sessions', sess.list);
 const sessionOf = pseudo => sess.list.find(x => nameKey(x.pseudo) === nameKey(pseudo)) || null;
+const account = () => sess.list.find(x => !x.temp) || null;
 const keptSessions = () => sess.list.filter(x => !x.temp);
+const isAccount = pseudo => { const a = account(); return !!a && nameKey(a.pseudo) === nameKey(pseudo); };
+/** temp = false : devient LE compte du téléphone (l'ancien, s'il est différent, est déconnecté). */
 function putSession(r, temp) {
   const p = r.profile || {};
   const old = sessionOf(p.pseudo);
+  const asAccount = !temp || (!!old && !old.temp);
   const s = { pseudo: p.pseudo, token: r.token, color: Number(p.color) || 1, created: p.created_at || null, admin: !!p.is_admin,
-    mustChange: !!p.must_change_pin, temp: !!temp && !(old && !old.temp), until: temp ? Date.now() + TEMP_MS : 0 };
+    mustChange: !!p.must_change_pin, temp: !asAccount, until: asAccount ? 0 : Date.now() + TEMP_MS, used: Date.now() };
+  const prev = account();
+  if (asAccount && prev && nameKey(prev.pseudo) !== nameKey(p.pseudo)) endAccount(prev);
+  const oldTok = old && old.token !== r.token ? old.token : null;
   sess.list = sess.list.filter(x => nameKey(x.pseudo) !== nameKey(p.pseudo)).concat([s]);
   saveSessions();
-  if (!s.temp) { store.del('meHidden'); }
+  if (oldTok) releaseToken(oldTok);
+  if (asAccount) { store.del('meHidden'); clearCache(); }
   return s;
 }
 function dropSession(pseudo) {
-  const n = sess.list.length;
-  sess.list = sess.list.filter(x => nameKey(x.pseudo) !== nameKey(pseudo));
-  if (n !== sess.list.length) saveSessions();
+  const gone = sess.list.filter(x => nameKey(x.pseudo) === nameKey(pseudo));
+  if (!gone.length) return;
+  sess.list = sess.list.filter(x => !gone.includes(x));
+  saveSessions();
+  gone.forEach(x => releaseToken(x.token));
 }
-/** Sessions temporaires : effacées quand plus rien ne les utilise (partie en préparation, en cours, en file), ou après 12 h. */
-function purgeTempSessions() {
-  const used = new Set();
-  const add = n => used.add(nameKey(n));
-  state.setup.filter(p => p.profile).forEach(p => add(p.name));
-  if (state.game && !(comp() || {}).finished) state.game.players.filter(p => p.profile).forEach(p => add(p.name));
-  if (state.game && state.game.submit && ['hold', 'queued', 'sending'].includes(state.game.submit.state)) state.game.players.filter(p => p.profile).forEach(p => add(p.name));
-  outbox.list.forEach(e => (e.pseudos || []).forEach(add));
-  const now = Date.now();
-  const n = sess.list.length;
-  sess.list = sess.list.filter(x => !x.temp || (used.has(nameKey(x.pseudo)) && x.until > now));
-  if (n !== sess.list.length) saveSessions();
+/** Le compte du téléphone se déconnecte (Se déconnecter, Changer de compte) : il quitte aussi la liste des joueurs. */
+function endAccount(s) {
+  dropSession(s.pseudo);
+  const n = state.setup.length;
+  state.setup = state.setup.filter(p => !(p.profile && nameKey(p.name) === nameKey(s.pseudo)));
+  if (n !== state.setup.length) saveSetup();
+  clearCache();
+}
+/** Partie dont les jetons servent encore (en cours, ou terminée et retenue avant l'envoi). */
+function gameNeedsTokens(g) {
+  if (!g) return false;
+  const c = Core.computeGame(g.players, g.turns, g.rules);
+  return !c.finished || !!(g.submit && g.submit.state === 'hold');
+}
+function tokenInUse(tok) {
+  const has = o => !!o && Object.values(o).includes(tok);
+  if (sess.list.some(x => x.token === tok)) return true;
+  if (state.game && gameNeedsTokens(state.game) && has(state.game.tokens)) return true;
+  if (undoAbandon && has(undoAbandon.game.tokens)) return true;
+  return outbox.list.some(e => has(e.tokens));
+}
+/** Déconnexion serveur (au mieux) d'un jeton dont plus rien n'a besoin. */
+function releaseToken(tok) { if (tok && !tokenInUse(tok)) rpc('logout', { p_token: tok }); }
+/** Oublie des sessions temporaires : la partie en cours garde leur jeton POUR SON ENVOI ; la liste des joueurs les perd. */
+function dropTempSessions(filter) {
+  const gone = sess.list.filter(x => x.temp && (!filter || filter(x)));
+  if (!gone.length) return 0;
+  const g = state.game;
+  if (g && gameNeedsTokens(g)) {
+    gone.forEach(x => {
+      if (!g.players.some(p => p.profile && nameKey(p.name) === nameKey(x.pseudo))) return;
+      g.tokens = g.tokens || {};
+      if (!g.tokens[nameKey(x.pseudo)]) g.tokens[nameKey(x.pseudo)] = x.token;
+    });
+    saveGame(true);
+  }
+  sess.list = sess.list.filter(x => !gone.includes(x));
+  saveSessions();
+  const keys = new Set(gone.map(x => nameKey(x.pseudo)));
+  const n = state.setup.length;
+  state.setup = state.setup.filter(p => !(p.profile && keys.has(nameKey(p.name))));
+  if (n !== state.setup.length) saveSetup();
+  gone.forEach(x => releaseToken(x.token));
+  return gone.length;
+}
+/** Sessions temporaires de plus de 12 h. */
+function purgeTempSessions() { dropTempSessions(x => !(x.until > Date.now())); }
+/** Retour à l'accueil depuis la partie ou l'écran de fin : les profils ajoutés pour cette partie sont oubliés (une fois par partie). */
+function leaveGameSessions() {
+  const g = state.game;
+  if (!g || g.tempsDropped) return;
+  const keys = new Set(g.players.filter(p => p.profile).map(p => nameKey(p.name)));
+  dropTempSessions(x => keys.has(nameKey(x.pseudo)));
+  g.tempsDropped = true;
+  saveGame(true);
+}
+/** Le compte du téléphone rejoint automatiquement chaque nouvelle partie (on peut le retirer). */
+function ensureAccount() {
+  const a = account();
+  if (!a || state.setup.length >= MAX_PLAYERS || state.setup.some(p => p.profile && nameKey(p.name) === nameKey(a.pseudo))) return;
+  addProfileToSetup(a);
+}
+/** Migration V6 → V6.1 : plusieurs sessions durables → on garde la plus récemment utilisée comme compte du téléphone. */
+function migrateAccounts() {
+  const kept = sess.list.filter(x => !x.temp);
+  if (kept.length <= 1) return;
+  const keep = kept.reduce((a, b) => ((b.used || 0) >= (a.used || 0) ? b : a));
+  const others = kept.filter(x => x !== keep);
+  others.forEach(x => { x.temp = true; x.until = 0; });
+  dropTempSessions(x => others.includes(x));
 }
 /** Au démarrage : vérifie chaque jeton (session expirée, code réinitialisé, profil supprimé…). */
 async function checkSessions() {
@@ -4942,7 +5153,7 @@ function enqueueGame(g) {
   const journal = buildJournal(g);
   const pseudos = g.players.filter(p => p.profile).map(p => p.name);
   const tokens = {};
-  pseudos.forEach(ps => { const s = sessionOf(ps); if (s) tokens[nameKey(ps)] = s.token; });
+  pseudos.forEach(ps => { const s = sessionOf(ps); const t = (g.tokens && g.tokens[nameKey(ps)]) || (s && s.token); if (t) tokens[nameKey(ps)] = t; });
   outbox.list = outbox.list.filter(e => e.id !== g.id).concat([{ id: g.id, journal, pseudos, tokens,
     names: g.players.map(p => p.name + (p.bot ? ' (bot)' : '')), at: Date.now() }]);
   saveOutbox();
@@ -4966,7 +5177,11 @@ function refuseText(r, e) {
 }
 function setSubmit(id, st) {
   const g = state.game;
-  if (g && g.id === id) { g.submit = st; saveGame(true); }
+  if (g && g.id === id) {
+    g.submit = st;
+    if (st.state === 'sent' || (st.state === 'refused' && st.code !== 'session')) delete g.tokens; // plus besoin des jetons
+    saveGame(true);
+  }
 }
 /** Envoie toute la file (au lancement, au retour du réseau, au retour d'onglet, toutes les 60 s). */
 async function flushOutbox(force) {
@@ -4979,7 +5194,7 @@ async function flushOutbox(force) {
       const players = e.journal.players.map(p => {
         if (p.kind !== 'profile') return p;
         const s = sessionOf(p.pseudo);
-        return { kind: 'profile', pseudo: p.pseudo, token: (s && s.token) || e.tokens[nameKey(p.pseudo)] || '' };
+        return { kind: 'profile', pseudo: p.pseudo, token: (e.tokens || {})[nameKey(p.pseudo)] || (s && s.token) || '' };
       });
       setSubmit(e.id, { state: 'sending' });
       if (state.screen === 'end') render();
@@ -4988,6 +5203,8 @@ async function flushOutbox(force) {
         outbox.list = outbox.list.filter(x => x.id !== e.id);
         saveOutbox();
         setSubmit(e.id, { state: 'sent', seats: r.seats || null });
+        Object.values(e.tokens || {}).forEach(releaseToken); // profils « pour cette partie » : déconnectés une fois la partie envoyée
+        clearCache(); // classements à redemander
       } else if (isNetErr(r) || r.error === 'rate_limited') {
         setSubmit(e.id, { state: 'queued', why: r.error });
         break;
@@ -5001,6 +5218,7 @@ async function flushOutbox(force) {
         outbox.list = outbox.list.filter(x => x.id !== e.id);
         saveOutbox();
         setSubmit(e.id, { state: 'refused', code: r.error, text: refuseText(r, e) });
+        Object.values(e.tokens || {}).forEach(releaseToken);
         if (!(state.game && state.game.id === e.id)) state.notes.push('Une partie a été refusée : ' + refuseText(r, e) + '.');
       }
     }
@@ -5124,7 +5342,8 @@ function renderAuth() {
       token(a.color, firstLetter(a.pseudo || '?'), 40)) : null;
     const help = h('p', { id: 'au-help', class: a.err ? 'err' : 'snote', role: a.err ? 'alert' : null, text: a.err || (a.mode === 'create' ? PSEUDO_HELP : '') });
     const extra = a.mode === 'create' ? h('p', { class: 'snote', text: 'Ton pseudo est public : tout le monde le voit dans les classements.' })
-      : a.unknown ? btn({ class: 'btn btn-quiet', 'data-k': 'au-createthis', onclick: () => openAuth('create', { pseudo: a.pseudo, done: a.done }) }, 'Créer ce profil') : null;
+      : a.unknown ? btn({ class: 'btn btn-quiet', 'data-k': 'au-createthis', onclick: () => openAuth('create', { pseudo: a.pseudo, done: a.done }) }, 'Créer ce profil')
+        : btn({ class: 'btn btn-quiet', 'data-k': 'au-create', onclick: () => openAuth('create', { done: a.done }) }, 'Pas encore de profil\u00A0? Créer un profil');
     afterRender.push(() => { const el = document.getElementById('au-pseudo'); if (el && !dlg.open) el.focus({ preventScroll: true }); });
     return h('div', { class: 'authscr' }, head, h('div', { class: 'paper plain authcard' }, h('div', { class: 'aurow' }, tok, input), help, extra), cont);
   }
@@ -5219,7 +5438,8 @@ async function authSubmit(code) {
   }
   const done = a.done;
   if (a.mode === 'create' || a.mode === 'login') {
-    const s = putSession(r, !!(done && done.temp));
+    // compte du téléphone, sauf profil créé/connecté POUR une partie (ajout d'un joueur, invité de fin de partie)
+    const s = putSession(r, !!(done && (done.temp || done.guestId)));
     if (r.profile && r.profile.must_change_pin) {
       state.auth = { mode: 'newcode', step: 1, pseudo: s.pseudo, color: s.color, pin1: '', code: '', err: '', busy: false, session: s, tempPin: code, done };
       render(); return;
@@ -5290,20 +5510,10 @@ function meCard(withHide) {
     btn({ class: 'btn btn-quiet block', 'data-k': 'me-login', onclick: () => openAuth('login') }, 'J\u2019ai déjà un profil'));
 }
 function homeMe() {
-  const kept = keptSessions();
-  if (!kept.length) {
-    if (!net.seen || store.get('meHidden', false) === true) return null; // jamais en ligne (artefact, hors ligne) : rien
-    return meCard(true);
-  }
-  const out = kept.filter(s => !state.setup.some(p => p.profile && nameKey(p.name) === nameKey(s.pseudo)));
-  const full = state.setup.length >= MAX_PLAYERS;
-  return h('section', { class: 'h-me', 'aria-labelledby': 'me-h' },
-    h('h2', { class: 't-m w8', id: 'me-h', text: 'Profils sur ce téléphone' }),
-    out.length ? h('div', { class: 'chips' }, out.map(s => btn({ class: 'chip', 'data-k': 'chip-me-' + nameKey(s.pseudo), 'aria-label': 'Ajouter ' + s.pseudo + ' (profil)', disabled: full,
-      onclick: () => { addProfileToSetup(s); render(); } }, token(s.color, firstLetter(s.pseudo), 28), h('span', { class: 'ell', text: s.pseudo }), icon('plus'))))
-      : h('p', { class: 'snote', text: 'Tous tes profils sont dans la partie.' }),
-    h('div', { class: 'me-acts' }, btn({ class: 'btn btn-quiet', 'data-k': 'me-login', onclick: () => openAuth('login') }, 'Se connecter'),
-      btn({ class: 'btn btn-quiet', 'data-k': 'me-create', onclick: () => openAuth('create') }, 'Créer un profil')));
+  // V6.1 : le compte du téléphone est dans l'en-tête ; sans compte, la carte « Joue classé »
+  if (account()) return null;
+  if (!net.seen || store.get('meHidden', false) === true) return null; // jamais en ligne (artefact, hors ligne) : rien
+  return meCard(true);
 }
 /** Badge sous la carte Joueurs : partie classée / non classée (une seule raison). */
 function rankNote() {
@@ -5325,21 +5535,77 @@ function rankNote() {
     btn({ class: 'btn btn-quiet rn-btn', 'data-k': 'ranked-rules', onclick: () => { state.setupRanked = true; render(); } }, 'Jouer en règles classées')));
 }
 
-/* ---------- Dialogue « Ajouter un profil » (A : choisir ; B : code) ---------- */
-function openAddProfile() {
-  const ap = { view: 'A', q: '', results: null, searching: false, target: null, code: '', err: '', busy: false, keep: false, timer: 0, offline: false };
+/* ---------- Invités récents (un tap ; ce ne sont pas des profils) + « Gérer » ---------- */
+const recentFree = setup => state.recent.filter(r => !setup.some(p => nameKey(p.name) === nameKey(r.name)));
+function forgetRecent(name) {
+  state.recent = name == null ? [] : state.recent.filter(r => nameKey(r.name) !== nameKey(name));
+  store.set('recent', state.recent);
+}
+function recentSection(setup) {
+  if (!state.recent.length) { state.recentEdit = false; state.recentClear = false; return null; }
+  const edit = !!state.recentEdit;
+  const chips = edit ? state.recent : recentFree(setup).slice(0, 8);
+  if (!edit && (!chips.length || setup.length >= MAX_PLAYERS)) return null;
+  const head = h('div', { class: 'rec-head' }, h('h2', { class: 't-m w8', id: 'recent-h', text: 'Invités récents' }),
+    btn({ class: 'btn btn-quiet rec-manage', 'data-k': 'recent-manage', onclick: () => { state.recentEdit = !edit; state.recentClear = false; render(); } }, edit ? 'Terminé' : 'Gérer'));
+  const list = edit
+    ? chips.map(r => btn({ class: 'chip chip-del', 'data-k': 'recent-del-' + nameKey(r.name), 'aria-label': 'Oublier ' + r.name,
+      onclick: () => {
+        const i = state.recent.findIndex(x => nameKey(x.name) === nameKey(r.name));
+        forgetRecent(r.name); render();
+        const nx = state.recent[Math.min(i, state.recent.length - 1)];
+        const el = document.querySelector('[data-k="' + (nx ? 'recent-del-' + CSS.escape(nameKey(nx.name)) : 'recent-manage') + '"]'); if (el) el.focus();
+      } }, token(r.color, firstLetter(r.name), 28), h('span', { class: 'ell', text: r.name }), icon('close')))
+    : chips.map(r => btn({ class: 'chip', 'data-k': 'chip-' + nameKey(r.name), 'aria-label': 'Ajouter ' + r.name + ' (invité)',
+      onclick: () => { addPlayer(r.name, r.color); render(); } }, token(r.color, firstLetter(r.name), 28), h('span', { class: 'ell', text: r.name }), icon('plus')));
+  let clear = null;
+  if (edit) {
+    const nb = state.recent.length;
+    clear = state.recentClear
+      ? h('div', { class: 'rec-confirm', role: 'group', 'aria-label': 'Confirmer' }, h('p', { class: 'w6', text: 'Effacer ' + (nb > 1 ? 'les ' + nb + ' invités récents' : 'l\u2019invité récent') + '\u00A0?' }),
+        h('div', { class: 'rec-acts' }, btn({ class: 'btn btn-paper', 'data-k': 'recent-clear-no', onclick: () => { state.recentClear = false; render(); } }, 'Annuler'),
+          btn({ class: 'btn btn-danger', 'data-k': 'recent-clear-yes', onclick: () => { forgetRecent(null); state.recentEdit = false; state.recentClear = false; announce('Invités récents effacés.'); render(); } }, 'Tout effacer')))
+      : btn({ class: 'btn btn-quiet btn-dtext rec-clear', 'data-k': 'recent-clear', onclick: () => { state.recentClear = true; render(); } }, 'Tout effacer');
+  }
+  return h('section', { class: 'h-recent', 'aria-labelledby': 'recent-h' }, head,
+    edit ? h('p', { class: 'snote', text: 'Touche un nom pour l\u2019oublier.' }) : null, h('div', { class: 'chips' }, list), clear);
+}
+
+/* ---------- Feuille « Ajouter un joueur » : Profil (son code, à chaque fois) · Invité · Bot ---------- */
+function openAddPlayer() {
+  const ap = { view: 'menu', q: '', results: null, target: null, code: '', err: '', busy: false, timer: 0, offline: false, gname: '' };
+  const full = () => state.setup.length >= MAX_PLAYERS;
+  const inSetup = ps => state.setup.some(p => nameKey(p.name) === nameKey(ps));
+  const added = name => { closeDialog(); announce(name + ' est dans la partie.'); render(); };
+  const back = () => btn({ class: 'icon-btn apback', 'data-k': 'ap-back', 'aria-label': 'Retour', onclick: () => { ap.view = ap.view === 'B' ? 'A' : 'menu'; ap.err = ''; ap.code = ''; draw(); } }, icon('back'));
+  const addAccount = acc => { if (addProfileToSetup(acc)) added(acc.pseudo); };
   const draw = focusK => {
     if (!dlg.open) return;
-    const full = state.setup.length >= MAX_PLAYERS;
-    const inGame = ps => state.setup.some(p => p.profile && nameKey(p.name) === nameKey(ps));
-    if (ap.view === 'A') {
-      const mine = keptSessions();
-      const row = (ps, color, k, onclick, right) => {
-        const off = inGame(ps) || full;
-        return btn({ class: 'aprow', 'data-k': k, disabled: off, onclick }, token(color, firstLetter(ps), 28), h('span', { class: 'ell', text: ps }),
-          off ? h('span', { class: 'snote', text: inGame(ps) ? 'Déjà là' : 'Partie complète' }) : icon(right));
+    const acc = account();
+    if (ap.view === 'menu') {
+      const kind = (k, ic, t, sub, onclick, off) => btn({ class: 'aprow apkind', 'data-k': 'ap-kind-' + k, disabled: off, onclick },
+        h('span', { class: 'apk-ic', 'aria-hidden': 'true' }, icon(ic)), h('span', { class: 'apk-t' }, h('span', { text: t }), h('span', { class: 't-s dim', text: sub })), icon('next'));
+      const allBots = Core.BOT_ORDER.every(id => state.setup.some(p => p.bot === id));
+      fillDialog({
+        title: 'Ajouter un joueur',
+        content: [acc && !inSetup(acc.pseudo) ? btn({ class: 'aprow apkind', 'data-k': 'ap-account', disabled: full(), onclick: () => addAccount(acc) },
+          token(acc.color, firstLetter(acc.pseudo), 28), h('span', { class: 'apk-t' }, h('span', { class: 'ell', text: acc.pseudo }), h('span', { class: 't-s dim', text: 'Ton compte' })), icon('plus')) : null,
+        kind('profile', 'user', 'Profil', 'Son pseudo et son code à 4 chiffres', () => { ap.view = 'A'; draw('ap-search'); }, full()),
+        kind('guest', 'plus', 'Invité', 'Juste un prénom, hors classement', () => { ap.view = 'G'; draw('ap-guest'); }, full()),
+        kind('bot', 'bot', 'Bot', allBots ? 'Tous les bots sont là' : '6 personnalités, 3 niveaux', () => {
+          closeDialog(); const el = document.querySelector('[data-k="addplayer"]'); if (el) el.focus(); openBotDialog();
+        }, allBots),
+        full() ? h('p', { class: 'snote', text: '8 joueurs maximum.' }) : null],
+        buttons: [{ label: 'Annuler' }]
+      });
+    } else if (ap.view === 'A') {
+      ap.offline = ap.offline || navigator.onLine === false;
+      const row = (p, onclick, right) => {
+        const off = inSetup(p.pseudo) || full();
+        return btn({ class: 'aprow', 'data-k': 'ap-row-' + nameKey(p.pseudo), disabled: off, onclick }, token(p.color || 1, firstLetter(p.pseudo), 28), h('span', { class: 'ell', text: p.pseudo }),
+          off ? h('span', { class: 'snote', text: inSetup(p.pseudo) ? 'Déjà là' : 'Partie complète' }) : icon(right));
       };
-      const search = h('div', { class: 'apsearch' }, icon('search'), h('input', { class: 'field', type: 'search', 'data-k': 'ap-search', placeholder: 'Cherche un pseudo', 'aria-label': 'Cherche un pseudo', autocomplete: 'off' }));
+      const search = h('div', { class: 'apsearch' }, icon('search'), h('input', { class: 'field', type: 'search', 'data-k': 'ap-search', placeholder: 'Cherche son pseudo', 'aria-label': 'Cherche son pseudo', autocomplete: 'off' }));
       const input = search.querySelector('input');
       input.value = ap.q;
       input.addEventListener('input', () => {
@@ -5352,16 +5618,35 @@ function openAddProfile() {
           draw('ap-search');
         }, 300);
       });
-      const others = ap.offline && !ap.results ? null : ap.results;
+      const res = ap.offline ? null : ap.results;
       fillDialog({
-        title: 'Ajouter un profil',
-        content: [mine.length ? h('p', { class: 'aphead', text: 'Sur ce téléphone' }) : null,
-          mine.map(s => row(s.pseudo, s.color, 'ap-row-' + nameKey(s.pseudo), () => { addProfileToSetup(s); closeDialog(); announce(s.pseudo + ' est dans la partie.'); render(); }, 'plus')),
-          h('p', { class: 'aphead', text: 'Autre profil' }),
-          ap.offline ? h('p', { class: 'snote', text: 'Sans connexion, seuls les profils déjà connectés sur ce téléphone peuvent jouer classé.' }) : search,
-          others ? (others.length ? others.filter(p => !mine.some(s => nameKey(s.pseudo) === nameKey(p.pseudo))).map(p => row(p.pseudo, p.color, 'ap-row-' + nameKey(p.pseudo),
-            () => { ap.view = 'B'; ap.target = p; ap.code = ''; ap.err = ''; draw(); }, 'next'))
-            : h('p', { class: 'snote', text: 'Aucun profil ne s\u2019appelle « ' + ap.q.trim() + ' ».' })) : null],
+        title: 'Ajouter un profil', text: ap.offline ? null : 'Chaque profil tape son code, à chaque partie.',
+        content: [back(), ap.offline ? h('p', { class: 'snote', text: 'Sans connexion, impossible d\u2019ajouter un profil. Ajoute-le en invité : la partie ne sera pas classée.' }) : search,
+          res ? (res.length ? res.map(p => (acc && nameKey(acc.pseudo) === nameKey(p.pseudo)
+            ? row(p, () => addAccount(acc), 'plus')
+            : row(p, () => { ap.view = 'B'; ap.target = p; ap.code = ''; ap.err = ''; ap.fails = 0; draw(); }, 'next')))
+            : h('p', { class: 'snote', text: 'Aucun profil ne s\u2019appelle « ' + ap.q.trim() + ' ».' })) : null,
+          ap.offline ? null : btn({ class: 'btn btn-quiet', 'data-k': 'ap-create', onclick: () => { closeDialog(); openAuth('create', { done: { temp: true, back: 'home' } }); } }, 'Pas encore de profil\u00A0? Créer un profil')],
+        buttons: [{ label: 'Annuler' }]
+      });
+    } else if (ap.view === 'G') {
+      const input = h('input', { class: 'field', type: 'text', 'data-k': 'ap-guest', maxlength: MAX_NAME, placeholder: 'Prénom', 'aria-label': 'Prénom de l\u2019invité', autocomplete: 'off', enterkeyhint: 'done', 'aria-describedby': 'ap-guest-err' });
+      input.value = ap.gname;
+      const ok = () => {
+        const v = input.value.trim();
+        if (!v) return;
+        if (inSetup(v)) { ap.err = 'Ce nom est déjà dans la partie.'; draw('ap-guest'); return; }
+        if (addPlayer(v)) added(v.slice(0, MAX_NAME));
+      };
+      input.addEventListener('input', () => { ap.gname = input.value; if (ap.err) { ap.err = ''; const e = document.getElementById('ap-guest-err'); if (e) e.textContent = ''; } });
+      input.addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.preventDefault(); ok(); } });
+      const chips = recentFree(state.setup).slice(0, 8);
+      fillDialog({
+        title: 'Ajouter un invité', text: 'Un invité joue sans profil : ses parties ne sont pas classées.',
+        content: [back(), h('div', { class: 'addrow' }, input, btn({ class: 'btn btn-primary add', 'data-k': 'ap-guest-add', 'aria-label': 'Ajouter l\u2019invité', onclick: ok }, icon('plus'))),
+          h('p', { class: 'err', id: 'ap-guest-err', 'aria-live': 'polite', text: ap.err }),
+          chips.length ? [h('p', { class: 'aphead', text: 'Invités récents' }), h('div', { class: 'chips' }, chips.map(r => btn({ class: 'chip', 'data-k': 'ap-recent-' + nameKey(r.name), 'aria-label': 'Ajouter ' + r.name + ' (invité)',
+            onclick: () => { if (addPlayer(r.name, r.color)) added(r.name); } }, token(r.color, firstLetter(r.name), 28), h('span', { class: 'ell', text: r.name }), icon('plus'))))] : null],
         buttons: [{ label: 'Annuler' }]
       });
     } else {
@@ -5369,30 +5654,25 @@ function openAddProfile() {
       if (ap.must) {
         fillDialog({ title: 'Code de ' + t.pseudo, text: t.pseudo + ' doit d\u2019abord choisir un nouveau code.',
           buttons: [{ label: 'Annuler' }, { label: 'Choisir mon code', kind: 'primary', action: () => {
-            state.auth = { mode: 'newcode', step: 1, pseudo: ap.must.pseudo, color: ap.must.color, pin1: '', code: '', err: '', busy: false, session: ap.must, tempPin: ap.mustPin, done: { back: 'home' } };
+            state.auth = { mode: 'newcode', step: 1, pseudo: ap.must.pseudo, color: ap.must.color, pin1: '', code: '', err: '', busy: false, session: ap.must, tempPin: ap.mustPin, done: { back: 'home', temp: true } };
             go('auth');
           } }] });
       } else {
-        const keepBtn = h('button', { type: 'button', class: 'switch-row apkeep', role: 'switch', 'aria-checked': ap.keep ? 'true' : 'false', 'data-k': 'ap-keep',
-          onclick: () => { ap.keep = !ap.keep; draw('ap-keep'); } }, h('span', { class: 'lab' }, h('span', { class: 't', text: 'Rester connecté sur ce téléphone' })), h('span', { class: 'track', 'aria-hidden': 'true' }));
         fillDialog({
           title: 'Code de ' + t.pseudo,
-          content: [btn({ class: 'icon-btn apback', 'data-k': 'ap-back', 'aria-label': 'Retour', onclick: () => { ap.view = 'A'; draw(); } }, icon('back')),
-            codePad({ code: ap.code, err: ap.err, busy: ap.busy, locked: false, prefix: 'apk', onKey: async k => {
-              if (ap.busy) return;
-              ap.code = padNext(ap.code, k); if (ap.code) ap.err = '';
-              if (ap.code.length < 4) { draw('apk-' + k); return; }
-              ap.busy = true; draw();
-              const r = await rpc('login', { p_pseudo: t.pseudo, p_pin: ap.code });
-              ap.busy = false;
-              if (!r.ok) { ap.code = ''; if (r.error === 'bad_credentials') ap.fails = (ap.fails || 0) + 1; ap.err = authErr(r, t.pseudo, ap.fails); draw(); return; }
-              const s = putSession(r, !ap.keep);
-              if (r.profile.must_change_pin) { ap.must = s; ap.mustPin = ap.code; draw(); return; }
-              addProfileToSetup(s);
-              closeDialog();
-              announce(s.pseudo + ' est dans la partie.');
-              render();
-            } }), keepBtn],
+          content: [back(), codePad({ code: ap.code, err: ap.err, busy: ap.busy, locked: false, prefix: 'apk', onKey: async k => {
+            if (ap.busy) return;
+            ap.code = padNext(ap.code, k); if (ap.code) ap.err = '';
+            if (ap.code.length < 4) { draw('apk-' + k); return; }
+            ap.busy = true; draw();
+            const r = await rpc('login', { p_pseudo: t.pseudo, p_pin: ap.code });
+            ap.busy = false;
+            if (!r.ok) { ap.code = ''; if (r.error === 'bad_credentials') ap.fails = (ap.fails || 0) + 1; ap.err = authErr(r, t.pseudo, ap.fails); draw(); return; }
+            const s = putSession(r, true); // pour cette partie seulement (jamais retenu)
+            if (r.profile.must_change_pin) { ap.must = s; ap.mustPin = ap.code; draw(); return; }
+            addProfileToSetup(s);
+            added(s.pseudo);
+          } }), h('p', { class: 'snote', text: 'Valable pour cette partie et sa revanche.' })],
           buttons: [{ label: 'Annuler' }]
         });
       }
@@ -5401,8 +5681,25 @@ function openAddProfile() {
     const el = focusK ? dlg.querySelector('[data-k="' + focusK + '"]') : null;
     if (el) { el.focus(); if (el.tagName === 'INPUT') { const v = el.value; el.setSelectionRange(v.length, v.length); } }
   };
-  openDialog({ title: 'Ajouter un profil', buttons: [] });
-  draw(keptSessions().length ? null : 'ap-search');
+  openDialog({ title: 'Ajouter un joueur', buttons: [] });
+  draw();
+  const first = dlg.querySelector('.aprow:not([aria-disabled="true"])');
+  if (first) first.focus();
+}
+
+/* ---------- Compte du téléphone (en-tête) ---------- */
+function openAccountSheet() {
+  const a = account();
+  if (!a) { openAuth('login'); return; }
+  const row = (k, ic, text, onclick) => btn({ class: 'aprow apkind', 'data-k': k, onclick }, ic ? h('span', { class: 'apk-ic', 'aria-hidden': 'true' }, icon(ic)) : null, h('span', { class: 'apk-t' }, h('span', { text })), icon('next'));
+  openDialog({
+    title: a.pseudo, text: 'Le compte de ce téléphone. Il rejoint chaque nouvelle partie.',
+    content: [row('acc-profile', 'user', 'Mon profil', () => { closeDialog(); openPlayer(a.pseudo); }),
+      row('acc-switch', 'back', 'Changer de compte', () => askLogout(a, true)),
+      row('acc-logout', 'close', 'Se déconnecter', () => askLogout(a, false))],
+    buttons: [{ label: 'Fermer' }]
+  });
+  dlg.classList.add('dlg-ap');
 }
 function announce(t) { state.notes.push(t); }
 /** Messages d'une ligne (succès, session terminée, refus différé) : affichés au prochain écran, puis oubliés. */
@@ -5462,30 +5759,36 @@ function lbDate(iso, period) {
   try { return 'le ' + new Intl.DateTimeFormat('fr-FR', Object.assign({ timeZone: 'Europe/Paris' }, o)).format(d); } catch (e) { return ''; }
 }
 const rankWord = n => (n === 1 ? '1er' : n + 'e');
-/** Cache des appels (clé → { st: 'loading' | 'ok' | 'off' | 'err', data }) ; un rendu à l'arrivée. */
+/** Cache des appels (clé → { st: 'loading' | 'ok' | 'off' | 'err' | 'bad', data, t, at }) ; un rendu à l'arrivée.
+    V6.1 : « relu à chaque ouverture » — quand cacheGen change (ouverture de Stats, onglet, période, Actualiser,
+    partie envoyée, changement de compte), l'entrée est redemandée au serveur ; l'ancienne copie reste affichée en attendant. */
 const cache = new Map();
+let cacheGen = 0;
+const refreshCache = () => { cacheGen++; };
 function fetchCached(key, fn, args, screen) {
   const c = cache.get(key);
-  if (c && (c.st !== 'off' || Date.now() - c.t < 4000)) return c;
-  const e = { st: 'loading', t: Date.now() };
+  if (c && (c.busy || (c.gen === cacheGen && (c.st !== 'off' || Date.now() - c.t < 4000)))) return c;
+  const e = c && c.data && c.st === 'ok' ? c : { st: 'loading', t: Date.now() };
+  e.gen = cacheGen; e.busy = true;
   cache.set(key, e);
   rpc(fn, args).then(r => {
+    e.busy = false;
     e.t = Date.now();
-    if (r.ok) { e.st = 'ok'; e.data = r; }
-    else if (isNetErr(r)) e.st = r.error === 'server' ? 'err' : 'off';
+    if (cache.get(key) !== e) return; // cache vidé entre-temps
+    if (r.ok) { e.st = 'ok'; e.data = r; e.at = Date.now(); e.stale = false; }
+    else if (isNetErr(r)) { if (e.st === 'ok') e.stale = true; else e.st = r.error === 'server' ? 'err' : 'off'; } // garde l'ancienne copie
     else { e.st = 'bad'; e.data = r; }
-    if (r.error === 'invalid_session') { /* jeton oublié au prochain contrôle */ }
     if (!screen || screen.includes(state.screen)) render();
   });
   return e;
 }
-const clearCache = () => cache.clear();
-const firstTok = () => (keptSessions()[0] || sess.list[0] || {}).token;
+const clearCache = () => { cache.clear(); cacheGen++; };
+const firstTok = () => (account() || {}).token;
 function periodSeg() {
   const p = state.period;
   return h('div', { class: 'seg s13 pseg', role: 'radiogroup', 'aria-label': 'Période', onkeydown: segKeys },
     [['month', 'Ce mois-ci'], ['all', 'Depuis toujours']].map(([v, l]) => btn({ role: 'radio', 'aria-checked': p === v ? 'true' : 'false', tabindex: p === v ? '0' : '-1', 'data-k': 'period-' + v,
-      onclick: () => { state.period = v; store.set('period', v); render(); } }, l)));
+      onclick: () => { state.period = v; store.set('period', v); refreshCache(); render(); } }, l)));
 }
 function lbRow(r, key, period, opts) {
   const B = BOARDS[key];
@@ -5513,8 +5816,9 @@ function meRow(me, key, period) {
   }
   return lbRow({ rank: me.rank, pseudo: s.pseudo, color: s.color, value: me.value, at: me.at, games: me.games }, key, period);
 }
+const boardKeyOf = (key, period) => 'lb:' + key + ':' + period + ':' + (firstTok() || '');
 function boardBody(key, period, n) {
-  const e = fetchCached('lb:' + key + ':' + period + ':' + (firstTok() || ''), 'leaderboard', Object.assign({ p_category: key, p_period: period }, firstTok() ? { p_token: firstTok() } : {}), ['stats', 'board']);
+  const e = fetchCached(boardKeyOf(key, period), 'leaderboard', Object.assign({ p_category: key, p_period: period }, firstTok() ? { p_token: firstTok() } : {}), ['stats', 'board']);
   if (e.st === 'loading') return h('div', { class: 'lbload', 'aria-busy': 'true' }, h('p', { class: 'snote', text: 'Chargement\u2026' }));
   if (e.st !== 'ok') return h('p', { class: 'snote lbempty', text: 'Les classements ne répondent pas. Réessaie dans un moment.' });
   const d = e.data;
@@ -5529,6 +5833,38 @@ function boardBody(key, period, n) {
   }
   return rows;
 }
+const hhmm = t => { const d = new Date(t); return d.getHours() + ' h ' + String(d.getMinutes()).padStart(2, '0'); };
+/** « À jour à 21 h 08 » + Actualiser (discret). */
+function freshLine(e) {
+  if (!e || !e.at) return null;
+  const txt = e.busy ? 'Actualisation\u2026' : e.stale ? 'Hors ligne\u00A0: copie de ' + hhmm(e.at) : 'À jour à ' + hhmm(e.at);
+  return h('div', { class: 'lbfresh' }, h('span', { class: 'snote', role: 'status', text: txt }),
+    btn({ class: 'btn btn-quiet', 'data-k': 'stats-refresh', onclick: statsRefresh }, 'Actualiser'));
+}
+function statsRefresh() { refreshCache(); render(); }
+/* Tirer vers le bas pour actualiser (Stats, Top 10, profil) */
+(() => {
+  let y0 = null, armed = false, tip = null;
+  const can = () => ['stats', 'board', 'player'].includes(state.screen) && !dlg.open && !helpOpen() && window.scrollY <= 0;
+  const show = t => {
+    if (!tip) { tip = h('div', { class: 'ptr', 'aria-hidden': 'true' }, h('span')); document.body.appendChild(tip); }
+    tip.firstChild.textContent = t; tip.classList.toggle('on', !!t);
+  };
+  document.addEventListener('touchstart', ev => { y0 = ev.touches.length === 1 && can() ? ev.touches[0].clientY : null; armed = false; }, { passive: true });
+  document.addEventListener('touchmove', ev => {
+    if (y0 == null) return;
+    if (window.scrollY > 0) { y0 = null; show(''); return; }
+    const dy = ev.touches[0].clientY - y0;
+    armed = dy > 80;
+    show(dy > 24 ? (armed ? 'Relâche pour actualiser' : 'Tire pour actualiser') : '');
+  }, { passive: true });
+  const end = () => {
+    if (y0 != null && armed) { show('Actualisation\u2026'); statsRefresh(); setTimeout(() => show(''), 900); } else show('');
+    y0 = null; armed = false;
+  };
+  document.addEventListener('touchend', end, { passive: true });
+  document.addEventListener('touchcancel', () => { y0 = null; armed = false; show(''); }, { passive: true });
+})();
 function offlineEmpty(text) {
   return h('div', { class: 'empty' }, dieSvg(5), h('p', { text }), h('p', { class: 'snote', text: 'Ils reviennent dès que le réseau est là.' }),
     btn({ class: 'btn btn-paper', 'data-k': 'retry', onclick: () => { clearCache(); render(); } }, 'Réessayer'));
@@ -5537,12 +5873,12 @@ function renderStatsHub() {
   const tab = state.statsTab;
   const seg = h('div', { class: 'seg s13 hubseg', role: 'radiogroup', 'aria-label': 'Statistiques', onkeydown: segKeys },
     [['boards', 'Classements'], ['players', 'Joueurs']].map(([v, l]) => btn({ role: 'radio', 'aria-checked': tab === v ? 'true' : 'false', tabindex: tab === v ? '0' : '-1', 'data-k': 'stats-tab-' + v,
-      onclick: () => { state.statsTab = v; store.set('statsTab', v); render(); } }, l)));
+      onclick: () => { state.statsTab = v; store.set('statsTab', v); refreshCache(); render(); } }, l)));
   const head = [h('h1', { class: 'screen-title', tabindex: '-1', text: 'Statistiques' }), seg, notesLine(), outboxBtn()];
   const noProfile = !keptSessions().length ? meCard(false) : null;
   if (tab === 'players') return h('div', { class: 'hub' }, head, noProfile, renderPlayersTab());
   // Classements
-  const probe = fetchCached('lb:wins:' + state.period + ':' + (firstTok() || ''), 'leaderboard', Object.assign({ p_category: 'wins', p_period: state.period }, firstTok() ? { p_token: firstTok() } : {}), ['stats']);
+  const probe = fetchCached(boardKeyOf('wins', state.period), 'leaderboard', Object.assign({ p_category: 'wins', p_period: state.period }, firstTok() ? { p_token: firstTok() } : {}), ['stats']);
   if (probe.st === 'off') return h('div', { class: 'hub' }, head, offlineEmpty('Classements indisponibles sans connexion.'));
   if (probe.st === 'err') return h('div', { class: 'hub' }, head, offlineEmpty('Les classements ne répondent pas. Réessaie dans un moment.'));
   const cat = BOARD_TABS.find(t => t[0] === state.boardCat) || BOARD_TABS[0];
@@ -5550,10 +5886,10 @@ function renderStatsHub() {
     if (!['ArrowLeft', 'ArrowRight'].includes(ev.key)) return;
     const i = BOARD_TABS.findIndex(t => t[0] === cat[0]);
     const j = (i + (ev.key === 'ArrowLeft' ? -1 : 1) + BOARD_TABS.length) % BOARD_TABS.length;
-    state.boardCat = BOARD_TABS[j][0]; store.set('boardCat', state.boardCat); render();
+    state.boardCat = BOARD_TABS[j][0]; store.set('boardCat', state.boardCat); refreshCache(); render();
     const el = document.querySelector('[data-k="cat-' + state.boardCat + '"]'); if (el) el.focus();
   } }, BOARD_TABS.map(([k, l]) => btn({ class: 'tab', role: 'tab', 'aria-selected': k === cat[0] ? 'true' : 'false', tabindex: k === cat[0] ? '0' : '-1', 'data-k': 'cat-' + k,
-    onclick: () => { state.boardCat = k; store.set('boardCat', k); render(); } }, l)));
+    onclick: () => { state.boardCat = k; store.set('boardCat', k); refreshCache(); render(); } }, l)));
   const now = new Date();
   let month = '';
   try { month = new Intl.DateTimeFormat('fr-FR', { month: 'long', year: 'numeric', timeZone: 'Europe/Paris' }).format(now); month = month.charAt(0).toUpperCase() + month.slice(1); } catch (e) { /* ignoré */ }
@@ -5564,12 +5900,13 @@ function renderStatsHub() {
     // tant que le 1er appel n'a pas répondu : pas d'autres appels (hors ligne, rien ne part pour rien)
     probe.st === 'ok' ? boardBody(key, state.period, 3) : h('div', { class: 'lbload', 'aria-busy': 'true' }, h('p', { class: 'snote', text: 'Chargement\u2026' }))));
   return h('div', { class: 'hub' }, head, noProfile, tabs, periodSeg(),
-    h('p', { class: 'snote', text: state.period === 'month' ? month : 'Depuis l\u2019ouverture des classements.' }), h('div', { class: 'lbgrid' }, cards));
+    h('p', { class: 'snote', text: state.period === 'month' ? month : 'Depuis l\u2019ouverture des classements.' }), freshLine(probe), h('div', { class: 'lbgrid' }, cards));
 }
 function renderBoard() {
   const key = state.boardKey in BOARDS ? state.boardKey : 'wins';
+  const body = boardBody(key, state.period, 10);
   return h('div', { class: 'boardscr' }, backBtn('board'), h('h1', { class: 'screen-title', tabindex: '-1', text: BOARDS[key][0] }),
-    h('p', { class: 'sub', text: BOARDS[key][1] }), periodSeg(), h('div', { class: 'paper plain lbcard' }, boardBody(key, state.period, 10)));
+    h('p', { class: 'sub', text: BOARDS[key][1] }), periodSeg(), freshLine(cache.get(boardKeyOf(key, state.period))), h('div', { class: 'paper plain lbcard' }, body));
 }
 function renderPlayersTab() {
   const q = state.playersQ || '';
@@ -5658,16 +5995,14 @@ function myProfileActions(s) {
     s.admin ? btn({ class: 'btn btn-paper block', 'data-k': 'me-admin', onclick: () => openAdminLogin(s) }, icon('key'), 'Espace admin') : null,
     btn({ class: 'btn btn-quiet btn-dtext block', 'data-k': 'me-delete', onclick: () => openAuth('delete', { pseudo: s.pseudo, session: s }) }, 'Supprimer mon profil'))];
 }
-function askLogout(s) {
-  const n = outbox.list.filter(e => (e.pseudos || []).some(p => nameKey(p) === nameKey(s.pseudo))).length;
-  openDialog({ title: 'Te déconnecter\u00A0?', text: s.pseudo + ' ne sera plus connecté sur ce téléphone. Ton profil et tes stats restent en ligne.',
-    content: n ? h('p', { class: 'err', text: (n > 1 ? n + ' parties avec toi attendent' : '1 partie avec toi attend') + ' d\u2019être envoyée' + (n > 1 ? 's' : '') + ' : elle' + (n > 1 ? 's' : '') + ' ne comptera' + (n > 1 ? 'nt' : '') + ' pas.' }) : null,
-    buttons: [{ label: 'Annuler' }, { label: 'Me déconnecter', kind: 'primary', action: () => {
-      rpc('logout', { p_token: s.token });
-      dropSession(s.pseudo);
-      state.setup.forEach(p => { if (p.profile && nameKey(p.name) === nameKey(s.pseudo)) delete p.profile; });
-      saveSetup(); clearCache();
-      go('home');
+function askLogout(s, switching) {
+  // les parties en attente d'envoi gardent leur propre jeton : elles compteront quand même
+  openDialog({ title: switching ? 'Changer de compte\u00A0?' : 'Te déconnecter\u00A0?',
+    text: s.pseudo + ' ne sera plus connecté sur ce téléphone. Ton profil et tes stats restent en ligne.' + (switching ? ' Ensuite, connecte-toi ou crée un autre profil.' : ''),
+    buttons: [{ label: 'Annuler' }, { label: switching ? 'Changer de compte' : 'Me déconnecter', kind: 'primary', action: () => {
+      endAccount(s);
+      if (switching) { state.notes.push(s.pseudo + ' est déconnecté.'); openAuth('login', { switching: true }); }
+      else { state.notes.push(s.pseudo + ' est déconnecté de ce téléphone.'); go('home'); }
     } }] });
 }
 
@@ -5842,10 +6177,11 @@ function relogin(pseudo) {
       const r = await rpc('login', { p_pseudo: pseudo, p_pin: code });
       busy = false;
       if (!r.ok) { code = ''; err = authErr(r, pseudo); draw(); return; }
-      putSession(r, true);
+      // le nouveau jeton sert à l'envoi de CETTE partie seulement (sauf s'il s'agit du compte du téléphone)
+      if (isAccount(pseudo)) putSession(r, false);
       closeDialog();
       const e = outbox.list.find(x => state.game && x.id === state.game.id);
-      if (e) { e.needSession = false; saveOutbox(); }
+      if (e) { const old = e.tokens[nameKey(pseudo)]; e.tokens[nameKey(pseudo)] = r.token; e.needSession = false; saveOutbox(); if (old) releaseToken(old); }
       flushOutbox(true);
     } }), buttons: [{ label: 'Annuler' }] });
     const el = k ? dlg.querySelector('[data-k="' + k + '"]') : null; if (el) el.focus();
@@ -6228,9 +6564,11 @@ function render() {
     case 'end': view = renderEnd(c); break;
     case 'help': view = renderHelp(); break;
     case 'news': view = renderNews(); break;
+    case 'intro': view = renderIntro(); break;
     default: state.screen = 'home'; view = renderHome(c);
   }
-  app.replaceChildren(renderHeader(c), h('main', { class: 'wrap', id: 'main' }, view));
+  if (state.screen === 'intro') app.replaceChildren(h('main', { class: 'wrap', id: 'main' }, view)); // présentation : plein écran, sans en-tête
+  else app.replaceChildren(renderHeader(c), h('main', { class: 'wrap', id: 'main' }, view));
   for (const fn of afterRender.splice(0)) { if (gen !== renderGen) break; fn(); }
   if (gen !== renderGen) return; // un rendu imbriqué a déjà tout fait
   if (state.screenChanged) {
@@ -6326,11 +6664,20 @@ if (store.get('botSpeed', null) === 'instant') store.set('botSpeed', 'fast');
   store.del('archive');
 }
 if (state.game && /"mode"\s*:\s*"total"/.test(JSON.stringify((JSON.parse(store.raw('game') || 'null') || {}).cur || {}))) saveGame(true); // sauvegarde migrée
+// V6.1 : présentation à la toute première ouverture (jamais pour un utilisateur qui a déjà des données)
+{
+  const fresh = store.raw('newsSeen') == null && !state.game && !state.recent.length && store.raw('setup') == null && !sess.list.length && !outbox.list.length;
+  if (!fresh) { if (store.get('introSeen', false) !== true) store.set('introSeen', true); }
+  // sous automatisation : seulement si le test le demande (les autres tests démarrent sur l'accueil)
+  else if (store.get('introSeen', false) !== true && (navigator.webdriver !== true || store.get('introTest', false) === true) && !state.game) { state.screen = 'intro'; state.introAt = 0; state.introBack = 'home'; }
+}
 // Nouveautés : pas de point rouge pour une toute première installation
 if (store.get('newsSeen', null) === null && !state.game && !state.recent.length && store.raw('setup') == null && NEWS_OK[0]) store.set('newsSeen', NEWS_OK[0].id);
 // sonde de test : UNIQUEMENT sous automatisation (navigator.webdriver), lecture seule
 if (navigator.webdriver === true) window.__farkleBotState = () => ({ anim: state.cupAnim ? state.cupAnim.phase : null, at: state.game && state.game.cur.bot ? state.game.cur.bot.at : null, timer: !!botRt.timer, paused: botRt.paused, speed: state.botSpeed });
-purgeTempSessions();
+migrateAccounts();   // V6.1 : un seul compte du téléphone
+purgeTempSessions(); // sessions « pour cette partie » de plus de 12 h
+if (!state.setup.length && !(state.game && inProgress(comp()))) ensureAccount(); // le compte rejoint la nouvelle partie
 /** En ligne ? (appel léger au démarrage et au retour du réseau : la carte « Joue classé » apparaît dès la 1re ouverture) */
 function netPing() {
   if (sess.list.length) return checkSessions().then(() => flushOutbox());
